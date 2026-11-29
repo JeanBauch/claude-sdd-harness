@@ -85,7 +85,7 @@ Passos:
 2. ...
 Já decidido e vale aqui: <decisões que a sessão não deve reabrir>
 Fora de escopo: <o que fica para outra sessão>
-Ao terminar: peça ao usuário para rodar /relatorio-sessao (a skill só abre pelo comando).
+Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
 
 Marque com "(no PC)" o passo que exige o computador, como os comandos que só rodam no terminal local ou um push feito pelo usuário. O usuário acompanha as sessões pelo celular.
 
