@@ -70,7 +70,7 @@ Rules for Next.js 16.4 with Cache Components. Your training data predates this v
 - `pnpm build` passes (it fails on a `server-only` import in client code, on runtime reads outside Suspense, and on removed route configs).
 - Data-layer and action tests run as at least three users: owner, another user of the same role, and anonymous.
 - A 404 decided before streaming (from public or cached data, with no `<Suspense>` or `loading.tsx` above the `notFound()`) is asserted on `response.status()`, not only on the rendered text.
-- A not-found decided from the request answers 200. Assert the 200 and what the page shows (tab title, headings, `noindex`) against an unknown address, and that nothing naming the resource is in the raw response, static shell and RSC payload included.
+- A not-found decided from the request answers 200. Assert the 200 and what the page shows against an unknown address: the set of the document's `<title>` elements, the headings and `noindex`. Not the tab title: both documents hold the root layout's title and the not-found's, and which comes first, the one the tab shows, varies between runs. Also assert that nothing naming the resource is in the raw response, static shell and RSC payload included.
 
 ## Version traps
 
