@@ -1347,3 +1347,9 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** nenhuma mudança; o A62 e o A63 ficam para a retro.
 - **Próximo:** depois do merge do PR #47, a correção do #48 em Sonnet, numa janela de 5 h nova, se o usuário fizer a triagem como ticket. Depois, o #21 em Opus.
 - **Pendentes do usuário:** o merge do PR #47; a triagem do #48; a R0.8d depois do #21.
+
+### 29/11/2026 · Sessão acompanhada · Triagem do #48
+
+- **Decisão do usuário:** o #48 vira ticket agora, antes do #21, como a sessão acompanhada recomendou. A sessão acompanhada trocou os labels com o ok do usuário: saiu `needs-triage`, entraram `type:ticket` e `ready-for-agent`, sem `model:opus`. Motivo: o `main` está vermelho desde o merge do #46, cada PR paga novas rodadas, e descartar um vermelho como instável enfraquece o portão da CI nos 5 tickets que faltam (A62).
+- **Próximo:** a S28, com o #48 em Sonnet, numa janela de 5 h nova e depois do merge do PR #47, com o prompt dado no fim da conferência da S27. Depois, o #21 em Opus.
+- **Pendentes do usuário:** o merge do PR #47; a R0.8d depois do #21.
