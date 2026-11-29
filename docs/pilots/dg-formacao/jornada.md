@@ -288,7 +288,7 @@ Uma linha por sessão, copiada do relatório.
 | S22 | F6 + F7 do #17 | Opus | janela nova às 13:20 → 74% (virada às 18:20) | 97% (fim da S21) → virada na sexta, 27/11, às 13:00 → 11% |
 | S23 | R0.6d, sincronia da `auth-identity` | Sonnet | janela nova às 12:20 de 28/11 → 13% (virada às 17:20) | 11% (fim da S22) → 13%, incluindo a sessão acompanhada |
 | S24 | F6 + F7 do #18 | Opus | não medido (a janela nova estava em 1% no `/usage`, com virada às 00:20 de 29/11) | 13% (fim da S23) → 21%, incluindo o ritual da sessão acompanhada |
-| S25 | F6 + F7 do #19 | Opus | não medido (o campo veio sem preencher) | 21% (fim da S24) → não medido |
+| S25 | F6 + F7 do #19 | Opus | não medido (o campo veio sem preencher; a janela virou antes do `/usage`) | 21% (fim da S24) → 34% em 29/11, incluindo a sessão acompanhada (pesquisa da A4.7, correção do template e registro) |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -1245,3 +1245,9 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** o template ganhou, nas skills `next-architecture` e `seo`, a regra do "não encontrado" decidido pela requisição (`c196d70`, A59).
 - **Próximo:** a R0.7d em Sonnet, depois do merge do PR #45, com o escopo ampliado no mapa do R0 (as duas skills do template e os requisitos v2.6). Depois, o #20 em Opus.
 - **Pendentes do usuário:** o merge do PR #45; o `/usage`, se ainda der para ler; e a página de não encontrado em pt-BR, que a sessão acompanhada recomenda deixar para a camada visual da R1, em vez de abrir um ticket no R0.
+
+### 29/11/2026 · Sessão acompanhada · Cota da S25
+
+- **Cota:** o usuário colou o `/usage` depois da conferência da S25. 5 h: 0%, porque a janela virou antes da leitura · semana: 21% (fim da S24) → 34%, 13 pontos, incluindo a sessão acompanhada (a pesquisa da A4.7, a correção do template e o registro). Virada da semana na sexta, 04/12, às 12:59.
+- **Leitura:** o #19 custou mais que a estimativa de 8 a 10 pontos por ticket em Opus: três chamadas do implementer, uma decisão do usuário no meio e um fix da CI. Restam 66 pontos. A R0.7d (Sonnet), o #20, o #21, o #24 e o #25 (Opus) e o #22 e o #23 (sem o label), mais a sessão acompanhada, somam de 58 a 75 pontos, então o fim da spec A pode passar da virada. É estimativa.
+- **Recomendação:** seguir na ordem dos tickets e ler o `/usage` no fim de cada sessão. Se a semana passar de 75% antes do #24, o #24 e o #25 ficam para depois da virada de 04/12.
