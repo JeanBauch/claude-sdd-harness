@@ -1631,3 +1631,21 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** a `/ship-ticket` diz o que conta como item de `ASSUMPTION:` na linha `Métricas:` (A77).
 - **Próximo:** a S34, com o #25 em Opus, depois do merge do PR #54. Antes ou depois da virada de 04/12 é decisão do usuário.
 - **Pendentes do usuário:** o merge do PR #54; o 200 do instrutor na página do convite (achado 24); o #25 antes ou depois da virada.
+
+### 01/12/2026 · Sessão acompanhada · Revisão do plano do #25
+
+- **Portão:** o usuário fez o merge do PR #54 (`b9dd988`, 01/12), conferido pela sessão acompanhada. O #24 fecha com ele. O usuário abriu a S34 antes da virada, como a sessão acompanhada recomendou.
+- **Plano da S34 (passo 2), colado antes da `/ship-ticket 25`:** três funções novas, uma em cada arquivo, cada uma com o seu teste no seam 2.
+  - A2.14: uma transação. Primeiro, um `SELECT … FOR UPDATE` trava as contas candidatas. Depois, um `DELETE` numa instrução seguinte confere as condições de novo, e o cascade leva o que depende da conta. Por fim, os links de redefinição pendentes das contas apagadas saem da `verification` (ASSUMPTION 1). Sem lock consultivo: a linha da conta existe, e o `FOR KEY SHARE` que a FK de `profiles` pega conflita com o `FOR UPDATE`.
+  - A2.21: a maior janela sai da configuração (`auth.$context`, mais as janelas das regras internas da 1.7.15 numa constante) e hoje dá 60 s.
+  - A5.7: um `DELETE` só, com o corte de 6 meses calculado no Postgres. O arquivo do expurgo entra nas isenções da A5.6 em `eslint.base.mjs`, como o comentário desse arquivo prevê.
+  - U12: confirmado em parte. A 1.7.15 apaga as linhas vencidas só quando uma requisição renova o próprio contador vencido.
+- **Conferido no `main` do projeto:**
+  - o `dg_app` tem `delete` nas tabelas que as três funções apagam (`scripts/db-roles.mts:110-119`, só o `audit_log` perde o `delete`);
+  - a coluna `role` aceita nulo (`src/data/db/schema/auth.ts:32`);
+  - o `waitingOnAdvisoryLocks` de `src/test/db/write-gate.ts` só vê espera em lock consultivo.
+- **Ajustes pedidos antes da `/ship-ticket 25`:**
+  - o teste da conta que ganha perfil durante a limpeza só faz o commit depois de ver a limpeza esperando num lock de linha. Sem isso, a mutação do `DELETE` único pode não ficar vermelha;
+  - um `role` nulo conta como "sem papel de equipe", e o teste tem uma conta assim;
+  - a lição do lock pela FK vai numa `PROPOSTA:` para a `data-layer`, na R0.9d.
+- **Pendentes do usuário:** o 200 do instrutor na página do convite (achado 24 do #24).
