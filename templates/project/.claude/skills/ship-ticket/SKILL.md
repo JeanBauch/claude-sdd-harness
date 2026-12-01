@@ -102,7 +102,7 @@ Comment on the ticket with one line:
 
 `Métricas: modelo=<sonnet|opus|sonnet→opus> · findings=<fix>/<accept>/<reject> · assumptions=<n> · ci-vermelho=<n>`
 
-`findings` counts the rows of the PR's findings table, one verdict each, including the items the fix call returned. `assumptions` counts the ASSUMPTION items on the ticket. An item that a later `ASSUMPTION (substitui ...)` comment replaces counts once.
+`findings` counts the rows of the PR's findings table, one verdict each, including the items the fix call returned. `assumptions` counts the ASSUMPTION items on the ticket: each numbered item of an ASSUMPTION comment is one, and a comment without numbered items is one. An item that a later `ASSUMPTION (substitui ...)` comment replaces counts once.
 
 Then tell the human:
 
