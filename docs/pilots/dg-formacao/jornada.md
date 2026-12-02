@@ -43,7 +43,7 @@ Desde a S2, o R0 tem duas specs: a **A** (#3, identidade e dados), que fecha só
 | R0.B | Spec B: F2 + F3, F5, F6 + F7 | B1 a B6. Começa depois do G2 da A; a B1 (contas nos provedores, só do usuário) corre em paralelo aos tickets da A | G2 e G4 da B; merges |
 | R0.e | Avaliação das skills | Rodar os cenários de `docs/agents/skill-evals/` sem e com cada skill | Placar registrado no README das evals; regra que não muda o placar sai da skill |
 | R0.s | Skill `testing-stack` | Escrever a skill e as evals dela a partir dos testes que o R0 criou | Evals escritas e rodadas |
-| R0.r | F8 Retro, uma por spec | `retro-evidence.mjs` + `/mattpocock-skills:retro` | Cada candidato aprovado ou rejeitado; spec fechada |
+| R0.r | F8 Retro, uma por spec | `retro-evidence.mjs` + `/mattpocock-skills:retro`. Na spec A, a lista inicial de candidatos está em `retro-spec-a-candidatos.md`, nesta pasta | Cada candidato aprovado ou rejeitado; spec fechada |
 
 Saída do R0:
 - as 8 verificações da seção 10.4 respondidas (eram 7 na v2.3; uma resposta negativa volta aos requisitos);
@@ -1751,3 +1751,12 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** `7e3b100` (a `next-architecture` com a página de erro por grupo de rotas, os segmentos da rota tirados da resposta crua e os campos achados pelo papel depois de uma navegação).
 - **Próximo:** a S36, retro da spec A (R0.r) em Opus, depois do merge do PR #56. Antes ou depois da virada de 04/12 é decisão do usuário.
 - **Pendentes do usuário:** o merge do PR #56; a retro antes ou depois da virada.
+
+### 02/12/2026 · Sessão acompanhada · Lista inicial da retro da spec A
+
+- **Pedido do usuário:** usar a sobra da semana (8%) antes da virada de 04/12 sem arriscar o limite. A retro fica para depois da virada, em duas sessões: a S36 levanta os candidatos e colhe as decisões, e a S37 aplica as do projeto numa branch `chore/retro-3`. As do harness ficam com a sessão acompanhada.
+- **Feito:** `retro-spec-a-candidatos.md`, nesta pasta, junta os atritos abertos, os itens de "Levar à retro da spec A" e o que a evidência de 02/12 mostrou, por destino e gravidade, com os corrigidos numa lista à parte e as métricas pelas linhas `Métricas:`. A S36 parte dela e confere cada item na evidência.
+- **Achados novos na evidência:**
+  - E1: o `retro-evidence.mjs` lê mal a tabela de findings em 12 dos 21 tickets. Até a correção, a linha `Métricas:` é a fonte das contagens. A correção, com teste primeiro, vem antes da S36, depois da virada;
+  - P2: em 4 tickets, o agente procurou o código da Better Auth por `require.resolve(better-auth/package.json)`, que o pacote não exporta.
+- **Pendentes do usuário:** o merge do PR #56.
