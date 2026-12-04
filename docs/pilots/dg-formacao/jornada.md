@@ -43,7 +43,7 @@ Desde a S2, o R0 tem duas specs: a **A** (#3, identidade e dados), que fecha só
 | R0.B | Spec B: F2 + F3, F5, F6 + F7 | B1 a B6. Começa depois do G2 da A; a B1 (contas nos provedores, só do usuário) corre em paralelo aos tickets da A | G2 e G4 da B; merges |
 | R0.e | Avaliação das skills | Rodar os cenários de `docs/agents/skill-evals/` sem e com cada skill | Placar registrado no README das evals; regra que não muda o placar sai da skill |
 | R0.s | Skill `testing-stack` | Escrever a skill e as evals dela a partir dos testes que o R0 criou | Evals escritas e rodadas |
-| R0.r | F8 Retro, uma por spec | `retro-evidence.mjs` + `/mattpocock-skills:retro`. Na spec A, a lista inicial de candidatos está em `retro-spec-a-candidatos.md`, nesta pasta | Cada candidato aprovado ou rejeitado; spec fechada |
+| R0.r | F8 Retro, uma por spec | `retro-evidence.mjs` + `/mattpocock-skills:retro`. Na spec A, a lista inicial de candidatos está em `retro-spec-a-candidatos.md`, nesta pasta. Spec A: feita na S36, com as decisões no comentário `RETRO:` da #3 (issuecomment-7413790588) | Cada candidato aprovado ou rejeitado; spec fechada |
 
 Saída do R0:
 - as 8 verificações da seção 10.4 respondidas (eram 7 na v2.3; uma resposta negativa volta aos requisitos);
@@ -109,6 +109,8 @@ U3 e U4 se sobrepõem ao item 3 das verificações do R0 (seção 10.4). A spec 
 
 Correções das skills do projeto e decisões que saíram dos tickets. Os atritos do harness ficam em "Atritos do harness".
 
+Processada na S36 (04/12): cada item foi aprovado, adiado ou rejeitado no comentário `RETRO:` da #3 (issuecomment-7413790588). Os itens de projeto vão para a S37, e o D1 (bloqueio por conta) para a spec B.
+
 - **Guia de migrations da `data-layer` (NEEDS-DECISION do #7):** a primeira migration passa a ser gerada pelo drizzle-kit a partir do schema `app`, com o SQL reescrito à mão, no lugar da migration `--custom` vazia. A migration vazia copia o snapshot anterior, que está vazio, e a geração seguinte tenta criar de novo o que ela criou. Decisão do usuário.
 - **Outras divergências da `data-layer` com o #7:** a skill diz que o `DATABASE_URL_DIRECT` serve "só ao drizzle-kit e aos backups" e que as migrations rodam "uma vez por execução", e o #7 fez diferente (relatório da S9). O retro confere no PR #29 e corrige a skill ou o código.
 - **Actions fixadas por tag no `ci.yml`:** o `CODING_STANDARDS.md` do projeto exige SHA (RNF-SEG-13). A divergência veio do template (A32) e se corrige num PR próprio.
@@ -167,6 +169,8 @@ O que um ticket descobriu e outro precisa receber. Cada item entra no prompt de 
 
 ## Levar à spec B e à R1
 
+- **Bloqueio por conta, enumeração (D1 da retro da A, comentário `RETRO:` da #3 (issuecomment-7413790588)):** critério anterior ao primeiro deploy de produção, porque o cadastro já nasce fechado em produção (A2.20). A conta bloqueada responde como senha errada, sem verificar a senha, com o mesmo status, o mesmo texto e o mesmo tempo de uma verificação, e o titular recebe um aviso por e-mail. O F3 da spec B resolve o conflito com a NF-7. A corrida das tentativas simultâneas fica registrada como limite aceito (NIST SP 800-63B-4, 3.2.2: teto de 100 falhas consecutivas; o rate limit por IP limita cada rajada).
+
 Saiu da análise de registros, auditoria e cotas gratuitas que a sessão acompanhada fez a pedido do usuário (entrada da S3). Os itens da spec A já estão na #3.
 
 - **Backup incremental das tabelas de registro** (`security_events`, `audit_log` e `analytics_events`): o dump noturno exclui os dados delas, um passo exporta só as linhas do dia anterior, e um dump completo roda uma vez por semana. Motivo: o `pg_dump` passa pelo pooler sem compressão, e 100 MB de dados custam cerca de 3 GB dos 5 GB de egress do mês. Decisão do usuário pendente.
@@ -198,6 +202,8 @@ Saiu da análise de registros, auditoria e cotas gratuitas que a sessão acompan
 ## Atritos do harness
 
 Candidatos à retro, cada um com o ponteiro da evidência. Ficam aqui até a retro de alguma spec decidir.
+
+Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 (issuecomment-7413790588). Um atrito aprovado muda de estado aqui quando o commit do harness sair. Adiados: A62, A30 + A31 e A84 (N2). Rejeitados: o Opus como padrão (A20, só o A27 aprovado) e o A16. O A58 foi descartado, e o A39, o A44, o A63, o A68 e o A71 ficam em observação.
 
 | # | Atrito | Evidência | Estado |
 | --- | --- | --- | --- |
@@ -283,6 +289,9 @@ Candidatos à retro, cada um com o ponteiro da evidência. Ficam aqui até a ret
 | A80 | A revisão de spec do `/mattpocock-skills:code-review` roda antes do PR e aponta como falta o que só o corpo do PR ou o plano aprovado registram. No #25, foram o resultado do U12 (achado 12), a verificação (achado 13) e a contagem devolvida pelas funções, que estava no plano (achado 14): metade dos rejects do ticket | relatório da S34; PR #55, achados 12 a 14 | Aberto, 1 ocorrência registrada, sem custo além dos vereditos. Observar nos tickets da spec B. Candidato: a `/ship-ticket` passa ao revisor de spec o plano aprovado e a lista do que o corpo do PR vai registrar |
 | A81 | O prompt da R0.9d (S35) pedia, no passo 3, todos os itens das propostas, e no passo 5 mandava a `next-architecture` ficar igual à do template. Três itens eram dessa skill (#23 item 4; #24 itens 2 e 3 do issuecomment-7315508026), e a sessão parou com eles fora. A sessão acompanhada não conferiu o destino de cada item antes de escrever o passo 5 | relatório da S35; parada do passo 8; PR #56 | Corrigido na hora: os três itens entraram no template (`7e3b100`), e a sessão copiou a skill de novo. É o A33 de novo: um fato do ambiente que o prompt não conferiu. Candidato para o formato de abertura: antes de fixar um arquivo igual ao template, conferir se algum item da sessão o muda |
 | A82 | Na publicação do PR #56, um `sed` apagou as barras invertidas de uma linha do corpo do PR já criado (corrigido com `gh pr edit`), e um comando encadeado falhou numa parte, e o push seguinte rodou assim mesmo. O `CLAUDE.md` do projeto já pede Edit/Write para texto longo e proíbe o pipe antes de `&&`, mas não fala do encadeamento com `;` | relatório da S35 | Aberto, 1 ocorrência, sem efeito no resultado: o push estava aprovado, e o corpo publicado ficou certo. Candidato para a retro: o gotcha do `CLAUDE.md` cobre o encadeamento num passo que publica |
+| A83 | A contagem da linha `Métricas:` e o preflight da `/ship-ticket` usam `jq` escrito à mão: 6 erros na contagem e 2 no preflight. São os "`gh issue view` recusados" da evidência, que eram erros de `jq` e de flags | relatório da S36 (N1); transcrições citadas no `RETRO:` | Aprovado na retro da A: um script que reusa o parser do `retro-evidence.mjs` imprime a linha `Métricas:`, e o passo 10 o chama |
+| A84 | O banco de teste não tem trava: duas rodadas ao mesmo tempo se destroem (mesma causa do A74 e dos 4 bloqueios falsos do verify-gate) | relatório da S36 (N2); #10, #13, #23 | Adiado na retro da A: nada se repetiu desde o gotcha de 26/11, e falta ver o tempo-limite do hook `Stop`. Candidato: o `globalSetup` pega uma trava consultiva |
+| A85 | O `retro-evidence.mjs` rotula os sinais pelo texto do resultado, não pela causa: os "`gh issue view` recusados" eram erros de `jq` e os "`Edit` com access_denied" eram `old_string` não encontrado. A lista de ponteiros omite parte das ocorrências ("+7"), e o quadro "Sessões" não separa o custo por papel (a S36 mediu o A42 com um script à parte) | relatório da S36; `retro-spec-3.md:300-302` | Aberto, 1 ocorrência. O custo por papel já foi aprovado no A42. Candidato: classificar os erros por causa e listar todos os ponteiros |
 
 ## Cota por fase
 
@@ -327,6 +336,7 @@ Uma linha por sessão, copiada do relatório.
 | S33 | F6 + F7 do #24 | Opus | não medido → 73% | 68% (fim da S32) → 79%, incluindo a conferência da S32 |
 | S34 | F6 + F7 do #25 | Opus | janela nova na abertura → 100% na primeira chamada do implementer (HTTP 429); depois da virada, não medido → 37% | 79% (fim da S33) → 87%, incluindo a sessão acompanhada (conferência da S33, revisão do plano do #25 e decisão do achado 24) |
 | S35 | R0.9d, sincronia das skills e dos requisitos | Sonnet | não medido → 61% | 87% (fim da S34) → 91%, incluindo a sessão acompanhada (conferência da S34, prompt da R0.9d e regras novas do template) |
+| S36 | F8, retro da spec A | Opus | não medido → 21% | 91% (fim da S35) → 95%, incluindo a sessão acompanhada (lista inicial, correção do E1 e conferência da S36) |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -336,14 +346,14 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 
 | Métrica | R0-A | R0-B | R1 | R2 | R3 | R4 | R5 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Cota usada (5 h / semana) | | | | | | | |
-| Rodadas de grilling até o G1 | | | | | | | |
+| Cota usada (5 h / semana) | cerca de 200 pontos da semana da S2 à S36, com a sessão acompanhada (cerca de duas semanas inteiras); o limite de 5 h parou o implementer 2 vezes (A54) | | | | | | |
+| Rodadas de grilling até o G1 | — (o F1 da S1 serviu ao projeto todo) | | | | | | |
 | Lacunas no F3 | 12, mais 1 rodada de complemento (registros e cotas) | | | | | | |
-| Tickets / reabertos | 21 (#5 a #25; 13 com `model:opus`) / — | | | | | |
-| Findings (verdadeiros / rejeitados) | | | | | | | |
-| `ASSUMPTION:` que chegaram ao PR | | | | | | | |
-| Escaladas Sonnet → Opus | | | | | | | |
-| Bloqueios do verify-gate (úteis / ruído) | | | | | | | |
+| Tickets / reabertos | 21 (#5 a #25; 13 com `model:opus`) / 0; mais o #48, fora da spec | | | | | |
+| Findings (verdadeiros / rejeitados) | 353 (158 fix, 195 accept) / 61 | | | | | | |
+| `ASSUMPTION:` que chegaram ao PR | 167 itens; 8 `NEEDS-DECISION:`, ao menos 3 deles propostas (A45) | | | | | | |
+| Escaladas Sonnet → Opus | 6 em 8 tickets em Sonnet, mais 1 devida no #5 | | | | | | |
+| Bloqueios do verify-gate (úteis / ruído) | 0 / 4, todos de duas rodadas no mesmo banco de teste (A74, A84) | | | | | | |
 
 ## Entradas
 
@@ -1760,3 +1770,28 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
   - E1: o `retro-evidence.mjs` lê mal a tabela de findings em 12 dos 21 tickets. Até a correção, a linha `Métricas:` é a fonte das contagens. A correção, com teste primeiro, vem antes da S36, depois da virada;
   - P2: em 4 tickets, o agente procurou o código da Better Auth por `require.resolve(better-auth/package.json)`, que o pacote não exporta.
 - **Pendentes do usuário:** o merge do PR #56.
+
+### 04/12/2026 · Sessão 36 · F8 Retro · R0 (spec A) · #3
+
+- **Antes da sessão:** com a sobra da semana, a sessão acompanhada corrigiu o E1 (`0d86ae5`): o `retro-evidence.mjs` passou a ler os findings dos 12 PRs que saíam vazios ou parciais.
+- **Resumo:** a S36, em Opus, conferiu na evidência as 41 linhas da lista inicial (`retro-spec-a-candidatos.md`) e colheu a decisão do usuário sobre cada uma. As decisões estão no comentário `RETRO:` da #3 (issuecomment-7413790588): 8 itens de projeto e 28 de harness aprovados.
+  - A sessão achou a causa do E3 e do E4. Os "`gh issue view` recusados" eram erros de `jq` e de flags, que viraram o N1 (A83). Os "`Edit` com access_denied" eram `old_string` não encontrado, e foram descartados. Os 4 bloqueios do verify-gate foram ruído de duas rodadas no mesmo banco de teste (A74; a trava ficou adiada como A84).
+  - O D1 (bloqueio por conta) teve pesquisa (OWASP Authentication Cheat Sheet, ASVS 5.0.0 6.3.8, NIST SP 800-63B-4 3.2.2) e foi para "Levar à spec B e à R1".
+  - O custo por papel, medido pela sessão nos metadados dos subagentes: implementer 36,9%, sessão principal 21,5%, fix 21,1%, `/code-review` 12,4%, Standards 4,0% e Spec 4,0%.
+- **Portão:** não se aplica. Cada candidato foi decidido pelo usuário.
+- **Conferência:** a pré-condição (merge do PR #56) → ok; a evidência regenerada, com a coluna "Findings" igual à linha `Métricas:` nos 21 tickets → ok; o `RETRO:` publicado, com o A21 do projeto levando a lista do `implementer`, como a sessão acompanhada pediu → ok, conferido; nenhum arquivo mudado → ok.
+- **Decisões do usuário:**
+  - o A20 rejeitado como proposto: o critério do `model:opus` fica, com o Sonnet e a escalada. Aprovado só o A27 (bug de correção é comportamento errado do produto), e a frase do playbook sobre escaladas passa a dizer que o critério muda quando um bug de correção escapa da revisão. A sessão acompanhada recomendou assim, porque a escalada pegou todos os bugs na spec A e o Sonnet com escalada custou de 4 a 7 pontos, contra 8 a 13 em Opus;
+  - o D1 na spec B, antes do primeiro deploy de produção;
+  - adiados o A62, o A84 (N2), o A30 + A31 e o P6 (vai à R0.s); rejeitado o A16;
+  - o R1: apagar a memória do projeto "DB tests: foreground only", que repetia o gotcha do `CLAUDE.md`. Apagada pela sessão acompanhada em 04/12, com o índice.
+- **Métricas da spec A:** preenchidas em "Métricas por spec".
+- **Sinais:** A85 novo (o `retro-evidence.mjs` rotula os sinais pelo texto, não pela causa).
+- **Cota (S36):** 5 h: não medido → 21% · semana: 91% (fim da S35) → 95%, incluindo a lista inicial, a correção do E1 e esta conferência. A semana vira hoje, 04/12, às 12:59.
+- **Harness:** `0d86ae5` (E1). Os 28 itens aprovados vão em blocos, numa sessão acompanhada nova depois da virada:
+  1. o ciclo da `/ship-ticket` e do `implementer.md`: A27, A46 + A75, A42 (nível `xhigh`), A45 (`PROPOSTA:`, com o `protect-paths` testado primeiro), A67, A74, A21, A80 + A28, A69, A56, A54, A55, A79, A73 e A70;
+  2. os scripts: A83 (N1, a linha `Métricas:`), o quadro de custo por papel do A42, o script do A14 (identificadores das skills ausentes do código) e o A25 (`apply-template` parcial);
+  3. o template: A1 + A32 + A65 (actions por SHA e relatório do Playwright, com pesquisa antes), A53 + A82 (dois gotchas), A7 e A3 + A2 (bootstrap);
+  4. o playbook: A27 (a frase do G4), A12, A57 + L4, L12 + A23, A18, a regra das skills de projeto do A14, e o A4, o A6, o A8, o A11 e o A24.
+- **Próximo:** a S37 aplica os itens de projeto do `RETRO:` numa branch `chore/retro-3`; a sessão acompanhada nova faz os blocos do harness; depois, uma sincronia `docs/` leva ao projeto o que os blocos mudarem no template.
+- **Pendentes do usuário:** o P1 (auxiliar que captura o console) na S37 ou como critério da spec B.
