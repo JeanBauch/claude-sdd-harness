@@ -5,8 +5,8 @@ Roteiro operacional do Pipeline A (ver `pesquisa-workflow-agentico.md`, seção 
 ## Antes de começar
 
 - Abra o Claude **na pasta do projeto** (`cd <projeto> && claude`, ou abra a pasta no VS Code). Só assim o `.claude/settings.json` do projeto carrega.
-- Confira em `/plugin` que `superpowers`, `spec-driven-dev`, `engineering`, `agent-architecture-designer` e `supabase` estão **desligados** e que `mattpocock-skills` está ligado.
-- Na primeira vez num repo: `/mattpocock-skills:setup-matt-pocock-skills` (tracker GitHub, labels padrão, single-context), depois `gh label create type:spec`, `gh label create type:ticket` e `gh label create model:opus`.
+- Confira que `superpowers`, `spec-driven-dev`, `engineering`, `agent-architecture-designer` e `supabase` estão **desligados** e que `mattpocock-skills` está ligado: em `/plugin`, ou, onde ele não existe (a extensão do VS Code), pela lista de skills da própria sessão, que não traz nenhuma skill de plugin desligado.
+- Na primeira vez num repo: `/mattpocock-skills:setup-matt-pocock-skills` (tracker GitHub, labels padrão, single-context), depois `gh label create type:spec`, `gh label create type:ticket` e `gh label create model:opus`. O setup não cria os labels de triagem: crie também `needs-triage`, `needs-info`, `ready-for-agent` e `ready-for-human`.
 - Mods: `/quota` (cota do Pro), `/context-lens` (contexto), `/pull-request-pane` (PR, CI e review) e `/flow` (subagentes).
 
 ## Bootstrap de um projeto novo
@@ -27,9 +27,9 @@ Antes da F1. O piloto e o DG Formação fizeram isto à mão e esbarraram em doi
 |---|---|---|---|
 | **F1 Descoberta** | `/effort high`, depois `/mattpocock-skills:grill-with-docs` + descrição curta da ideia | Decisões tomadas; `GLOSSARY.md`; ADRs só do que for difícil de reverter | **G1:** nenhuma pergunta pendente |
 | **F4 System design** (no mesmo grilling) | Peça explicitamente: "agora as decisões técnicas: persistência, fronteiras de módulo, server actions × route handlers, validação" | "Implementation Decisions"; ADRs | **G3:** você aprova cada trade-off |
-| **F2 Spec** | `/mattpocock-skills:to-spec` e peça: critérios de aceite Given/When/Then por história, requisitos não funcionais, seção "Perguntas em aberto: nenhuma" | Issue com label `type:spec` (ainda **sem** `ready-for-agent`) | — |
+| **F2 Spec** | `/mattpocock-skills:to-spec` e peça: critérios de aceite Given/When/Then por história, requisitos não funcionais, seção "Perguntas em aberto: nenhuma" | Issue com label `type:spec` (ainda **sem** `ready-for-agent`: a `to-spec` do Matt manda aplicá-lo ao publicar, e aqui o label fica para o G2) | — |
 | **F3 Lacunas** | Cole o prompt da seção "Prompt F3" abaixo | Lista numerada de lacunas → responda no formato do grilling → spec atualizada | **G2:** zero lacunas abertas → aplique `ready-for-agent` |
-| **F5 Tickets** | `/mattpocock-skills:to-tickets #<spec>` | Sub-issues (`type:ticket`) com `blocked-by` nativo, cada uma autocontida: o texto inteiro dos critérios e os trechos da spec de que o ticket depende, porque o implementer só abre a spec mãe quando o ticket deixa uma dúvida | **G4:** granularidade e dependências aprovadas; marque `model:opus` nos tickets arriscados (ver abaixo) → `/clear` |
+| **F5 Tickets** | `/mattpocock-skills:to-tickets #<spec>` | Sub-issues (`type:ticket`) com `blocked-by` nativo, cada uma autocontida: o texto inteiro dos critérios e os trechos da spec de que o ticket depende, porque o implementer só abre a spec mãe quando o ticket deixa uma dúvida. Um critério dividido entre tickets diz que parte cada um tem. A `/ship-ticket` propõe o desbloqueado de menor número, então a ordem de publicação é a ordem de execução | **G4:** granularidade e dependências aprovadas; marque `model:opus` nos tickets arriscados (ver abaixo) → `/clear` |
 | **F6 + F7 por ticket** | `/ship-ticket` (propõe o próximo ticket livre) ou `/ship-ticket <n>` | Branch `feat/<n>-<slug>` → `implementer` (Sonnet, ou Opus) → reviews com veredito por finding → PR → CI verde | **Você faz o merge** → `/clear` → próximo `/ship-ticket` |
 | **F8 Retro** (ao fechar o spec) | Gere a evidência e rode o `/mattpocock-skills:retro` com o prompt da seção "Prompt F8" | Candidatos com ocorrências e ponteiros → mudanças em branch `chore/retro-<n>` no projeto ou commit `retro(<projeto>): …` no harness | **Você aprova** cada candidato |
 
@@ -48,8 +48,10 @@ Use um subagente general-purpose NOVO (não um fork), somente leitura, para crit
 Ele deve ler a issue (gh issue view <N> --comments), GLOSSARY.md, docs/adr/ e o código atual, e procurar:
 termos vagos ou em conflito com o glossário; atores, estados e erros que faltam; casos de borda e concorrência;
 ciclo de vida dos dados e migrações; critérios de aceite que não dá para testar; requisitos não funcionais
-ausentes (desempenho, segurança, privacidade, acessibilidade); conflitos com ADRs; escopo que vazou; e
-principalmente decisões que um LLM teria de inferir sozinho durante a implementação.
+ausentes (desempenho, segurança, privacidade, acessibilidade); capacidade e cotas (o que cresce sem limite,
+quem controla o volume e qual cota ele consome); conflitos com ADRs; escopo que vazou; para cada critério, que
+interface pública do seam escolhido mostra o comportamento; que campos a biblioteca grava como o cliente manda,
+sem validar; e principalmente decisões que um LLM teria de inferir sozinho durante a implementação.
 Formato: perguntas numeradas, cada uma com uma resposta recomendada, no estilo do grilling. Até 400 palavras.
 Pule estilo e redação.
 ```
@@ -73,6 +75,19 @@ Marque como "caso isolado" o que aparece em um só ticket. Proponha também remo
 ```
 
 As mudanças aprovadas vão para uma branch `chore/retro-<N>` no projeto. As que valem para qualquer projeto viram commit no harness, com o trailer `Retro-Source: <projeto> spec #<N>`.
+
+## Sincronia `docs/`: requisitos e skills entre specs
+
+Correção de requisitos, de skill ou de regra que aparece no F3 ou num ticket não cabe num ticket: o `protect-paths` bloqueia `.claude/**` nas branches `feat/*`. Ela vai num PR `docs/` próprio, fora da `/ship-ticket`:
+
+1. Branch a partir do `main` atualizado: `git switch main`, `git pull --ff-only`, `git switch -c docs/<assunto>`. Assim o upstream não fica em `origin/main`.
+2. Uma tabela, item a item: o que muda, onde e por quê, com o ticket ou o finding de origem. A sessão acompanhada revisa a tabela antes do commit.
+3. A resposta de cada item vai de volta ao ticket ou à spec que o levantou.
+4. Sem os dois reviews (é documentação), com o CI verde e o merge seu.
+5. O que mudou no template do harness chega ao projeto por `apply-template --only <caminho> --force`, rodado por você (o modo auto nega ao agente a escrita em `.claude/hooks`).
+6. Antes do PR, `node <harness>/scripts/skill-identifiers.mjs --project .` lista o que as skills do projeto citam e o código não tem; a lista é de candidatos, e cada um vira correção ou "não verificado".
+
+**Skills do projeto ficam atrás do código se citarem demais.** Regra: cite módulo ou função, nunca arquivo; todo trecho de código vem com o teste que o prova, ou marcado como não verificado (seção "Unverified"). O que se confirma muda de lugar, não some.
 
 ## Definition of Ready (ticket)
 

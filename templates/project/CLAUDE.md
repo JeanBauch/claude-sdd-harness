@@ -15,7 +15,7 @@ Claude Code reads this file instead of AGENTS.md, so the Next.js agent rules are
 
 ## Workflow rules
 
-- Specs and tickets live in GitHub Issues (labels `type:spec`, `type:ticket`); see `docs/agents/issue-tracker.md`. Never put file paths or code in them.
+- Specs and tickets live in GitHub Issues (labels `type:spec`, `type:ticket`); see `docs/agents/issue-tracker.md`. Never put file paths or code of the implementation in them; text quoted from a spec or the requirements stays as written.
 - A spec gets `ready-for-agent` only after the gap review (F3) closes with no open questions; publish it with `needs-triage` until then.
 - One ticket, one branch, one PR: `feat/<ticket#>-<slug>` from `main`, commits `feat(#<ticket>)` / `fix(#<ticket>)`. `/ship-ticket` runs the whole cycle; tickets labelled `model:opus` are implemented with Opus.
 - Never push to `main`, never merge PRs, never edit `.env*` except `.env.example` (variable names and placeholder values only). Lockfiles change only through `pnpm add`/`pnpm remove`, never by hand. The human merges.
