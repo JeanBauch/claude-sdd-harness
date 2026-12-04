@@ -169,6 +169,7 @@ O que um ticket descobriu e outro precisa receber. Cada item entra no prompt de 
 
 ## Levar à spec B e à R1
 
+- **Dados sensíveis no log, auxiliar de teste (P1 da retro da A, comentário `RETRO:` da #3, issuecomment-7413790588):** um auxiliar captura o console nas suítes de banco e falha ao achar e-mail, IP ou token. Entra na spec B junto do logger com lista fechada de chaves, como critério com teste primeiro, por decisão do usuário em 04/12: é código de teste, mexe nas cerca de 40 suítes e pode dar falso positivo. A categoria se repetiu em 5 tickets da spec A (#8, #10, #11, #12 e #24).
 - **Bloqueio por conta, enumeração (D1 da retro da A, comentário `RETRO:` da #3 (issuecomment-7413790588)):** critério anterior ao primeiro deploy de produção, porque o cadastro já nasce fechado em produção (A2.20). A conta bloqueada responde como senha errada, sem verificar a senha, com o mesmo status, o mesmo texto e o mesmo tempo de uma verificação, e o titular recebe um aviso por e-mail. O F3 da spec B resolve o conflito com a NF-7. A corrida das tentativas simultâneas fica registrada como limite aceito (NIST SP 800-63B-4, 3.2.2: teto de 100 falhas consecutivas; o rate limit por IP limita cada rajada).
 
 Saiu da análise de registros, auditoria e cotas gratuitas que a sessão acompanhada fez a pedido do usuário (entrada da S3). Os itens da spec A já estão na #3.
@@ -1795,3 +1796,10 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
   4. o playbook: A27 (a frase do G4), A12, A57 + L4, L12 + A23, A18, a regra das skills de projeto do A14, e o A4, o A6, o A8, o A11 e o A24.
 - **Próximo:** a S37 aplica os itens de projeto do `RETRO:` numa branch `chore/retro-3`; a sessão acompanhada nova faz os blocos do harness; depois, uma sincronia `docs/` leva ao projeto o que os blocos mudarem no template.
 - **Pendentes do usuário:** o P1 (auxiliar que captura o console) na S37 ou como critério da spec B.
+
+### 04/12/2026 · Sessão acompanhada · Destino do P1
+
+- **Decisão do usuário:** o P1 (auxiliar de teste que captura o console) vai para a spec B, junto do logger com lista fechada de chaves, como a sessão acompanhada recomendou. A S37 aplica só os itens 3 a 8 da seção "Projeto" do `RETRO:`.
+- **Motivo:** é código de teste, que pede teste primeiro e os dois reviews, que a branch `chore/` não tem; mexe nas cerca de 40 suítes e pode dar falso positivo.
+- **Próximo:** a S37 começa antes da virada de 12:59, em Sonnet, com a sobra da semana. Se o limite chegar, ela espera a virada e continua.
+- **Pendentes do usuário:** nenhum.
