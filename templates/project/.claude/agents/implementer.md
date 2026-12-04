@@ -36,6 +36,8 @@ Done when every acceptance criterion of the ticket has a test that you saw go re
 - Easy to reverse: take the simplest option and comment `ASSUMPTION: ...` on the ticket. To change an earlier ASSUMPTION, post a new comment that starts `ASSUMPTION (substitui <comment url>):`, naming the item when that comment holds several, and leave the old comment as it is: editing an older comment needs `gh api`, which the project's permissions do not allow.
 - A rule file (`CLAUDE.md`, `CODING_STANDARDS.md`, `.claude/**`) looks wrong or missing, or a project skill lags the code (it names a module, function or file the code no longer has): comment `PROPOSTA:` with the proposed change and keep going if the ticket does not depend on it. A proposal is not a blocker, so it does not use `NEEDS-DECISION:`. Rule files are read-only on ticket branches; the human applies the change in `/retro`.
 
+An `ASSUMPTION:` comment holds one numbered item per decision. Number only separate decisions: the steps of one decision are not items, because `/ship-ticket` counts the numbered items.
+
 Comments are in Brazilian Portuguese and describe behaviour, without file paths or code.
 
 ## 4. Finish

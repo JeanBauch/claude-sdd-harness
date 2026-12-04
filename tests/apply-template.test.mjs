@@ -68,3 +68,36 @@ test('fails when the target directory does not exist', () => {
   const r = apply(join(tempDir(), 'missing'))
   assert.notEqual(r.code, 0)
 })
+
+test('--only copies just the listed files and folders', () => {
+  const target = tempDir()
+  const r = apply(target, '--name', 'demo', '--only', '.claude/hooks/protect-paths.mjs', '--only', '.github')
+  assert.equal(r.code, 0, r.out)
+  assert.deepEqual(allFiles(target).sort(), ['.claude/hooks/protect-paths.mjs', '.github/workflows/ci.yml'])
+  assert.doesNotMatch(r.out, /\.gitignore/)
+})
+
+test('--only with --force overwrites a listed file and leaves the others alone', () => {
+  const target = tempDir()
+  writeFile(target, '.claude/hooks/protect-paths.mjs', 'old\n')
+  writeFile(target, 'CLAUDE.md', 'mine\n')
+  const r = apply(target, '--name', 'demo', '--only', String.raw`.claude\hooks\protect-paths.mjs`, '--force')
+  assert.equal(r.code, 0, r.out)
+  assert.notEqual(readFileSync(join(target, '.claude', 'hooks', 'protect-paths.mjs'), 'utf8'), 'old\n')
+  assert.equal(readFileSync(join(target, 'CLAUDE.md'), 'utf8'), 'mine\n')
+})
+
+test('--only fails on a path the template does not have', () => {
+  const target = tempDir()
+  const r = apply(target, '--only', '.claude/hooks/missing.mjs')
+  assert.notEqual(r.code, 0)
+  assert.match(r.out, /missing\.mjs/)
+  assert.deepEqual(readdirSync(target), [])
+})
+
+test('--only gitignore.append merges the .gitignore lines', () => {
+  const target = tempDir()
+  const r = apply(target, '--only', 'gitignore.append')
+  assert.equal(r.code, 0, r.out)
+  assert.ok(readFileSync(join(target, '.gitignore'), 'utf8').includes('CLAUDE.local.md'))
+})

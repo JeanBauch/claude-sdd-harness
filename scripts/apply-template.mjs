@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // Copies templates/project into a target project.
-// Usage: node scripts/apply-template.mjs <targetDir> [--name <project>] [--force] [--dry-run]
+// Usage: node scripts/apply-template.mjs <targetDir> [--name <project>] [--force] [--dry-run] [--only <path>]...
 //   - never overwrites an existing file unless --force (reported as "skip")
 //   - replaces {{PROJECT_NAME}} in every copied file
 //   - gitignore.append is merged into the target .gitignore (missing lines only), not copied
+//   - --only <path> (repeatable) copies just that template file or folder, for syncing one hook by hand;
+//     the .gitignore merge then runs only when `gitignore.append` is listed
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -12,20 +14,29 @@ const templateDir = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'temp
 const GITIGNORE_FRAGMENT = 'gitignore.append'
 
 function parseArgs(argv) {
-  const opts = { target: null, name: null, force: false, dryRun: false }
+  const opts = { target: null, name: null, force: false, dryRun: false, only: [] }
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
     if (a === '--name') opts.name = argv[++i]
     else if (a === '--force') opts.force = true
     else if (a === '--dry-run') opts.dryRun = true
+    else if (a === '--only') opts.only.push(normalize(argv[++i]))
     else if (!opts.target) opts.target = a
     else throw new Error(`unexpected argument: ${a}`)
   }
-  if (!opts.target) throw new Error('usage: apply-template.mjs <targetDir> [--name <project>] [--force] [--dry-run]')
+  if (!opts.target) throw new Error('usage: apply-template.mjs <targetDir> [--name <project>] [--force] [--dry-run] [--only <path>]...')
   opts.target = resolve(opts.target)
   opts.name ??= basename(opts.target)
   return opts
 }
+
+/** A template-relative path with forward slashes and no leading ./ or trailing slash. */
+function normalize(path) {
+  if (!path) throw new Error('--only needs a path')
+  return path.replaceAll('\\', '/').replace(/^\.\//, '').replace(/\/+$/, '')
+}
+
+const isListed = (rel, only) => only.some((p) => rel === p || rel.startsWith(`${p}/`))
 
 function templateFiles(dir, prefix = '') {
   return readdirSync(dir).flatMap((entry) => {
@@ -54,9 +65,12 @@ function main() {
     console.error(`target directory not found: ${opts.target}`)
     process.exit(1)
   }
+  const all = templateFiles(templateDir)
+  for (const p of opts.only) if (!all.some((rel) => isListed(rel, [p]))) throw new Error(`--only: the template has no ${p}`)
   const report = []
-  for (const rel of templateFiles(templateDir)) {
+  for (const rel of all) {
     if (rel === GITIGNORE_FRAGMENT) continue
+    if (opts.only.length && !isListed(rel, opts.only)) continue
     const dest = join(opts.target, rel)
     const exists = existsSync(dest)
     if (exists && !opts.force) {
@@ -69,7 +83,7 @@ function main() {
     mkdirSync(dirname(dest), { recursive: true })
     writeFileSync(dest, content)
   }
-  report.push(mergeGitignore(opts.target, opts.dryRun))
+  if (!opts.only.length || opts.only.includes(GITIGNORE_FRAGMENT)) report.push(mergeGitignore(opts.target, opts.dryRun))
   console.log(`${opts.dryRun ? '[dry run] ' : ''}apply-template → ${opts.target} (project: ${opts.name})`)
   for (const line of report) console.log(`  ${line}`)
 }

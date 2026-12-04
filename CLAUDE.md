@@ -11,7 +11,9 @@ Design and rationale: `docs/pesquisa-workflow-agentico.md`. Phase-by-phase playb
 ## Commands
 - Test: `npm test` (zero dependencies)
 - Preview applying the template: `node scripts/apply-template.mjs <dir> --name <project> --dry-run`
+- Sync one template file or folder into a project (run by the user: the auto-mode classifier denies the agent writes to `.claude/hooks`): `node scripts/apply-template.mjs <dir> --only <path> --force`
 - Retro evidence for a spec: `node scripts/retro-evidence.mjs --project <dir> --spec <n> --out <file>`
+- Skill citations the code lacks, for the `docs/` sync: `node scripts/skill-identifiers.mjs --project <dir>`
 
 ## Rules
 - Change a hook test-first: add the failing case in `tests/`, then change the hook.

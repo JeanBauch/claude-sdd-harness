@@ -9,6 +9,9 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from '
 import { homedir } from 'node:os'
 import { join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { parseFindings } from '../templates/project/.claude/scripts/findings.mjs'
+
+export { parseFindings }
 
 const LARGE_RESULT_CHARS = 20_000
 const HOOKS = ['verify-gate', 'protect-paths', 'git-guardrails', 'format']
@@ -177,34 +180,51 @@ export function scanTranscripts(dir, { since, until } = {}) {
   }
 }
 
-/**
- * Rows of the findings table that /ship-ticket puts in each PR body: a "Veredito" (or "Verdict") column,
- * the finding in the "Finding"/"Achado" column (else the first), the reason in the column after the verdict.
- * Verdicts may be bold or annotated ("**fix**", "fix (F1)"); cells may hold escaped pipes ("\|").
- */
-export function parseFindings(body = '') {
-  const rows = body.split('\n').filter((l) => l.trim().startsWith('|'))
-  const cells = (l) =>
-    l
-      .trim()
-      .replace(/^\|/, '')
-      .replace(/(?<!\\)\|$/, '')
-      .split(/(?<!\\)\|/)
-      .map((c) => c.trim().replaceAll('\\|', '|'))
-  const header = rows.findIndex((l) => cells(l).some((c) => /^(veredito|verdict)$/i.test(c)))
-  if (header < 0) return []
-  const headerCells = cells(rows[header])
-  const verdictCol = headerCells.findIndex((c) => /^(veredito|verdict)$/i.test(c))
-  const findingCol = Math.max(0, headerCells.findIndex((c) => /^(finding|achado)/i.test(c)))
-  const out = []
-  for (const row of rows.slice(header + 1)) {
-    const c = cells(row)
-    if (c.every((x) => /^:?-+:?$/.test(x))) continue
-    const verdict = /^[*_`\s]*(fix|accept|reject)\b/i.exec(c[verdictCol] ?? '')?.[1].toLowerCase()
-    if (!verdict) break
-    out.push({ finding: c[findingCol], verdict, reason: c[verdictCol + 1] ?? '' })
+// Relative price of a token by model family, and of each kind of token against a plain input token. These are
+// assumptions that keep the shares comparable between roles, not a bill: check the current pricing before reading
+// the cost column as money.
+const MODEL_WEIGHT = [[/opus/i, 5], [/sonnet/i, 3], [/haiku/i, 1]]
+const TOKEN_WEIGHT = { input_tokens: 1, cache_creation_input_tokens: 1.25, cache_read_input_tokens: 0.1, output_tokens: 5 }
+
+/** The role of a subagent from its .meta.json: implementer, fix, standards, spec, code-review (the built-in reviewers) or the agent type. */
+function roleOf(meta) {
+  const description = String(meta.description ?? '')
+  if (meta.agentType === 'implementer') return /^fix/i.test(description) ? 'fix' : 'implementer'
+  if (meta.agentType === 'general-purpose') return /standards/i.test(description) ? 'standards' : /spec/i.test(description) ? 'spec' : 'code-review'
+  return meta.agentType ?? 'unknown'
+}
+
+/** Relative cost of the transcripts by role: the main session, and each subagent by its .meta.json. */
+export function costByRole(dir, { since, until } = {}) {
+  const from = since ? Date.parse(since) : -Infinity
+  const to = until ? Date.parse(until) : Infinity
+  const roles = new Map()
+  for (const file of jsonlFiles(dir)) {
+    const metaFile = file.replace(/\.jsonl$/, '.meta.json')
+    const role = existsSync(metaFile) ? roleOf(JSON.parse(readFileSync(metaFile, 'utf8'))) : 'principal'
+    const entry = roles.get(role) ?? roles.set(role, { role, cost: 0, tokens: 0 }).get(role)
+    const seen = new Set()
+    for (const line of readFileSync(file, 'utf8').split('\n')) {
+      if (!line.trim()) continue
+      let e
+      try {
+        e = JSON.parse(line)
+      } catch {
+        continue
+      }
+      const ts = Date.parse(e.timestamp ?? '')
+      const usage = e.type === 'assistant' ? e.message?.usage : null
+      if (!usage || !(ts >= from && ts <= to) || (e.message.id && seen.has(e.message.id))) continue
+      if (e.message.id) seen.add(e.message.id)
+      const weight = MODEL_WEIGHT.find(([re]) => re.test(e.message.model ?? ''))?.[1] ?? 3
+      for (const [key, factor] of Object.entries(TOKEN_WEIGHT)) {
+        entry.tokens += usage[key] ?? 0
+        entry.cost += weight * factor * (usage[key] ?? 0)
+      }
+    }
   }
-  return out
+  const total = [...roles.values()].reduce((sum, r) => sum + r.cost, 0)
+  return [...roles.values()].map((r) => ({ ...r, share: total ? r.cost / total : 0 })).sort((a, b) => b.cost - a.cost)
 }
 
 /** Runs gh in `cwd` and parses its JSON output. */
@@ -245,7 +265,9 @@ export function collect({ spec, transcriptsDir, gh, since, until }) {
     spec: specIssue,
     window: { since: since ?? specIssue.createdAt, until: until ?? specIssue.closedAt ?? null },
     tickets,
-    transcripts: transcriptsDir ? scanTranscripts(transcriptsDir, { since: since ?? specIssue.createdAt, until: until ?? undefined }) : null,
+    transcripts: transcriptsDir
+      ? { ...scanTranscripts(transcriptsDir, { since: since ?? specIssue.createdAt, until: until ?? undefined }), costByRole: costByRole(transcriptsDir, { since: since ?? specIssue.createdAt, until: until ?? undefined }) }
+      : null,
   }
 }
 
@@ -305,6 +327,13 @@ export function render(report) {
       out.push(`## Resultados de ferramenta grandes (> ${LARGE_RESULT_CHARS / 1000} mil caracteres)`, '', 'Candidatos a *Tool economy*.', '')
       out.push('| Origem | Vezes | Caracteres | Exemplo |', '|---|---|---|---|')
       for (const k of [...byKey.values()].sort((a, b) => b.chars - a.chars).slice(0, 10)) out.push(`| ${cell(k.key)} | ${k.count} | ${k.chars.toLocaleString('pt-BR')} | ${k.pointer} |`)
+      out.push('')
+    }
+
+    if (tr.costByRole?.length) {
+      out.push('## Custo por papel', '', 'Custo relativo ponderado pelo modelo e pelo tipo de token (premissas no código, em `MODEL_WEIGHT`): serve para comparar papéis, não é fatura.', '')
+      out.push('| Papel | Parcela | Custo relativo | Tokens |', '|---|---|---|---|')
+      for (const r of tr.costByRole) out.push(`| ${r.role} | ${(r.share * 100).toFixed(1).replace('.', ',')}% | ${Math.round(r.cost).toLocaleString('pt-BR')} | ${r.tokens.toLocaleString('pt-BR')} |`)
       out.push('')
     }
 

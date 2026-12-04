@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { tempDir, writeFile } from './helpers.mjs'
-import { collect, parseFindings, render, scanTranscripts, transcriptsDirFor } from '../scripts/retro-evidence.mjs'
+import { collect, costByRole, parseFindings, render, scanTranscripts, transcriptsDirFor } from '../scripts/retro-evidence.mjs'
 
 const T0 = '2026-11-16T10:00:00.000Z'
 const at = (min) => new Date(Date.parse(T0) + min * 60_000).toISOString()
@@ -240,4 +240,45 @@ test('searches that find nothing are not errors', () => {
     ],
   })
   assert.equal(scanTranscripts(dir, { since: T0 }).signals.length, 0)
+})
+
+const usageEntry = (min, msgId, model, usage) => ({
+  type: 'assistant',
+  timestamp: at(min),
+  gitBranch: 'feat/9-volume',
+  message: { id: msgId, model, usage, content: [{ type: 'text', text: 'x' }] },
+})
+
+test('costByRole weights tokens by model and splits subagents by their meta file', () => {
+  const dir = transcripts({
+    's1.jsonl': [usageEntry(1, 'a', 'claude-sonnet-5-5', { input_tokens: 1000, output_tokens: 100 })],
+    's1/subagents/agent-i.jsonl': [usageEntry(2, 'b', 'claude-opus-5-5', { input_tokens: 1000, output_tokens: 100 })],
+    's1/subagents/agent-f.jsonl': [usageEntry(3, 'c', 'claude-opus-5-5', { input_tokens: 500, output_tokens: 50 })],
+    's1/subagents/agent-s.jsonl': [usageEntry(4, 'd', 'claude-opus-5-5', { input_tokens: 500, output_tokens: 50 })],
+    's1/subagents/agent-r.jsonl': [
+      usageEntry(5, 'e', 'claude-opus-5-5', { input_tokens: 250, output_tokens: 25 }),
+      usageEntry(5, 'e', 'claude-opus-5-5', { input_tokens: 250, output_tokens: 25 }),
+      usageEntry(-600, 'old', 'claude-opus-5-5', { input_tokens: 9999, output_tokens: 9999 }),
+    ],
+  })
+  const meta = (id, agentType, description) => writeFile(dir, `s1/subagents/agent-${id}.meta.json`, JSON.stringify({ agentType, description }))
+  meta('i', 'implementer', 'Implement ticket #9')
+  meta('f', 'implementer', 'Fix review findings for ticket #9')
+  meta('s', 'general-purpose', 'Standards review of #9 diff')
+  meta('r', 'general-purpose', undefined)
+  const roles = Object.fromEntries(costByRole(dir, { since: T0 }).map((r) => [r.role, r]))
+  assert.deepEqual(Object.keys(roles).sort(), ['code-review', 'fix', 'implementer', 'principal', 'standards'])
+  assert.equal(roles.implementer.share + roles.fix.share + roles.standards.share + roles['code-review'].share + roles.principal.share > 0.999, true)
+  assert.ok(roles.implementer.cost > roles.principal.cost, 'opus costs more per token than sonnet')
+  assert.ok(roles['code-review'].cost < roles.implementer.cost, 'a message repeated in the file is counted once, and the entry before the window not at all')
+})
+
+test('render prints the cost-by-role table', () => {
+  const report = {
+    spec: { number: 1, title: 'S', createdAt: T0 },
+    window: { since: T0, until: null },
+    tickets: [],
+    transcripts: { sessions: [], signals: [], largeResults: [], costByRole: [{ role: 'implementer', cost: 10, share: 0.5, tokens: 100 }, { role: 'principal', cost: 10, share: 0.5, tokens: 100 }] },
+  }
+  assert.match(render(report), /## Custo por papel[\s\S]*\| implementer \| 50,0% \|/)
 })

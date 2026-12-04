@@ -27,6 +27,7 @@
       "Bash(gh pr checks *)",
       "Bash(gh pr create *)",
       "Bash(gh run view *)",
+      "Bash(node .claude/scripts/*)",
       "Bash(git pull --ff-only*)",
       "Bash(git status*)",
       "Bash(git diff*)",

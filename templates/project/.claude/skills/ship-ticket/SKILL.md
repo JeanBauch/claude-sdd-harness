@@ -21,11 +21,10 @@ Check each of these. If any fails, stop and say which one:
 
 - `git status --porcelain` is empty.
 - `git switch main` and `git pull --ff-only` succeed.
-- The ticket is open and labelled `type:ticket`, and every `blockedBy` issue is closed.
-- Its parent spec has `ready-for-agent`.
+- `node .claude/scripts/ticket-state.mjs preflight <n>` prints `ok` on every line: the ticket is open and labelled `type:ticket`, every `blockedBy` issue is closed, and its parent spec has `ready-for-agent`. Read the ticket's state through this script, not through a hand-written `jq`.
 - The local services the tests need are up: if the project's `CLAUDE.md` lists a command that starts them (a database container, for example), run it and check that it succeeds. If it fails because the Docker engine is not running, stop and ask the human to open Docker Desktop; do not hunt for the executable.
 
-Note whether the ticket has the `model:opus` label.
+Note the `model:` line the script prints: `opus` means the ticket has the `model:opus` label.
 
 ## 3. Branch
 
@@ -104,11 +103,11 @@ Done when every check passes.
 
 ## 10. Report
 
-Comment on the ticket with one line:
+Run `node .claude/scripts/ticket-state.mjs metrics <n> --pr <pr>` and comment its output on the ticket as it is, one line:
 
 `Métricas: modelo=<sonnet|opus|sonnet→opus> · findings=<fix>/<accept>/<reject> · assumptions=<n> · ci-vermelho=<n>`
 
-`findings` counts the rows of the PR's findings table, one verdict each, including the items the fix call returned. `assumptions` counts the ASSUMPTION items on the ticket: each numbered item of an ASSUMPTION comment is one, and a comment without numbered items is one. An item that a later `ASSUMPTION (substitui ...)` comment replaces counts once.
+Do not count by hand: the script reads the PR's findings table, the ASSUMPTION comments, the escalation comment and the failed CI runs by fixed rules (its header lists them). Pass `--ci-red <n>` when a red check was not a workflow run, such as a code scanning alert.
 
 Then tell the human:
 
