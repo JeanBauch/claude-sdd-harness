@@ -9,6 +9,18 @@ Roteiro operacional do Pipeline A (ver `pesquisa-workflow-agentico.md`, seção 
 - Na primeira vez num repo: `/mattpocock-skills:setup-matt-pocock-skills` (tracker GitHub, labels padrão, single-context), depois `gh label create type:spec`, `gh label create type:ticket` e `gh label create model:opus`.
 - Mods: `/quota` (cota do Pro), `/context-lens` (contexto), `/pull-request-pane` (PR, CI e review) e `/flow` (subagentes).
 
+## Bootstrap de um projeto novo
+
+Antes da F1. O piloto e o DG Formação fizeram isto à mão e esbarraram em dois problemas (A2 e A3); aqui está a ordem que funciona.
+
+1. **Esqueleto:** `pnpm create next-app@latest` com TypeScript, ESLint, Tailwind, App Router, pasta `src/` e o alias `@/*`. O create-next-app 16.4 já gera `partialPrefetching`: não repita esse passo.
+2. **Dependências de teste e formatação:** `pnpm add -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/dom @playwright/test prettier eslint-config-prettier`. Não instale `vite-tsconfig-paths`: o Vite 8 resolve o `paths` do tsconfig sozinho (`resolve.tsconfigPaths`, já no template).
+3. **Scripts do `package.json`** que o `CLAUDE.md` do template cita: `typecheck` (`next typegen && tsc --noEmit`), `test` (`vitest run`), `test:e2e` (`playwright test`), `format` e `format:check` (`prettier`).
+4. **Template:** `node <harness>/scripts/apply-template.mjs <projeto> --name "<Nome>" --dry-run`, depois sem o `--dry-run`. Ele traz `vitest.config.mts`, `playwright.config.ts`, um teste de fumaça de cada tipo (`src/app/page.test.tsx` e `e2e/home.spec.ts`, que dependem do `<h1>` da página inicial gerada), o `ci.yml` e as linhas do Playwright no `.gitignore`. Troque os testes de fumaça por testes reais quando existirem.
+5. **Confira tudo verde** antes do primeiro commit: `pnpm format:check`, `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` e `pnpm exec playwright install chromium` seguido de `pnpm test:e2e`. Depois `git init` e o primeiro commit.
+6. **Reinicie a sessão.** O `.claude/settings.json` do projeto só carrega no início da sessão: na primeira sessão de um projeto novo os plugins do usuário ficam ligados e os hooks, desligados. Feche o Claude e abra de novo na pasta, e confira `/plugin` e `/hooks`. Sem isso o bootstrap vira duas sessões (foi o que aconteceu no DG Formação).
+7. **Smoke test dos hooks** (os de `tests/` do harness mostram como) e, no GitHub, o repositório, o ruleset `protect-main`, os labels e o `/mattpocock-skills:setup-matt-pocock-skills`, cada um com a sua confirmação.
+
 ## Fases
 
 | Fase | Comando | Sai daqui | Portão (você) |

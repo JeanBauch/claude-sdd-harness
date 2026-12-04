@@ -54,7 +54,7 @@ function mergeGitignore(target, dryRun) {
   if (missing.length === 0) return 'keep      .gitignore (already has the Claude Code entries)'
   if (!dryRun) {
     const prefix = current && !current.endsWith('\n') ? '\n' : ''
-    appendFileSync(file, `${prefix}\n# Claude Code (local only)\n${missing.join('\n')}\n`)
+    appendFileSync(file, `${prefix}\n# Added by the harness template\n${missing.join('\n')}\n`)
   }
   return `append    .gitignore (+${missing.length} lines)`
 }
