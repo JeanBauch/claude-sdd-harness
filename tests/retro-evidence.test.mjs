@@ -136,6 +136,23 @@ test('parses the findings table of a PR body', () => {
   ])
 })
 
+test('parses the findings table formats the PRs grew: a # column, bold or annotated verdicts and escaped pipes', () => {
+  const body = [
+    '| # | Achado (origem) | Veredito | Motivo |',
+    '| --- | --- | --- | --- |',
+    '| 1 | CR: token no log | **fix** | agora sem causa |',
+    '| 2 | Std: nome `a \\| b` | fix (F1) | constante única |',
+    '| 3 | Spec: falta U12 | reject | está no PR |',
+    '| 4 | CR: limite de ids | Accept | caso remoto |',
+  ].join('\n')
+  assert.deepEqual(parseFindings(body), [
+    { finding: 'CR: token no log', verdict: 'fix', reason: 'agora sem causa' },
+    { finding: 'Std: nome `a | b`', verdict: 'fix', reason: 'constante única' },
+    { finding: 'Spec: falta U12', verdict: 'reject', reason: 'está no PR' },
+    { finding: 'CR: limite de ids', verdict: 'accept', reason: 'caso remoto' },
+  ])
+})
+
 function fakeGh(data) {
   return (args) => {
     const key = args.join(' ')
