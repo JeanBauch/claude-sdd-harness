@@ -1820,3 +1820,15 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Cota (S37):** 5 h: 33% (reseta às 14:50) · semana: 95% (fim da S36) → 96%. A semana vira hoje, 04/12, às 13:00.
 - **Próximo:** o usuário revisa e faz o merge do PR #57. Depois, a sessão acompanhada nova faz os 4 blocos do harness, e uma sincronia `docs/` leva ao projeto o que os blocos mudarem no template. O D1 e o P1 entram na spec B.
 - **Pendentes do usuário:** o merge do PR #57; o destino do `PROFILES.md` e do `STAFF.md` linha 72.
+
+### 04/12/2026 · Sessão acompanhada · Bloco 1 da retro da spec A (harness)
+
+- **Feito:** `9bf86b7`, com o trailer `Retro-Source`, CI verde. Itens: A27, A46 + A75, A42, A45, A67, A74, A21 (pré-carga por área), A80 + A28, A69, A56, A54, A55, A79, A73 e A70.
+  - A45 com teste primeiro: a mensagem do `protect-paths` e a contagem do `retro-evidence.mjs` (coluna nova `PROPOSTA`) passaram a usar `PROPOSTA:`. A suíte foi de 108 verdes, com os 2 vermelhos antes, para 108 verdes;
+  - `ship-ticket`: bug de correção definido, `/code-review` com `xhigh`, fontes de padrões, plano aprovado e o que o PR registra passados ao review do Matt, revisão única do diff do fix que cria módulo ou muda contrato, comando de cada tipo de teste do diff, suíte em primeiro plano, Docker, `SendMessage` depois do limite de 5 h, watch só com todos os jobs, fix do CI no modelo atual e fecho com o `/usage` e o `/relatorio-sessao`;
+  - `implementer`: pré-carrega só `tdd` e `next-architecture`; `react-state` e `seo` por área; vermelho por mutação; `PROPOSTA:`; suíte em primeiro plano;
+  - playbook: a frase das escaladas, o `PROPOSTA:`; o A79 foi para o formato de abertura deste prompt.
+- **Não verificado:** a chamada da revisão do fix, `code-review` com `xhigh <sha antes do fix>`, parte do princípio de que a skill aceita um ponto de partida; se não aceitar, o primeiro ticket que a usar mostra, e o texto muda.
+- **Efeito no projeto:** o `implementer.md` do projeto tem lista própria de skills e não recebe esta mudança até a sincronia `docs/`.
+- **Próximo:** bloco 2 (scripts: N1, quadro de custo por papel, script do A14, A25), depois os blocos 3 e 4 e a sincronia `docs/`. O PR #57 segue aberto.
+- **Pendentes do usuário:** o merge do PR #57; o destino do `PROFILES.md` e do `STAFF.md` linha 72 (recomendei deixar).
