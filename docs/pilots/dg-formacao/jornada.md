@@ -1803,3 +1803,20 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Motivo:** é código de teste, que pede teste primeiro e os dois reviews, que a branch `chore/` não tem; mexe nas cerca de 40 suítes e pode dar falso positivo.
 - **Próximo:** a S37 começa antes da virada de 12:59, em Sonnet, com a sobra da semana. Se o limite chegar, ela espera a virada e continua.
 - **Pendentes do usuário:** nenhum.
+
+### 04/12/2026 · Sessão 37 · F8 Retro, mudanças do projeto · R0 (spec A) · #3, PR #57
+
+- **Resumo:** a S37, em Sonnet, aplicou na branch `chore/retro-3` os itens 3 a 8 da seção "Projeto" do `RETRO:` (`08fade1`, 12 arquivos, +271/−212). O PR #57 está aberto, com os 4 checks verdes.
+  - A21: a `CONFIG.md` da `auth-identity` foi fatiada em seis arquivos por assunto (`CONFIG`, `PASSWORD-RESET`, `SIGN-IN`, `EMAIL-LINKS`, `HTTP-HANDLER`, `PRIVATE-AREA`), com a seção "Branches" do `SKILL.md` listando cada um;
+  - A65: o E2E que falha passa a enviar a pasta `test-results/`, sem o relatório HTML e sem mudar o `playwright.config.ts`;
+  - P4: o texto da trava de linha deixa de dizer "comes in R3", porque ela existe desde o #25;
+  - os outros itens tocaram `data-layer`, `relatorio-sessao` e `implementer.md`.
+- **Portão:** merge do PR #57, pendente (decisão do usuário).
+- **Conferência:** a pré-condição (branch a partir do `main` com o #56) → ok; evidência com comando e saída (`format:check`, `git grep`, links entre os seis arquivos, diff linha a linha da `CONFIG.md`, `gh pr checks`) → ok; texto publicado na #3 igual ao aprovado → ok; reviews → não se aplica (branch `chore/`, como decidido); `ASSUMPTION:` → nenhuma; CI → ok, 4 de 4. Não vi o diff do PR: a conferência é do relatório, e o `gh` mostrou só estado e checks.
+- **Pontos a decidir ou acompanhar:**
+  - o `PROFILES.md` e a linha 72 do `STAFF.md` descrevem código da R3 e ficaram de fora dos quatro textos da P4. A sessão deixou a decisão ao usuário, e ela não está registrada;
+  - o A65 do template (bloco 3 do harness) deve partir do que o projeto já fez (`test-results/` sem HTML) e da pesquisa prevista, em vez de repetir a escolha.
+- **Sinais:** nenhum novo. O único atrito foi um `cd` para `node_modules` que mudou o diretório da sessão e foi desfeito na chamada seguinte.
+- **Cota (S37):** 5 h: 33% (reseta às 14:50) · semana: 95% (fim da S36) → 96%. A semana vira hoje, 04/12, às 13:00.
+- **Próximo:** o usuário revisa e faz o merge do PR #57. Depois, a sessão acompanhada nova faz os 4 blocos do harness, e uma sincronia `docs/` leva ao projeto o que os blocos mudarem no template. O D1 e o P1 entram na spec B.
+- **Pendentes do usuário:** o merge do PR #57; o destino do `PROFILES.md` e do `STAFF.md` linha 72.
