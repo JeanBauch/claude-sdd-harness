@@ -52,7 +52,7 @@ export function ruleLayerReason(filePath, cwd) {
   if (!isRule) return null
   const branch = spawnSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { cwd: root, encoding: 'utf8' }).stdout.trim()
   if (!TICKET_BRANCH.test(branch)) return null
-  return `rule files are read-only on ticket branch ${branch}; comment NEEDS-DECISION: on the ticket with the rule change, and the human applies it in /retro`
+  return `rule files are read-only on ticket branch ${branch}; comment PROPOSTA: on the ticket with the rule change, and the human applies it in /retro`
 }
 
 const input = await readStdinJson()

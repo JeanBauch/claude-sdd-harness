@@ -60,7 +60,8 @@ for (const rel of ruleFiles) {
     const root = repoOn('feat/9-volume-test')
     const r = runHook('protect-paths.mjs', editIn(root, rel))
     assert.equal(r.code, 2, r.stderr)
-    assert.match(r.stderr, /NEEDS-DECISION/)
+    assert.match(r.stderr, /PROPOSTA:/)
+    assert.doesNotMatch(r.stderr, /NEEDS-DECISION/)
   })
 }
 

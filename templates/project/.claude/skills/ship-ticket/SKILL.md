@@ -23,7 +23,7 @@ Check each of these. If any fails, stop and say which one:
 - `git switch main` and `git pull --ff-only` succeed.
 - The ticket is open and labelled `type:ticket`, and every `blockedBy` issue is closed.
 - Its parent spec has `ready-for-agent`.
-- The local services the tests need are up: if the project's `CLAUDE.md` lists a command that starts them (a database container, for example), run it and check that it succeeds.
+- The local services the tests need are up: if the project's `CLAUDE.md` lists a command that starts them (a database container, for example), run it and check that it succeeds. If it fails because the Docker engine is not running, stop and ask the human to open Docker Desktop; do not hunt for the executable.
 
 Note whether the ticket has the `model:opus` label.
 
@@ -41,25 +41,31 @@ Read the report's `Status`:
 - `stuck`: go to step 7 (escalation).
 - `done`: go on.
 
+If the 5-hour usage limit stops the implementer mid-run, wait for the window to reset and resume the same implementer with SendMessage: its uncommitted work is still in the branch, and a new call would start over.
+
 ## 5. Verify
 
-Run `pnpm format:check`, `pnpm typecheck`, `pnpm lint` and `pnpm test` yourself, in the CI's order and each on its own, with `CI=true` set as the CI sets it (in Bash: `CI=true pnpm test`). Some tools behave differently under `CI=true` (typescript-eslint, for one), so a run without it does not predict the CI. Typecheck goes before lint because `next typegen` writes the route types the typed lint rules read: in the other order, generated types left on disk by an earlier run pass the lint locally, and the CI's clean checkout fails it. Then run each command in the ticket's verification section that these four do not cover (a build, an E2E run), in the order the ticket gives. `git log main..HEAD --oneline` must show at least one `feat(#<n>)` commit.
+Run `pnpm format:check`, `pnpm typecheck`, `pnpm lint` and `pnpm test` yourself, in the CI's order and each on its own, with `CI=true` set as the CI sets it (in Bash: `CI=true pnpm test`). Run the test suite in the foreground, with the shell tool's maximum timeout: a suite that uses the test database can outlast the default 120 s, and a second run on the same database, such as one left in the background, destroys the first. Some tools behave differently under `CI=true` (typescript-eslint, for one), so a run without it does not predict the CI. Typecheck goes before lint because `next typegen` writes the route types the typed lint rules read: in the other order, generated types left on disk by an earlier run pass the lint locally, and the CI's clean checkout fails it. Then run each command in the ticket's verification section that these four do not cover (a build, an E2E run), in the order the ticket gives, and the command of each kind of test that the diff adds or changes even when the section does not list it (a new E2E test means the build and the E2E run). `git log main..HEAD --oneline` must show at least one `feat(#<n>)` commit.
 
 Done when all four, and the ticket's own commands, exit 0. Their output is the PR's evidence.
 
 ## 6. Review
 
-Run the Skill tool with `code-review` (args `main`), then with `mattpocock-skills:code-review` (args `main`).
+Run the Skill tool with `code-review` (args `xhigh main`), then with `mattpocock-skills:code-review` (args `main`). Give `mattpocock-skills:code-review` three things in its prompt: the sources of standards (`CODING_STANDARDS.md`, `CLAUDE.md` and the pattern skills the implementer loads); the plan the human approved, when the session has one; and what the PR body will record (the verification output and the red runs), so the Spec axis does not flag as missing what only the PR holds.
 
 Give every finding a verdict:
 
-- **fix**: correctness bugs are always fixed, unless the spec explicitly requires the behaviour.
+- **fix**: correctness bugs are always fixed, unless the spec explicitly requires the behaviour. A correctness bug is wrong behaviour of the product: the code does what the spec, or a user, would call wrong. Style, naming, a missing test and a doc that lags the code are not correctness bugs.
 - **accept**: a real issue you choose to carry. Give the reason.
 - **reject**: false positive, or contradicts the spec. Give the reason.
 
 Before the fix call, check step 7: when step 4 ran on Sonnet and at least one **fix** finding is a correctness bug, escalate now, so the fix call runs on Opus. Then send all the **fix** findings to a new `implementer` call in fix mode, listing each finding with its file and failure scenario, on the model step 4 used or on Opus if you escalated. Then repeat step 5.
 
 A finding that both reviews report gets one verdict, citing both.
+
+A project skill that lags the code is not a finding: reject it, citing the `PROPOSTA:` comment the implementer left on the ticket, or leave that comment yourself.
+
+When a fix call creates a module or changes a contract (a signature, a route, a schema, a setting other code reads), review the fix diff once, alone, with `code-review` (args `xhigh <sha before the fix>`). What it returns goes in the findings table with a verdict like the rest; a fix for those findings is not reviewed again.
 
 Done when every finding has a verdict, the fixes are committed, and step 5 is green again.
 
@@ -84,10 +90,10 @@ Escalate once per ticket. If Opus also returns `stuck`, stop and hand the failin
 
 ## 9. CI
 
-`gh pr checks <pr> --watch`. Right after a push, it can exit 1 with "no checks reported" because GitHub has not registered the checks yet: that is not a failure. Run it again once `gh pr checks <pr>` lists them. When it goes red:
+`gh pr checks <pr> --watch`. Right after a push, it can exit 1 with "no checks reported" because GitHub has not registered the checks yet: that is not a failure. Start the watch only when `gh pr checks <pr>` lists every job of the workflows (compare with the job names in `.github/workflows/`), because a watch begun on a partial list can end green without the main job. When it goes red:
 
 1. Read the failure. For a workflow job, `gh run view <run-id> --log-failed`. For a code scanning check such as CodeQL, which has no job log, read the open alerts on the PR: `gh api "repos/{owner}/{repo}/code-scanning/alerts?pr=<pr>&state=open"`. Filter by `pr`, not by `ref`: depending on the setup, CodeQL analyses the PR's head ref or its merge ref.
-2. Fix it through the implementer in fix mode, with the model of step 4; a failure that is a correctness bug escalates as in step 7. Fix a code scanning alert in the code: dismissing one on GitHub is the human's decision.
+2. Fix it through the implementer in fix mode, on the model the ticket runs on now (Opus once it has escalated); a failure that is a correctness bug escalates as in step 7. Fix a code scanning alert in the code: dismissing one on GitHub is the human's decision.
 3. Push, and watch again.
 
 Allow at most two red rounds, then stop and report.
@@ -109,4 +115,4 @@ Then tell the human:
 - the PR URL;
 - that CI is green;
 - the same metrics;
-- and finally, when the PR closes the spec: "Spec #<spec> concluído. Depois do merge: `/clear` e o retro do spec (playbook, F8)." Otherwise: "Pronto para o seu merge. Depois: `/clear` e `/ship-ticket`."
+- and finally, when the PR closes the spec: "Spec #<spec> concluído. Depois do merge: `/clear` e o retro do spec (playbook, F8)." Otherwise: "Pronto para o seu merge. Depois: `/clear` e `/ship-ticket`." When the project has a `relatorio-sessao` skill, put before the `/clear`: "cole a saída do `/usage` e digite `/relatorio-sessao`".

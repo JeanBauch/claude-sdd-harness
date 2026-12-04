@@ -233,6 +233,7 @@ export function collect({ spec, transcriptsDir, gh, since, until }) {
       pr: pr?.number ?? null,
       metrics: metrics?.replace(/^Métricas[^:]*:\s*/, '').trim() ?? null,
       assumptions: bodies.filter((b) => b.startsWith('ASSUMPTION:')).length,
+      proposals: bodies.filter((b) => b.startsWith('PROPOSTA:')).length,
       decisions: bodies.filter((b) => b.startsWith('NEEDS-DECISION:')).length,
       escalations: bodies.filter((b) => b.startsWith('Escalado para Opus')).length,
       flaky: bodies.filter((b) => /oscil|flaky/i.test(b)).length,
@@ -260,11 +261,11 @@ export function render(report) {
   out.push('Use como fonte primária do `/mattpocock-skills:retro`. Um padrão que aparece em 2 ou mais tickets pesa mais que um caso isolado; cite as ocorrências e os ponteiros `arquivo:linha` (relativos à pasta de transcrições) em cada proposta.', '')
 
   out.push('## Tickets', '')
-  out.push('| Ticket | PR | Labels | Métricas | ASSUMPTION | NEEDS-DECISION | Escaladas | Findings fix/accept/reject |')
-  out.push('|---|---|---|---|---|---|---|---|')
+  out.push('| Ticket | PR | Labels | Métricas | ASSUMPTION | PROPOSTA | NEEDS-DECISION | Escaladas | Findings fix/accept/reject |')
+  out.push('|---|---|---|---|---|---|---|---|---|')
   for (const t of tickets) {
     const n = (v) => t.findings.filter((f) => f.verdict === v).length
-    out.push(`| #${t.number} | ${t.pr ? `#${t.pr}` : '—'} | ${cell(t.labels.filter((l) => l !== 'type:ticket').join(', ') || '—')} | ${cell(t.metrics ?? '—')} | ${t.assumptions} | ${t.decisions} | ${t.escalations} | ${n('fix')}/${n('accept')}/${n('reject')} |`)
+    out.push(`| #${t.number} | ${t.pr ? `#${t.pr}` : '—'} | ${cell(t.labels.filter((l) => l !== 'type:ticket').join(', ') || '—')} | ${cell(t.metrics ?? '—')} | ${t.assumptions} | ${t.proposals} | ${t.decisions} | ${t.escalations} | ${n('fix')}/${n('accept')}/${n('reject')} |`)
   }
   out.push('')
 

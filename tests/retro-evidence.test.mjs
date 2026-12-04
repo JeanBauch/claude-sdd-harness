@@ -174,6 +174,8 @@ test('collect joins tickets, PRs and transcripts into one report', () => {
       labels: [{ name: 'type:ticket' }],
       comments: [
         { body: 'ASSUMPTION: limites de 50 ms' },
+        { body: 'PROPOSTA: citar o módulo, não o arquivo' },
+        { body: 'NEEDS-DECISION: trocar o provedor' },
         { body: 'Escalado para Opus: limite frouxo' },
         { body: 'Métricas: modelo=sonnet→opus · findings=7/3/1 · assumptions=1 · ci-vermelho=0' },
       ],
@@ -186,6 +188,8 @@ test('collect joins tickets, PRs and transcripts into one report', () => {
   const report = collect({ spec: 1, transcriptsDir: dir, gh })
   assert.equal(report.tickets[0].pr, 13)
   assert.equal(report.tickets[0].assumptions, 1)
+  assert.equal(report.tickets[0].proposals, 1)
+  assert.equal(report.tickets[0].decisions, 1)
   assert.equal(report.tickets[0].escalations, 1)
   assert.match(report.tickets[0].metrics, /sonnet→opus/)
   assert.equal(report.tickets[0].findings.length, 1)

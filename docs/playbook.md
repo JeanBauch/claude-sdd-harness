@@ -21,11 +21,11 @@ Roteiro operacional do Pipeline A (ver `pesquisa-workflow-agentico.md`, seção 
 | **F6 + F7 por ticket** | `/ship-ticket` (propõe o próximo ticket livre) ou `/ship-ticket <n>` | Branch `feat/<n>-<slug>` → `implementer` (Sonnet, ou Opus) → reviews com veredito por finding → PR → CI verde | **Você faz o merge** → `/clear` → próximo `/ship-ticket` |
 | **F8 Retro** (ao fechar o spec) | Gere a evidência e rode o `/mattpocock-skills:retro` com o prompt da seção "Prompt F8" | Candidatos com ocorrências e ponteiros → mudanças em branch `chore/retro-<n>` no projeto ou commit `retro(<projeto>): …` no harness | **Você aprova** cada candidato |
 
-**Quando marcar `model:opus` no G4:** o ticket mexe com concorrência, transações, máquinas de estado, cache e invalidação, autenticação e permissões, ou dinheiro. Em dúvida, deixe sem o label: a `/ship-ticket` escala para Opus sozinha se o Sonnet travar ou se o review achar bug de correção, e comenta o motivo no ticket. Escaladas frequentes indicam que o critério do G4 precisa mudar.
+**Quando marcar `model:opus` no G4:** o ticket mexe com concorrência, transações, máquinas de estado, cache e invalidação, autenticação e permissões, ou dinheiro. Em dúvida, deixe sem o label: a `/ship-ticket` escala para Opus sozinha se o Sonnet travar ou se o review achar bug de correção, e comenta o motivo no ticket. Bug de correção é comportamento errado do produto. O critério do G4 muda quando um bug de correção escapa da revisão; escalada frequente, sozinha, não muda: é a escalada que pega o bug.
 
 **Requisitos de desempenho no F3 e no G4:** cada um vira (1) um teste determinístico que pega a regressão, contando consultas ou operações, e (2) um limite absoluto folgado tirado do próprio requisito. Nunca um limite em milissegundos calibrado na máquina de quem escreveu: ele oscila no CI.
 
-**Regras ficam numa camada à parte:** nas branches `feat/*` e `fix/*`, o hook `protect-paths` bloqueia edições em `CLAUDE.md`, `AGENTS.md`, `CODING_STANDARDS.md` e `.claude/**`. O implementer propõe a mudança num comentário `NEEDS-DECISION:`, e ela entra no F8.
+**Regras ficam numa camada à parte:** nas branches `feat/*` e `fix/*`, o hook `protect-paths` bloqueia edições em `CLAUDE.md`, `AGENTS.md`, `CODING_STANDARDS.md` e `.claude/**`. O implementer propõe a mudança num comentário `PROPOSTA:`, que não bloqueia o ticket (`NEEDS-DECISION:` fica para o que bloqueia), e ela entra no F8.
 
 ## Prompt F3 (análise de lacunas)
 
@@ -78,7 +78,7 @@ Na ordem (critério do Matt): **continuar** se a próxima fase precisa desta con
 
 - **O verify-gate não deixa o turno terminar:** leia o erro, que é o motivo real (formatação, tipo ou teste). Numa branch de feature, ele também checa o que já foi commitado desde `main`, então um erro de um ticket anterior bloqueia. Para desligar só nesta sessão: `SDD_VERIFY_GATE=off claude`.
 - **Um hook bloqueou um comando legítimo** (por exemplo, `git push` que você quer fazer): rode você mesmo no terminal. O agente não deve tentar contornar.
-- **O agente comentou `NEEDS-DECISION:`:** decida no ticket e diga "continue".
+- **O agente comentou `NEEDS-DECISION:`:** decida no ticket e diga "continue". Um `PROPOSTA:` não pede resposta: ele espera o F8.
 
 ## Registro do piloto (preencha ao final)
 
