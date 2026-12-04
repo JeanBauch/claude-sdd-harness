@@ -293,6 +293,12 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A83 | A contagem da linha `Métricas:` e o preflight da `/ship-ticket` usam `jq` escrito à mão: 6 erros na contagem e 2 no preflight. São os "`gh issue view` recusados" da evidência, que eram erros de `jq` e de flags | relatório da S36 (N1); transcrições citadas no `RETRO:` | Aprovado na retro da A: um script que reusa o parser do `retro-evidence.mjs` imprime a linha `Métricas:`, e o passo 10 o chama |
 | A84 | O banco de teste não tem trava: duas rodadas ao mesmo tempo se destroem (mesma causa do A74 e dos 4 bloqueios falsos do verify-gate) | relatório da S36 (N2); #10, #13, #23 | Adiado na retro da A: nada se repetiu desde o gotcha de 26/11, e falta ver o tempo-limite do hook `Stop`. Candidato: o `globalSetup` pega uma trava consultiva |
 | A85 | O `retro-evidence.mjs` rotula os sinais pelo texto do resultado, não pela causa: os "`gh issue view` recusados" eram erros de `jq` e os "`Edit` com access_denied" eram `old_string` não encontrado. A lista de ponteiros omite parte das ocorrências ("+7"), e o quadro "Sessões" não separa o custo por papel (a S36 mediu o A42 com um script à parte) | relatório da S36; `retro-spec-3.md:300-302` | Aberto, 1 ocorrência. O custo por papel já foi aprovado no A42. Candidato: classificar os erros por causa e listar todos os ponteiros |
+| A86 | O primeiro `apply-template --only ... --force` não gravou nada e a árvore ficou limpa; rodado de novo, funcionou. O prompt pedia dois comandos (com e sem `--dry-run`) e trazia só o segundo escrito | relatório da S38 | Aberto, 1 ocorrência, causa não identificada. Se repetir, o prompt traz os dois comandos escritos |
+| A87 | O `cd` do Bash persiste entre chamadas e mudou o diretório de trabalho da sessão | relatórios da S37 e da S38 | Aberto, 2 ocorrências. Candidato a gotcha de uma linha no template: caminhos absolutos, sem `cd` solto |
+| A88 | O `skill-identifiers.mjs` só deixa de listar uma citação dentro de uma seção com "Unverified" no título; o prompt da S38 dizia só "não verificada" | relatório da S38 | Aberto, 1 ocorrência. Candidato: corrigir o texto do prompt, não o script |
+| A89 | O `gh issue create` recusa corpo acima de 65.536 caracteres; o `gh issue edit --body-file` aceitou 84.917, e o publicado ficou idêntico ao rascunho. Nada no harness prevê o limite | relatório da S39 (#59) | Aberto, 1 ocorrência. Candidato: a receita "criar enxuto e editar" no F2 do playbook, marcada como comportamento observado, não documentado |
+| A90 | A `to-spec` do Matt manda aplicar `ready-for-agent` ao publicar, contra o F2 do playbook e o `CLAUDE.md` do template | relatório da S39 | Já coberto pelo playbook e pelo template; a sessão seguiu o harness. Sem mudança |
+| A91 | O `docs/agents/issue-tracker.md` do projeto, gerado pelo setup das skills do Matt, manda heredoc para corpo longo; o `CLAUDE.md` do template manda Write com `--body-file` | relatório da S39; A19 | Aberto. No projeto, a linha muda no PR `docs/` dos desvios da spec B. No harness, candidato: o bootstrap do playbook ajusta essa linha depois do setup |
 
 ## Cota por fase
 
@@ -338,6 +344,9 @@ Uma linha por sessão, copiada do relatório.
 | S34 | F6 + F7 do #25 | Opus | janela nova na abertura → 100% na primeira chamada do implementer (HTTP 429); depois da virada, não medido → 37% | 79% (fim da S33) → 87%, incluindo a sessão acompanhada (conferência da S33, revisão do plano do #25 e decisão do achado 24) |
 | S35 | R0.9d, sincronia das skills e dos requisitos | Sonnet | não medido → 61% | 87% (fim da S34) → 91%, incluindo a sessão acompanhada (conferência da S34, prompt da R0.9d e regras novas do template) |
 | S36 | F8, retro da spec A | Opus | não medido → 21% | 91% (fim da S35) → 95%, incluindo a sessão acompanhada (lista inicial, correção do E1 e conferência da S36) |
+| S37 | F8, mudanças do projeto | Sonnet | não medido → 33% | 95% (fim da S36) → 96% |
+| S38 | F8, sincronia `docs/` | Sonnet | não medido → 53% | 96% (fim da S37) → virada em 04/12 às 13:00 → 3% |
+| S39 | F2 da spec B | Opus | não medido → 28% | 3% (fim da S38) → 7% |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -1881,3 +1890,28 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** nenhuma mudança nesta entrada. A87 e A88 ficam como candidatos para a retro da spec B.
 - **Próximo:** R0.B, a spec B (F2 + F3): operação e cadeia de suprimentos, a partir da seção "Vai para a spec B" da #3 e de "Levar à spec B e à R1" desta jornada, com o D1 e o P1 como critérios.
 - **Pendentes do usuário:** nenhum. A B1 (contas nos provedores) é só do usuário e corre em paralelo.
+
+### 04/12/2026 · Sessão 39 · F2 Spec · R0 (spec B) · #59
+
+- **Resumo:** a S39, em Opus, escreveu e publicou a spec B (R0 · operação e cadeia de suprimentos) como a #59, filha da #3: 7 histórias (B1 a B7), 72 critérios com seam, comando e executor, 39 fontes datadas de 04/12/2026 e "Perguntas em aberto: Nenhuma". A B7 é nova: configuração validada e login antes da produção (D1, URL base e segredo do Better Auth, TLS do banco e variáveis dos scripts). Nenhum commit no projeto (`main` em `8bfa3b9`).
+- **Portão:** o F2 não tem portão próprio. O G2 fica para depois do F3 (S40).
+- **Conferência (pela sessão acompanhada, com o `gh`):**
+  - labels `type:spec` e `needs-triage`, sem `ready-for-agent` → ok;
+  - "Perguntas em aberto: Nenhuma" → ok;
+  - critérios em Dado / Quando / Então: 74 "Dado" e 77 "Então" no corpo, compatível com os 72 critérios → ok (pela contagem, sem ler critério por critério);
+  - cada linha de "Itens movidos da spec A" e do "Escopo aprovado da spec B" da #3 tem destino na "Rastreabilidade" da #59, inclusive a imagem Docker (B3.10) e as V1 a V8 → ok;
+  - cada item de "Levar à spec B e à R1" desta jornada tem destino: os da spec B numa história ou em "Fora de escopo" com o motivo (o backup incremental virou gatilho na 9.13), e os da R1 em "Fora de escopo" → ok;
+  - os desvios dos requisitos, da spec A, da skill `auth-identity` e do glossário estão em "Desvios dos requisitos", para um PR `docs/` depois do G2 e antes do F5, como na spec A → ok;
+  - o corpo tem 84.917 caracteres (a spec A tem 93.512) → ok;
+  - findings, `ASSUMPTION:`, reviews e CI → não se aplicam (spec, sem código).
+  - Não li o corpo inteiro: a crítica de conteúdo é o F3.
+- **Decisões do usuário (na S39, registradas na #59):** a B7 nova; a regra de rate limit do firewall no login como critério da B3 (B3.9, B3.11), conferida na B1; o job diário pela rota, o Vercel Cron e o `Bearer CRON_SECRET` que os requisitos já fixam (B4.11); o Dependabot no lugar do Renovate, com o formato do lockfile e o grafo de dependências conferidos (B6.3 a B6.5); o `pnpm audit` com corte `high` contando as dependências de desenvolvimento, e as atualizações maiores e as do Better Auth passando por uma sessão do agente antes da revisão do usuário (B6.7, B6.10); sem backup incremental agora, com gatilho de 2,5 GB de egress estimado dos dumps no ciclo (B5.5); só o job diário grava em `job_runs`, a idade do backup fica com o heartbeat e o papel só de leitura passa a ler `job_runs` (B4.12, B5.8); J14 e J15 propostos (B7.8, B1.11); o ensaio de restauração no backup do staging, um par de chaves `age` por ambiente, o agente só com requisições HTTP na produção, o health check com o ambiente e o commit, os fluxos sintéticos completos na R2 e o firewall em 20 requisições por 60 s, provisório. Os alertas abertos do Dependabot ficam fora da spec e de qualquer issue pública, num PR de manutenção do usuário.
+- **Verificações da 10.4:** V1, V2, V4 e V5 conferidas só na documentação; o uso da Vercel numa conta Hobby pessoal (V4) segue não verificado. As conferências reais ficam com a B1, a B3 e a B5.
+- **Sinais:**
+  - A89: o `gh issue create` recusa corpo acima de 65.536 caracteres ("Body is too long"), mas o `gh issue edit --body-file` aceitou os 84.917 e o corpo publicado ficou idêntico ao rascunho. A sessão criou a issue com um corpo enxuto e a editou logo depois. Nada no harness prevê o limite. A spec A também passou do limite, mas cresceu por edições;
+  - A90: a `to-spec` do Matt manda aplicar `ready-for-agent` ao publicar. O playbook (F2) e o `CLAUDE.md` do template já dizem o contrário, e a sessão seguiu o harness. Conflito conhecido, sem mudança;
+  - A91: o `docs/agents/issue-tracker.md` do projeto, gerado pelo setup das skills do Matt, manda usar heredoc em corpo longo, e o `CLAUDE.md` do template manda Write com `--body-file`. É a origem provável de parte do A19 (heredoc quebrado, 4 ocorrências na spec A).
+- **Cota (S39):** 5 h: 28% · semana: 3% (fim da S38) → 7%, 4 pontos.
+- **Harness:** nenhuma mudança. A89 a A91 entraram na tabela de atritos, com o A86 a A88 da S38, que só estavam na entrada.
+- **Próximo:** S40, F3 da #59 (Opus), com a categoria "capacidade e cotas", o conflito do D1 com a NF-7 (B7.2) e o aviso de bloqueio contra a cota diária do Resend (NF-B3). Depois o G2, o PR `docs/` dos desvios (com a linha do heredoc no `issue-tracker.md`, A91) e o F5.
+- **Pendentes do usuário:** o PR de manutenção dos alertas do Dependabot (recomendado antes do primeiro deploy de produção da B3); a B1, que corre em paralelo.
