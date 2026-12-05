@@ -307,7 +307,8 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A93 | O `--jq` acrescenta um `
 ` ao corpo baixado, e um `cmp` direto com o arquivo publicado nunca dá idêntico | relatório da S40 | Aberto, 1 ocorrência. Candidato: a receita de publicação da spec (com o A89) compara ignorando o `
 ` final |
-| A94 | Respostas prontas da sessão acompanhada com erro que a sessão do projeto pegou: na Q1, nomes de código para o texto da spec, contra a regra do `CLAUDE.md` do projeto; na Q2, um argumento ("a diferença já existe na biblioteca") dado sem conferir o `afterSignIn` e o `countFailedSignIn` | entrada da S40 | Aberto, 2 ocorrências na mesma sessão. Candidato: no `prompt-sessao-acompanhada.md`, conferir no código o caminho de que a recomendação depende antes de escrevê-la, e não pôr código nem caminho no texto proposto para uma spec |
+| A94 | Respostas prontas da sessão acompanhada com erro que a sessão do projeto pegou: na Q1, nomes de código para o texto da spec, contra a regra do `CLAUDE.md` do projeto; na Q2, um argumento ("a diferença já existe na biblioteca") dado sem conferir o `afterSignIn` e o `countFailedSignIn` | entradas da S40 e da S41 | Aberto, 5 ocorrências em duas sessões (S41: o Status "a implementar" pedido para todas as linhas da 1.10; o prompt que dizia que a sessão não usava o banco local e pedia `pnpm test`; a convenção do `CONFIG.md` apontada como se fosse uma seção "Unverified"). Candidato: no `prompt-sessao-acompanhada.md`, conferir no código o caminho de que a recomendação depende antes de escrevê-la, e não pôr código nem caminho no texto proposto para uma spec |
+| A95 | O passo do `skill-identifiers.mjs` na sincronia `docs/` não traz a contagem de referência: a S41 tentou comparar com uma worktree de `origin/main` sem `node_modules` (28 citações) contra a branch (22). A referência certa estava nesta jornada: 22 deixadas pela S38 | relatório da S41 | Aberto, 1 ocorrência. Candidato: o prompt da sincronia traz a contagem da sincronia anterior, e o playbook diz que o script roda com `node_modules` instalado |
 
 ## Cota por fase
 
@@ -357,6 +358,7 @@ Uma linha por sessão, copiada do relatório.
 | S38 | F8, sincronia `docs/` | Sonnet | não medido → 53% | 96% (fim da S37) → virada em 04/12 às 13:00 → 3% |
 | S39 | F2 da spec B | Opus | não medido → 28% | 3% (fim da S38) → 7% |
 | S40 | F3 + G2 da spec B | Opus | não medido → 27% | 7% (fim da S39) → 11%, incluindo a sessão acompanhada (conferência das 9 respostas e do diff) |
+| S41 | R0.Bd, desvios da spec B | Sonnet | não medido → 17% | 11% (fim da S40) → 13%, incluindo a sessão acompanhada (revisão da tabela, do Status e do comentário) |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -1946,3 +1948,25 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** nenhuma mudança de template. Na jornada: "Levar à R5", os atritos A92 a A94, a linha de cota e a métrica do F3 da R0-B.
 - **Próximo:** S41, o PR `docs/` dos desvios da #59 (R0.Bd), com a linha do heredoc do `issue-tracker.md` (A91). Depois o F5 da spec B.
 - **Pendentes do usuário:** o PR de manutenção dos alertas do Dependabot, antes do F5; a B1, em paralelo.
+
+### 05/12/2026 · Sessão 41 · R0.Bd, desvios da spec B · R0 (spec B) · #59, PR #60
+
+- **Resumo:** a S41, em Sonnet, levou as 25 linhas de "Desvios dos requisitos" da #59 aos documentos do projeto, mais 3 extras: a linha do heredoc no `issue-tracker.md` (A91), a definição da Suspensão (consequência do termo novo) e a lista de eventos da RNF-SEG-15 (o `account_locked`, que os requisitos nunca listaram desde a A5.1). Um commit (`bad939c`), 10 arquivos: requisitos v2.8 (seção 1.10, com o Status de cada linha), `GLOSSARY.md`, ADR-0008 e ADR-0009 com anotação datada, as skills `auth-identity` e `data-layer` com uma seção "Unverified: decided in #59, not in the code yet", `CLAUDE.md` com uma linha e `docs/agents/dependabot.md` com o procedimento da B6.10. Resposta item a item na #59 (issuecomment-7443374389), com o aviso para o F5.
+- **Portão:** o merge do PR #60 está pendente e é do usuário. A sessão acompanhada recomenda o merge.
+- **Conferência:**
+  - branch `docs/` a partir do `main` atualizado, fora da `/ship-ticket` → ok;
+  - a tabela item a item revisada pela sessão acompanhada antes da edição, em duas rodadas (as perguntas 1 a 6 da sessão; depois o Status da 1.10 e o custo do gatilho) → ok;
+  - só os arquivos da tabela no commit (10) → ok, conferido no projeto;
+  - `format:check`, `lint` e `typecheck` com exit 0 → ok; `pnpm test` local não rodou (Docker desligado, erro do prompt), e o CI do PR rodou a suíte: `ci` em 6m57s, mais `Analyze (actions)`, `Analyze (javascript-typescript)` e `CodeQL`, todos verdes, `mergeStateStatus` CLEAN → ok, conferido pelo `gh`;
+  - `skill-identifiers.mjs`: 22 citações, a mesma contagem deixada pela S38, nenhuma nas partes alteradas → ok;
+  - comentário da #59 com as 25 linhas, os 3 extras e o aviso do `PROPOSTA:` para os tickets da B7 e da B4.12 → ok, lido pelo `gh`;
+  - reviews → não se aplica (documentação); findings e `ASSUMPTION:` → nenhum.
+- **Decisões do usuário:** sem ADR novo para o Dependabot e para a opção da Data API, com anotação datada; skills com ponteiro no bullet atual e a seção "Unverified" até o ticket entrar, com o ticket vencendo a skill; dois valores de Status na 1.10 ("a implementar" e "correção do documento"); a Suspensão definida pela ação, sem outro substantivo; a RNF-SEG-15 com os eventos do bloqueio de login e "recusa por rate limit (429)"; o procedimento da B6.10 em `docs/agents/`; seguir sem o `pnpm test` local, com o CI como evidência.
+- **Sinais:**
+  - A94 subiu para 5 ocorrências: três da S41, todas de prompts ou respostas da sessão acompanhada (o Status igual para todas as linhas, o banco local, a convenção do `CONFIG.md`). Nas duas sessões, a sessão do projeto pegou o erro antes do commit;
+  - A95 novo: o passo do `skill-identifiers` não trazia a contagem de referência;
+  - o push avisou de alertas abertos do Dependabot na branch padrão. Pela decisão da S39, ficam fora de issues públicas, no PR de manutenção do usuário.
+- **Cota (S41):** 5 h: 17% · semana: 11% (fim da S40) → 13%, incluindo esta sessão acompanhada.
+- **Harness:** nenhuma mudança de template. Na jornada: A94 atualizado e A95.
+- **Próximo:** o merge do PR #60, depois a S42, F5 da spec B (Opus).
+- **Pendentes do usuário:** o merge do PR #60; o PR de manutenção dos alertas do Dependabot, antes do primeiro ticket; a B1, em paralelo.
