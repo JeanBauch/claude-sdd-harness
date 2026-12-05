@@ -200,6 +200,10 @@ Saiu da análise de registros, auditoria e cotas gratuitas que a sessão acompan
 - **Página de não encontrado em pt-BR (RF-INS-07):** hoje o "não encontrado" é o padrão do Next, em inglês ("404: This page could not be found."). Ela entra com a camada visual da R1, por decisão do usuário em 29/11; o E2E do #19 compara com o endereço inexistente e continua valendo.
 - **Navegação do backoffice (#24, item 4 de issuecomment-7314105390):** a tela do convite só abre pelo endereço, e a página inicial do backoffice tem só o título e "Sair". A navegação do backoffice entra com o design system da R1.
 
+## Levar à R5
+
+- **Hobby ou Pro no lançamento (F3 da spec B, S40):** ao exceder um limite, a Vercel pode pausar o time Hobby inteiro, com `503 DEPLOYMENT_PAUSED` em todos os deploys e sem volta automática; a saída documentada é transferir os projetos para um time Pro (#59: B5.1, Segurança e Notas; fontes [F43] e [F44] de 05/12/2026). Isso muda o risco aceito na DP-25. Decidir no plano de lançamento, junto dos runbooks de upgrade da RNF-CAP-06: manter o Hobby com o risco escrito, ou ir para o Pro no lançamento.
+
 ## Atritos do harness
 
 Candidatos à retro, cada um com o ponteiro da evidência. Ficam aqui até a retro de alguma spec decidir.
@@ -299,6 +303,11 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A89 | O `gh issue create` recusa corpo acima de 65.536 caracteres; o `gh issue edit --body-file` aceitou 84.917, e o publicado ficou idêntico ao rascunho. Nada no harness prevê o limite | relatório da S39 (#59) | Aberto, 1 ocorrência. Candidato: a receita "criar enxuto e editar" no F2 do playbook, marcada como comportamento observado, não documentado |
 | A90 | A `to-spec` do Matt manda aplicar `ready-for-agent` ao publicar, contra o F2 do playbook e o `CLAUDE.md` do template | relatório da S39 | Já coberto pelo playbook e pelo template; a sessão seguiu o harness. Sem mudança |
 | A91 | O `docs/agents/issue-tracker.md` do projeto, gerado pelo setup das skills do Matt, manda heredoc para corpo longo; o `CLAUDE.md` do template manda Write com `--body-file` | relatório da S39; A19 | Aberto. No projeto, a linha muda no PR `docs/` dos desvios da spec B. No harness, candidato: o bootstrap do playbook ajusta essa linha depois do setup |
+| A92 | `gh issue view <n> --comments` sem TTY devolveu saída vazia com exit 0; a sessão leu a issue por `--json body` | relatório da S40 | Aberto, 1 ocorrência. Candidato: o prompt F3 do playbook lê a issue por `--json body,comments` |
+| A93 | O `--jq` acrescenta um `
+` ao corpo baixado, e um `cmp` direto com o arquivo publicado nunca dá idêntico | relatório da S40 | Aberto, 1 ocorrência. Candidato: a receita de publicação da spec (com o A89) compara ignorando o `
+` final |
+| A94 | Respostas prontas da sessão acompanhada com erro que a sessão do projeto pegou: na Q1, nomes de código para o texto da spec, contra a regra do `CLAUDE.md` do projeto; na Q2, um argumento ("a diferença já existe na biblioteca") dado sem conferir o `afterSignIn` e o `countFailedSignIn` | entrada da S40 | Aberto, 2 ocorrências na mesma sessão. Candidato: no `prompt-sessao-acompanhada.md`, conferir no código o caminho de que a recomendação depende antes de escrevê-la, e não pôr código nem caminho no texto proposto para uma spec |
 
 ## Cota por fase
 
@@ -347,6 +356,7 @@ Uma linha por sessão, copiada do relatório.
 | S37 | F8, mudanças do projeto | Sonnet | não medido → 33% | 95% (fim da S36) → 96% |
 | S38 | F8, sincronia `docs/` | Sonnet | não medido → 53% | 96% (fim da S37) → virada em 04/12 às 13:00 → 3% |
 | S39 | F2 da spec B | Opus | não medido → 28% | 3% (fim da S38) → 7% |
+| S40 | F3 + G2 da spec B | Opus | não medido → 27% | 7% (fim da S39) → 11%, incluindo a sessão acompanhada (conferência das 9 respostas e do diff) |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -358,7 +368,7 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Cota usada (5 h / semana) | cerca de 200 pontos da semana da S2 à S36, com a sessão acompanhada (cerca de duas semanas inteiras); o limite de 5 h parou o implementer 2 vezes (A54) | | | | | | |
 | Rodadas de grilling até o G1 | — (o F1 da S1 serviu ao projeto todo) | | | | | | |
-| Lacunas no F3 | 12, mais 1 rodada de complemento (registros e cotas) | | | | | | |
+| Lacunas no F3 | 12, mais 1 rodada de complemento (registros e cotas) | 9 perguntas da crítica, todas respondidas na S40; nenhuma rodada de complemento | | | | | |
 | Tickets / reabertos | 21 (#5 a #25; 13 com `model:opus`) / 0; mais o #48, fora da spec | | | | | |
 | Findings (verdadeiros / rejeitados) | 353 (158 fix, 195 accept) / 61 | | | | | | |
 | `ASSUMPTION:` que chegaram ao PR | 167 itens; 8 `NEEDS-DECISION:`, ao menos 3 deles propostas (A45) | | | | | | |
@@ -1915,3 +1925,24 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** nenhuma mudança. A89 a A91 entraram na tabela de atritos, com o A86 a A88 da S38, que só estavam na entrada.
 - **Próximo:** S40, F3 da #59 (Opus), com a categoria "capacidade e cotas", o conflito do D1 com a NF-7 (B7.2) e o aviso de bloqueio contra a cota diária do Resend (NF-B3). Depois o G2, o PR `docs/` dos desvios (com a linha do heredoc no `issue-tracker.md`, A91) e o F5.
 - **Pendentes do usuário:** o PR de manutenção dos alertas do Dependabot (recomendado antes do primeiro deploy de produção da B3); a B1, que corre em paralelo.
+
+### 05/12/2026 · Sessão 40 · F3 Lacunas + G2 · R0 (spec B) · #59
+
+- **Resumo:** a S40, em Opus, rodou a crítica da #59 com um subagente novo, somente leitura: 9 perguntas, que cobrem os dois pontos obrigatórios (D1 contra a NF-7, e o aviso de bloqueio contra a cota do Resend) e a categoria "capacidade e cotas". As 9 foram respondidas no formato do grilling, com a sessão acompanhada revisando cada resposta antes de o usuário colá-la. O corpo da #59 cresceu de 84.917 para 106.351 caracteres, foi publicado por `gh issue edit` sem recusa, e o publicado é idêntico ao arquivo. Nenhum commit no projeto (`main` em `8bfa3b9`).
+- **Portão:** G2 aprovado pelo usuário; a #59 tem `type:spec` e `ready-for-agent`, conferido pelo `gh`.
+- **Conferência:**
+  - zero lacunas abertas: as 9 perguntas têm resposta registrada na spec, e "Perguntas em aberto: Nenhuma." → ok;
+  - o diff inteiro (103 inserções e 36 remoções) lido pela sessão acompanhada antes da publicação; três ajustes pedidos e aplicados (os desvios da pausa do Hobby em 4 linhas do `requisitos.md`, a parada com `NEEDS-DECISION:` se o GitHub recusar a chave `queue`, e o plano de contingência do tamanho do corpo, que não foi preciso) → ok;
+  - corpo publicado: 106.351 caracteres pela API, igual ao arquivo; comparação ignorando o `\n` final do `--jq` → ok;
+  - labels depois do G2, pelo `gh` → ok;
+  - findings, `ASSUMPTION:`, reviews e CI → não se aplicam (spec, sem código).
+- **Decisões do usuário (todas na #59):** B7.2 com um hash descartado e o mesmo erro do Better Auth para e-mail sem conta, provado por contagem e não por ms; a CPU durante o bloqueio como limite aceito; a tentativa durante o bloqueio grava `sign_in_failed` com o motivo novo `sign_in_locked`, e o resíduo de tempo que sobra é limite aceito; um aviso por sequência de falhas, na contagem atômica 5; orçamento diário de avisos no banco (30 em produção e 10 no staging, provisórios); um evento do Sentry por dia UTC por código de 429 do Resend e para o orçamento atingido; staging e produção na mesma conta do Resend; aviso com a hora de Brasília da 5ª falha, enviado depois da resposta junto do incremento do orçamento; o termo "Bloqueio de login" no glossário, com o `account_locked` mantido; grupos de `concurrency` por banco (produção com `single`, staging com `queue: max`); só o dump da produção pinga o heartbeat do backup; checagem de divergência das migrations no staging e o workflow manual de recriá-lo; o volume das rotas dinâmicas públicas como limite aceito, com as notificações de uso da Vercel (B1.15) e o runbook de rajada; a prova do transbordo numa branch própria; Hobby ou Pro fica para a R5.
+- **Sinais:**
+  - a sessão do projeto corrigiu duas respostas prontas da sessão acompanhada: a Q1 levava nomes de código para o texto da spec, contra a regra do `CLAUDE.md` do projeto; e, na Q2, a sessão acompanhada tinha sugerido aceitar o resíduo porque "a diferença já existe na biblioteca", sem conferir o código. A conferência mostrou que o projeto já igualava a senha errada e o e-mail sem conta, e que o bloqueio era o único caminho mais rápido, uma enumeração pelo tempo. A decisão mudou para gravar `sign_in_failed` durante o bloqueio. Registrado como A94;
+  - a pesquisa da Q8 achou que a Vercel pode pausar o time Hobby inteiro, sem volta automática, o que os requisitos descreviam como "recurso parado por até 30 dias". Foi para "Desvios" e para "Levar à R5" desta jornada;
+  - A92 (o `--comments` sem TTY devolve vazio) e A93 (o `\n` do `--jq` na comparação) entraram na tabela de atritos. O A89 se confirmou: o `gh issue edit` aceitou 106.351 caracteres;
+  - a crítica do F3 deu 9 perguntas, contra 12 da spec A, sem rodada de complemento: o A18 (capacidade e cotas no prompt F3) funcionou, porque 4 das 9 perguntas eram dessa categoria.
+- **Cota (S40):** 5 h: 27% · semana: 7% (fim da S39) → 11%, 4 pontos, incluindo esta sessão acompanhada.
+- **Harness:** nenhuma mudança de template. Na jornada: "Levar à R5", os atritos A92 a A94, a linha de cota e a métrica do F3 da R0-B.
+- **Próximo:** S41, o PR `docs/` dos desvios da #59 (R0.Bd), com a linha do heredoc do `issue-tracker.md` (A91). Depois o F5 da spec B.
+- **Pendentes do usuário:** o PR de manutenção dos alertas do Dependabot, antes do F5; a B1, em paralelo.
