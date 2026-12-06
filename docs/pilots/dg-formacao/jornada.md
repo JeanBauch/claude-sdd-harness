@@ -315,6 +315,8 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A99 | A prova da B6.2 na spec B (`community/profile`) não mostra a política de segurança: o endpoint não tem essa chave. A prova certa é o GraphQL `isSecurityPolicyEnabled` e `securityPolicyUrl`, conferido pela sessão acompanhada em 05/12 (false antes do merge). O comando da linha **Prova** não rodou no F2 nem no F3 | relatório da S43; PR #92 | Aberto, 1 ocorrência. Candidato: no F3, a crítica roda cada comando de prova que já pode rodar, ou marca a linha como não conferida |
 | A100 | O `ticket-state.mjs metrics` conta os `ASSUMPTION:` por uma regra fixa de leitura dos comentários, e o primeiro comentário do implementer agrupa 4 itens; a contagem pode divergir da manual | relatório da S43 | Aberto, 1 ocorrência, sem custo medido. Candidato: o implementer escreve um `ASSUMPTION:` por linha, e o script conta linhas |
 | A101 | A pré-condição do usuário no "Antes de colar" (o PR de manutenção dos alertas do Dependabot mergeado) não estava cumprida e ninguém a conferiu; a #62 ligou as atualizações de segurança, e o Dependabot abriu o PR #93 na hora, como a sessão acompanhada tinha previsto | relatório da S43; PR #93 | Aberto, 1 ocorrência, impacto baixo (dependência de desenvolvimento, aviso já público). Candidato: a pré-condição verificável vira o passo 1 da sessão, com o comando que a confere |
+| A102 | A revisão do diff do fix com `code-review` e `xhigh <sha antes do fix>` (passo 6 da `/ship-ticket`) revisou o conteúdo inteiro do commit-base, não só o diff do fix, e repetiu achados já corrigidos. Confirma o "Não verificado" do bloco 1 da retro da spec A | relatório da S44; PR #99 | Aberto, 1 ocorrência; a sessão separou à mão o que era novo. Candidato: conferir como o `/code-review` embutido trata um commit como alvo e mudar a chamada (por exemplo, revisar o fix antes do commit, como diff atual) |
+| A103 | O `prettier --check .` do CI pega arquivos que só existem no CI (o `results.sarif` do gitleaks), e o teste que chama `bash` pegou o stub do WSL no Windows em vez do Git Bash; nenhum dos dois aparece no ambiente local | relatório da S44; commits `f443af2` e `58a3c3a` | Aberto, 1 ocorrência, custou 1 CI vermelho e 1 bloqueio útil do verify-gate. Candidato: no `CODING_STANDARDS.md` do template, teste que chama shell usa `node`, e passo de CI que grava arquivo grava fora da raiz ou no `.prettierignore` |
 
 ## Cota por fase
 
@@ -367,6 +369,7 @@ Uma linha por sessão, copiada do relatório.
 | S41 | R0.Bd, desvios da spec B | Sonnet | não medido → 17% | 11% (fim da S40) → 13%, incluindo a sessão acompanhada (revisão da tabela, do Status e do comentário) |
 | S42 | F5 da spec B | Opus | não medido → 37% | 13% (fim da S41) → 16% |
 | S43 | F6 + F7 da #62 | Sonnet | não medido → 12% | 16% (fim da S42) → 18% |
+| S44 | F6 + F7 da #63 | Sonnet → Opus (fix do review) | não medido → 26% | 18% (fim da S43) → 21% |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -2026,3 +2029,29 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** nenhuma mudança de template. Na jornada: A99 a A101 e a linha de cota.
 - **Próximo:** o merge do #92; depois o #93, rebaseado pelo Dependabot e com CI verde, que já passa pela checagem do lockfile; depois a S44, #63 (o `pnpm audit` com corte `high` só passa depois do #93).
 - **Pendentes do usuário:** o merge do #92 e o do #93; a #61.
+
+### 06/12/2026 · Sessão 44 · F6 + F7 · R0 (spec B) · #63, PR #99
+
+- **Resumo:** a S44 conferiu as pré-condições (o #92 e o #93 mergeados e nenhum alerta aberto do Dependabot), publicou na #62 a prova da B6.2 pelo GraphQL (`isSecurityPolicyEnabled` true) e entregou a #63 pela `/ship-ticket 63`: gitleaks e `pnpm audit --audit-level high` no job `ci`, e uma checagem dos workflows (`workflows.test.ts`). O usuário tornou o CodeQL obrigatório no ruleset `protect-main` pela regra "Require code scanning results". Cinco commits (`84d7a2d` feat e quatro fix). O PR #100, descartável, provou que o gitleaks falha com um segredo fictício e foi fechado sem merge.
+- **Portão:** o merge do PR #99 está pendente e é do usuário. A sessão acompanhada recomenda o merge.
+- **Conferência (DoD):**
+  - teste vermelho → verde → ok, pela seção "Vermelho de cada critério" do PR. A B6.9, a SEG-3 e a SEG-4 passaram de primeira, e o implementer provou a checagem com mutações plantadas;
+  - `format:check`, `typecheck`, `lint` e `test` com comando e saída (746 testes) → ok;
+  - commit `feat(#63)` → ok;
+  - 3 `ASSUMPTION:` na #63 → ok;
+  - 24 findings com veredito (13 fix, 7 accept, 4 reject), 3 bugs de correção corrigidos: a checagem de `uses` que falhava aberta, o PR com mais de 30 commits sem varredura completa e um `#` que escondia a credencial de administrador e o bootstrap → ok;
+  - PR com `Closes #63`, CI verde (`ci`, CodeQL e as duas análises), `mergeStateStatus` CLEAN → ok, conferido pelo `gh`; 1 CI vermelho no caminho (`results.sarif`);
+  - linha `Métricas:` na #63 (`modelo=sonnet→opus · findings=13/7/4 · assumptions=3 · ci-vermelho=1`) → ok;
+  - B6.6 a B6.8 provadas nos seams 8 e 9 → ok; B6.2 da #62 → ok.
+- **Decisões:** CodeQL obrigatório pela regra de code scanning, sem o check obrigatório como alternativa (usuário); o limite do gitleaks-action no push de merge commit aceito, porque os commits do PR são varridos no evento do PR; guarda que reprova PR com mais de 30 commits; `/results.sarif` no `.prettierignore`; a contagem de alertas `moderate` do audit fora do texto público.
+- **Sinais:**
+  - escalada pelo review: a 1ª da spec B. O ticket é de configuração de CI e segurança, e o Sonnet deixou 3 bugs de correção que o review pegou (A20);
+  - A102 novo: a revisão do diff do fix revisou o commit-base inteiro;
+  - A103 novo: diferenças entre o CI e o ambiente local (o `results.sarif` e o `bash` do PATH);
+  - verify-gate: 1 bloqueio útil (o teste que dependia do `bash` do PATH);
+  - git-guardrails: bloqueou `git branch -D` da branch descartável, como previsto; o usuário apaga a `test/63-gitleaks-seam8` local;
+  - `pnpm lint` passou de 120 s uma vez e foi para o segundo plano, com exit 0.
+- **Cota (S44):** 5 h: 26% · semana: 18% (fim da S43) → 21%.
+- **Harness:** nenhuma mudança de template. Na jornada: A102, A103 e a linha de cota.
+- **Próximo:** o merge do #99; depois a S45, #64 (auxiliar do console), que desbloqueia a #66, a #67, a #68, a #73 e a #74.
+- **Pendentes do usuário:** o merge do #99; apagar a branch local `test/63-gitleaks-seam8`; a #61.
