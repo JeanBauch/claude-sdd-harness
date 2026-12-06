@@ -2021,7 +2021,7 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
   - A99 novo: a prova da B6.2 aponta um endpoint sem a política;
   - A100 novo: a contagem de `ASSUMPTION:` do script de métricas;
   - A101 novo: o PR de manutenção não veio antes, e o Dependabot abriu o PR #93 ao ligar as atualizações de segurança. O #93 só muda o `pnpm-lock.yaml`, que o #92 também muda;
-  - A20: um ticket em Sonnet sem bug de correção e sem escalada, numa ticket de configuração.
+  - A20: um ticket em Sonnet sem bug de correção e sem escalada, num ticket de configuração.
 - **Cota (S43):** 5 h: 12% · semana: 16% (fim da S42) → 18%.
 - **Harness:** nenhuma mudança de template. Na jornada: A99 a A101 e a linha de cota.
 - **Próximo:** o merge do #92; depois o #93, rebaseado pelo Dependabot e com CI verde, que já passa pela checagem do lockfile; depois a S44, #63 (o `pnpm audit` com corte `high` só passa depois do #93).
