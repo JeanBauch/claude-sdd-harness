@@ -312,6 +312,9 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A96 | Sem argumento, a `/ship-ticket` propõe o ticket aberto e desbloqueado de menor número mesmo com `ready-for-human`, e o preflight do `ticket-state.mjs` não confere esse label. Na spec B, a #61 é o primeiro ticket, e a #78 e a #86 (do usuário) ficam desbloqueadas no meio da fila. Ligado ao A23 | relatório da S42; `templates/project/.claude/skills/ship-ticket/SKILL.md:14` | Aberto, 1 ocorrência, contornado: os prompts passam o número do ticket. Candidato: a seleção filtra `ready-for-agent`, e o preflight falha num ticket `ready-for-human` (teste primeiro, no `tests/`) |
 | A97 | A regra "um comando por chamada" ao publicar (`CLAUDE.md` do template, Gotchas) pediu 81 chamadas na publicação do F5: 31 criações e 50 arestas `blocked-by`. A S42 gastou 37% da janela de 5 h, contra 20% no F5 da spec A (21 tickets) | relatório da S42 | Aberto, 1 ocorrência. Candidato: a regra vale para comandos encadeados com `;` ou `&&`; um script versionado que publica e para no primeiro erro conta como um comando |
 | A98 | Os verificadores do F5 (cada critério, NF e item de Segurança com um único dono; publicado igual à tabela aprovada) ficaram na pasta temporária da S42 e somem com ela, como os do A14 | relatório da S42 | Aberto, 1 ocorrência. Candidato: levá-los ao `scripts/` do harness, com teste, para o F5 das próximas specs |
+| A99 | A prova da B6.2 na spec B (`community/profile`) não mostra a política de segurança: o endpoint não tem essa chave. A prova certa é o GraphQL `isSecurityPolicyEnabled` e `securityPolicyUrl`, conferido pela sessão acompanhada em 05/12 (false antes do merge). O comando da linha **Prova** não rodou no F2 nem no F3 | relatório da S43; PR #92 | Aberto, 1 ocorrência. Candidato: no F3, a crítica roda cada comando de prova que já pode rodar, ou marca a linha como não conferida |
+| A100 | O `ticket-state.mjs metrics` conta os `ASSUMPTION:` por uma regra fixa de leitura dos comentários, e o primeiro comentário do implementer agrupa 4 itens; a contagem pode divergir da manual | relatório da S43 | Aberto, 1 ocorrência, sem custo medido. Candidato: o implementer escreve um `ASSUMPTION:` por linha, e o script conta linhas |
+| A101 | A pré-condição do usuário no "Antes de colar" (o PR de manutenção dos alertas do Dependabot mergeado) não estava cumprida e ninguém a conferiu; a #62 ligou as atualizações de segurança, e o Dependabot abriu o PR #93 na hora, como a sessão acompanhada tinha previsto | relatório da S43; PR #93 | Aberto, 1 ocorrência, impacto baixo (dependência de desenvolvimento, aviso já público). Candidato: a pré-condição verificável vira o passo 1 da sessão, com o comando que a confere |
 
 ## Cota por fase
 
@@ -363,6 +366,7 @@ Uma linha por sessão, copiada do relatório.
 | S40 | F3 + G2 da spec B | Opus | não medido → 27% | 7% (fim da S39) → 11%, incluindo a sessão acompanhada (conferência das 9 respostas e do diff) |
 | S41 | R0.Bd, desvios da spec B | Sonnet | não medido → 17% | 11% (fim da S40) → 13%, incluindo a sessão acompanhada (revisão da tabela, do Status e do comentário) |
 | S42 | F5 da spec B | Opus | não medido → 37% | 13% (fim da S41) → 16% |
+| S43 | F6 + F7 da #62 | Sonnet | não medido → 12% | 16% (fim da S42) → 18% |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -1997,3 +2001,28 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** nenhuma mudança de template. Na jornada: A96 a A98, a linha de cota e os tickets da R0-B nas métricas.
 - **Próximo:** S43, F6 + F7 da #62 pela `/ship-ticket 62` (Sonnet), depois do PR de manutenção dos alertas do Dependabot. A #61 corre em paralelo, com o usuário.
 - **Pendentes do usuário:** o PR de manutenção dos alertas do Dependabot, antes da #62; a #61.
+
+### 05/12/2026 · Sessão 43 · F6 + F7 · R0 (spec B) · #62, PR #92
+
+- **Resumo:** a S43, em Sonnet, entregou a #62 pela `/ship-ticket 62`: `.github/SECURITY.md`, `.github/dependabot.yml` e um teste de checagem dos arquivos do repositório (seam 7) que confere a configuração do Dependabot e o formato do lockfile em todos os documentos do `pnpm-lock.yaml`. Dois commits (`53977f5` feat, `c4a65c6` fix). O usuário ligou as atualizações de segurança no painel. Sem escalada.
+- **Portão:** o merge do PR #92 está pendente e é do usuário. A sessão acompanhada recomenda o merge.
+- **Conferência (DoD):**
+  - teste vermelho → verde no seam → ok, pela seção "Vermelhos" do PR, com vermelho antes de cada fix;
+  - `format:check`, `typecheck`, `lint` e `test` com comando e saída (709 testes, 39 arquivos) → ok;
+  - commit `feat(#62)` → ok;
+  - 5 `ASSUMPTION:` na #62 → ok (contagem do script, A100);
+  - 14 findings com veredito (3 fix, 10 accept, 1 reject), nenhum bug de correção → ok;
+  - PR com `Closes #62`, CI verde (`ci`, CodeQL e as duas análises), `mergeStateStatus` CLEAN → ok, conferido pelo `gh`;
+  - linha `Métricas:` na #62 → ok, pelo relatório;
+  - B6.1 conferida pelas APIs, e B6.3 com `automated-security-fixes` ligado → ok; B6.2 → falta: a prova só roda depois do merge, e o endpoint do critério não mostra a política (A99). O GraphQL `isSecurityPolicyEnabled` dava `false` antes do merge, como esperado;
+  - B6.10 → ok: a regra já estava no `CLAUDE.md` e no `docs/agents/dependabot.md` (PR #60), citada no PR.
+- **Decisões:** `better-auth` fora do grupo das menores e das de correção, para abrir PR próprio (B6.10), pelo orquestrador; política em português em `.github/SECURITY.md`; checagem do lockfile dentro do `pnpm test`; `yaml` como dependência de desenvolvimento.
+- **Sinais:**
+  - A99 novo: a prova da B6.2 aponta um endpoint sem a política;
+  - A100 novo: a contagem de `ASSUMPTION:` do script de métricas;
+  - A101 novo: o PR de manutenção não veio antes, e o Dependabot abriu o PR #93 ao ligar as atualizações de segurança. O #93 só muda o `pnpm-lock.yaml`, que o #92 também muda;
+  - A20: um ticket em Sonnet sem bug de correção e sem escalada, numa ticket de configuração.
+- **Cota (S43):** 5 h: 12% · semana: 16% (fim da S42) → 18%.
+- **Harness:** nenhuma mudança de template. Na jornada: A99 a A101 e a linha de cota.
+- **Próximo:** o merge do #92; depois o #93, rebaseado pelo Dependabot e com CI verde, que já passa pela checagem do lockfile; depois a S44, #63 (o `pnpm audit` com corte `high` só passa depois do #93).
+- **Pendentes do usuário:** o merge do #92 e o do #93; a #61.
