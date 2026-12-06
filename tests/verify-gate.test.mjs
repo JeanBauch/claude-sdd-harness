@@ -171,6 +171,43 @@ test('still checks the stop when the background work is not an agent, such as a 
   assert.match(r.stderr, /TS2322/)
 })
 
+// Claude Code gives a `shell` task its `command`.
+const shell = (command) => ({ ...task('shell'), command })
+
+test('lets the stop through unchecked while a background shell runs the tests, which share the database', () => {
+  // DG Formação #64: the implementer's `pnpm test` passed 180 s and went to the background; the gate ran
+  // the database suites beside it, and both failed ("database does not exist", seed counts doubled).
+  const commands = [
+    'CI=true pnpm test',
+    'pnpm test:e2e',
+    'pnpm run test -- src/data',
+    'pnpm exec vitest run src/data/auth',
+    'npx vitest related --run src/a.ts',
+    'cd F:/Projetos/app && pnpm exec playwright test',
+  ]
+  for (const command of commands) {
+    const root = gitRepo()
+    installStubs(root, { tsc: { exit: 2, out: 'error TS2322' }, vitest: { exit: 1, out: 'database does not exist' } })
+    writeFile(root, 'src/a.ts', "export const a: number = 'x'\n")
+    const waiting = runHook('verify-gate.mjs', { ...stop(root), background_tasks: [shell(command)] })
+    assert.equal(waiting.code, 0, `${command}: ${waiting.stderr}`)
+    assert.equal(calls(root), '', command)
+    const done = runHook('verify-gate.mjs', { ...stop(root), background_tasks: [] })
+    assert.equal(done.code, 2, `${command}: a skipped stop must not be remembered as green`)
+  }
+})
+
+test('still checks the stop beside a background shell that does not run the tests, such as a dev server', () => {
+  for (const command of ['pnpm dev', 'pnpm build && pnpm start', 'tail -f logs/app.log', 'pnpm typecheck']) {
+    const root = gitRepo()
+    installStubs(root, { tsc: { exit: 2, out: 'error TS2322' } })
+    writeFile(root, 'src/a.ts', "export const a: number = 'x'\n")
+    const r = runHook('verify-gate.mjs', { ...stop(root), background_tasks: [shell(command)] })
+    assert.equal(r.code, 2, command)
+    assert.match(r.stderr, /TS2322/)
+  }
+})
+
 test('can be switched off for a session with SDD_VERIFY_GATE=off', () => {
   const root = gitRepo()
   installStubs(root, { tsc: { exit: 2, out: 'error TS2322' } })
