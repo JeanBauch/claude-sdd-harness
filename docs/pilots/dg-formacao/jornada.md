@@ -309,6 +309,9 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 ` final |
 | A94 | Respostas prontas da sessão acompanhada com erro que a sessão do projeto pegou: na Q1, nomes de código para o texto da spec, contra a regra do `CLAUDE.md` do projeto; na Q2, um argumento ("a diferença já existe na biblioteca") dado sem conferir o `afterSignIn` e o `countFailedSignIn` | entradas da S40 e da S41 | Aberto, 5 ocorrências em duas sessões (S41: o Status "a implementar" pedido para todas as linhas da 1.10; o prompt que dizia que a sessão não usava o banco local e pedia `pnpm test`; a convenção do `CONFIG.md` apontada como se fosse uma seção "Unverified"). Candidato: no `prompt-sessao-acompanhada.md`, conferir no código o caminho de que a recomendação depende antes de escrevê-la, e não pôr código nem caminho no texto proposto para uma spec |
 | A95 | O passo do `skill-identifiers.mjs` na sincronia `docs/` não traz a contagem de referência: a S41 tentou comparar com uma worktree de `origin/main` sem `node_modules` (28 citações) contra a branch (22). A referência certa estava nesta jornada: 22 deixadas pela S38 | relatório da S41 | Aberto, 1 ocorrência. Candidato: o prompt da sincronia traz a contagem da sincronia anterior, e o playbook diz que o script roda com `node_modules` instalado |
+| A96 | Sem argumento, a `/ship-ticket` propõe o ticket aberto e desbloqueado de menor número mesmo com `ready-for-human`, e o preflight do `ticket-state.mjs` não confere esse label. Na spec B, a #61 é o primeiro ticket, e a #78 e a #86 (do usuário) ficam desbloqueadas no meio da fila. Ligado ao A23 | relatório da S42; `templates/project/.claude/skills/ship-ticket/SKILL.md:14` | Aberto, 1 ocorrência, contornado: os prompts passam o número do ticket. Candidato: a seleção filtra `ready-for-agent`, e o preflight falha num ticket `ready-for-human` (teste primeiro, no `tests/`) |
+| A97 | A regra "um comando por chamada" ao publicar (`CLAUDE.md` do template, Gotchas) pediu 81 chamadas na publicação do F5: 31 criações e 50 arestas `blocked-by`. A S42 gastou 37% da janela de 5 h, contra 20% no F5 da spec A (21 tickets) | relatório da S42 | Aberto, 1 ocorrência. Candidato: a regra vale para comandos encadeados com `;` ou `&&`; um script versionado que publica e para no primeiro erro conta como um comando |
+| A98 | Os verificadores do F5 (cada critério, NF e item de Segurança com um único dono; publicado igual à tabela aprovada) ficaram na pasta temporária da S42 e somem com ela, como os do A14 | relatório da S42 | Aberto, 1 ocorrência. Candidato: levá-los ao `scripts/` do harness, com teste, para o F5 das próximas specs |
 
 ## Cota por fase
 
@@ -359,6 +362,7 @@ Uma linha por sessão, copiada do relatório.
 | S39 | F2 da spec B | Opus | não medido → 28% | 3% (fim da S38) → 7% |
 | S40 | F3 + G2 da spec B | Opus | não medido → 27% | 7% (fim da S39) → 11%, incluindo a sessão acompanhada (conferência das 9 respostas e do diff) |
 | S41 | R0.Bd, desvios da spec B | Sonnet | não medido → 17% | 11% (fim da S40) → 13%, incluindo a sessão acompanhada (revisão da tabela, do Status e do comentário) |
+| S42 | F5 da spec B | Opus | não medido → 37% | 13% (fim da S41) → 16% |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -371,7 +375,7 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 | Cota usada (5 h / semana) | cerca de 200 pontos da semana da S2 à S36, com a sessão acompanhada (cerca de duas semanas inteiras); o limite de 5 h parou o implementer 2 vezes (A54) | | | | | | |
 | Rodadas de grilling até o G1 | — (o F1 da S1 serviu ao projeto todo) | | | | | | |
 | Lacunas no F3 | 12, mais 1 rodada de complemento (registros e cotas) | 9 perguntas da crítica, todas respondidas na S40; nenhuma rodada de complemento | | | | | |
-| Tickets / reabertos | 21 (#5 a #25; 13 com `model:opus`) / 0; mais o #48, fora da spec | | | | | |
+| Tickets / reabertos | 21 (#5 a #25; 13 com `model:opus`) / 0; mais o #48, fora da spec | 31 (#61 a #91; 10 com `model:opus`, 3 com `ready-for-human`) / a medir | | | | |
 | Findings (verdadeiros / rejeitados) | 353 (158 fix, 195 accept) / 61 | | | | | | |
 | `ASSUMPTION:` que chegaram ao PR | 167 itens; 8 `NEEDS-DECISION:`, ao menos 3 deles propostas (A45) | | | | | | |
 | Escaladas Sonnet → Opus | 6 em 8 tickets em Sonnet, mais 1 devida no #5 | | | | | | |
@@ -1970,3 +1974,26 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** nenhuma mudança de template. Na jornada: A94 atualizado e A95.
 - **Próximo:** o merge do PR #60, depois a S42, F5 da spec B (Opus).
 - **Pendentes do usuário:** o merge do PR #60; o PR de manutenção dos alertas do Dependabot, antes do primeiro ticket; a B1, em paralelo.
+
+### 05/12/2026 · Sessão 42 · F5 Tickets + G4 · R0 (spec B) · #59, tickets #61 a #91
+
+- **Resumo:** a S42, em Opus, quebrou a #59 em 31 tickets, publicados como sub-issues dela (#61 a #91) com 50 arestas `blocked-by` nativas: 28 `ready-for-agent` (10 com `model:opus`) e 3 `ready-for-human` (#61, contas; #78, projeto da Vercel, variáveis e secrets; #86, bootstrap do primeiro admin em produção). Nenhum commit no projeto (`main` em `d23b72e`, o merge do PR #60).
+- **Portão:** G4 aprovado pelo usuário, com seis ajustes aplicados antes da publicação.
+- **Conferência:**
+  - granularidade e dependências aprovadas no G4 → ok;
+  - `model:opus` nos tickets arriscados: bloqueio de login e URL base (#66 a #69), job diário (#73 a #75), migrations no staging, backup e pipeline de produção (#79, #80 e #84) → ok;
+  - tickets autocontidos, com os critérios literais e os trechos da spec: o verificador da sessão deu um único dono a cada um dos 82 itens (74 critérios, 5 NF e 3 itens de Segurança), e o corpo da #62, lido pela sessão acompanhada, segue o formato → ok;
+  - publicado igual à tabela aprovada: 31 sub-issues, 50 arestas e labels, conferidos pela sessão acompanhada com o `gh api graphql` → ok;
+  - a ordem de publicação é a de execução → ok com ressalva: a #61, `ready-for-human`, é o ticket de menor número, e a `/ship-ticket` sem argumento a proporia (A96). Contorno: os prompts passam o número;
+  - DoD, reviews, `ASSUMPTION:` e CI → não se aplicam (sem código).
+- **Decisões (registradas nos corpos das issues):** o primeiro backup da produção termina com sucesso, sem ping, quando o schema `app` não existe (#80, citado na #84); a #61 fica só com as contas, e o projeto da Vercel, a região gru1, o deploy automático de produção desligado e a regra do firewall (B1.12) vão para a #78; o passo de recriar o staging sai dos tickets com migration, com um `PROPOSTA:` na #79 para as próximas specs; a B7.3 dividida em #67 e #68, e a B4.11 separada da B4.12 (#73 e #74); o auxiliar do console (#64) bloqueia a #66, a #67, a #68, a #73 e a #74; o bootstrap do primeiro admin vira a #86, do usuário; a ordem muda em relação às "Notas" da #59; os heartbeats do Better Stack nascem na #78, e a prova da lista (B4.10) fica na #87.
+- **Sinais:**
+  - A96 novo: a `/ship-ticket` propõe ticket `ready-for-human`;
+  - A97 novo: 81 chamadas para publicar, pela regra "um comando por chamada". A janela de 5 h foi a 37%, contra 20% no F5 da spec A;
+  - A98 novo: os verificadores do F5 ficaram na pasta temporária da sessão, como os do A14;
+  - a `to-tickets` só abre pelo comando do usuário, como o prompt previa: sem mudança;
+  - nenhum `ASSUMPTION:` nem `NEEDS-DECISION:`.
+- **Cota (S42):** 5 h: 37% · semana: 13% (fim da S41) → 16%.
+- **Harness:** nenhuma mudança de template. Na jornada: A96 a A98, a linha de cota e os tickets da R0-B nas métricas.
+- **Próximo:** S43, F6 + F7 da #62 pela `/ship-ticket 62` (Sonnet), depois do PR de manutenção dos alertas do Dependabot. A #61 corre em paralelo, com o usuário.
+- **Pendentes do usuário:** o PR de manutenção dos alertas do Dependabot, antes da #62; a #61.
