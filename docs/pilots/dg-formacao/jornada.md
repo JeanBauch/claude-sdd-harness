@@ -315,9 +315,11 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A99 | A prova da B6.2 na spec B (`community/profile`) não mostra a política de segurança: o endpoint não tem essa chave. A prova certa é o GraphQL `isSecurityPolicyEnabled` e `securityPolicyUrl`, conferido pela sessão acompanhada em 05/12 (false antes do merge). O comando da linha **Prova** não rodou no F2 nem no F3 | relatório da S43; PR #92 | Aberto, 1 ocorrência. Candidato: no F3, a crítica roda cada comando de prova que já pode rodar, ou marca a linha como não conferida |
 | A100 | O `ticket-state.mjs metrics` conta os `ASSUMPTION:` por uma regra fixa de leitura dos comentários, e o primeiro comentário do implementer agrupa 4 itens; a contagem pode divergir da manual | relatório da S43 | Aberto, 1 ocorrência, sem custo medido. Candidato: o implementer escreve um `ASSUMPTION:` por linha, e o script conta linhas |
 | A101 | A pré-condição do usuário no "Antes de colar" (o PR de manutenção dos alertas do Dependabot mergeado) não estava cumprida e ninguém a conferiu; a #62 ligou as atualizações de segurança, e o Dependabot abriu o PR #93 na hora, como a sessão acompanhada tinha previsto | relatório da S43; PR #93 | Aberto, 1 ocorrência, impacto baixo (dependência de desenvolvimento, aviso já público). Candidato: a pré-condição verificável vira o passo 1 da sessão, com o comando que a confere |
-| A102 | A revisão do diff do fix com `code-review` e `xhigh <sha antes do fix>` (passo 6 da `/ship-ticket`) revisou o conteúdo inteiro do commit-base, não só o diff do fix, e repetiu achados já corrigidos. Confirma o "Não verificado" do bloco 1 da retro da spec A | relatório da S44; PR #99 | Aberto, 1 ocorrência; a sessão separou à mão o que era novo. Candidato: conferir como o `/code-review` embutido trata um commit como alvo e mudar a chamada (por exemplo, revisar o fix antes do commit, como diff atual) |
+| A102 | A revisão do diff do fix com `code-review` e `xhigh <sha antes do fix>` (passo 6 da `/ship-ticket`) revisou o conteúdo inteiro do commit-base, não só o diff do fix, e repetiu achados já corrigidos. Confirma o "Não verificado" do bloco 1 da retro da spec A | relatório da S44; PR #99; relatório da S48 | Aberto, 2 ocorrências (S44 e S48); nas duas, a sessão conferiu à mão o diff do fix. Candidato: conferir como o `/code-review` embutido trata um commit como alvo e mudar a chamada (por exemplo, revisar o fix antes do commit, como diff atual) |
 | A103 | O `prettier --check .` do CI pega arquivos que só existem no CI (o `results.sarif` do gitleaks), e o teste que chama `bash` pegou o stub do WSL no Windows em vez do Git Bash; nenhum dos dois aparece no ambiente local | relatório da S44; commits `f443af2` e `58a3c3a` | Aberto, 1 ocorrência, custou 1 CI vermelho e 1 bloqueio útil do verify-gate. Candidato: no `CODING_STANDARDS.md` do template, teste que chama shell usa `node`, e passo de CI que grava arquivo grava fora da raiz ou no `.prettierignore` |
 | A104 | Os nomes `$label` do Vitest cortam rótulos com mais de cerca de 40 caracteres, e a busca da falha pelo nome no teste do auxiliar do console quebrou | relatório da S45 | Aberto, 1 ocorrência, contornado na S45. Candidato, se repetir: uma linha no `CODING_STANDARDS.md` sobre nomes de teste parametrizado |
+| A105 | Senhas fictícias escritas como literais num teste (31 e 32 caracteres, para a B7.4) dispararam a regra `generic-api-key` do gitleaks no CI. O gitleaks lê o patch de cada commit do PR, então a correção pediu reescrever a branch, e o force-push, bloqueado pelo `git-guardrails` como deve, foi rodado pelo usuário | relatório da S48; PR #104 | Aberto, 1 ocorrência, custou 1 CI vermelho e 1 force-push do usuário. Candidato: regra no `CODING_STANDARDS.md` do template ou no implementer, segredo de teste montado em tempo de execução (`'x'.repeat(32)`), nunca literal |
+| A106 | O `parseFindings` (`.claude/scripts/findings.mjs`) lê só a primeira tabela com coluna de veredito e para na primeira linha sem veredito. Com duas tabelas de findings no corpo do PR, a linha `Métricas:` contou 7/7/0 em vez de 7/9/1 | relatório da S48; PR #104 | Aberto, 1 ocorrência; contornado unindo as tabelas. Candidato: o parser lê todas as tabelas com coluna de veredito, com teste em `tests/` |
 
 ## Cota por fase
 
@@ -374,6 +376,7 @@ Uma linha por sessão, copiada do relatório.
 | S45 | F6 + F7 da #64 | Sonnet → Opus (fix do review, duas rodadas) | não medido → 0% (a janela virou antes do `/usage`) | 21% (fim da S44) → 27%, incluindo a sessão acompanhada (PRs do Dependabot) |
 | S46 | Manutenção: hook do A84 e B6.10 do #96 ao #98 | Opus | não medido → 14% | 27% (fim da S45) → 29% |
 | S47 | Manutenção: Better Auth 1.7.29 (PR #103) | Sonnet | não medido → 24% | 29% (fim da S46) → 31% |
+| S48 | F6 + F7 da #65 | Sonnet | não medido → 55% | 31% (fim da S47) → 35% |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -2140,3 +2143,27 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Cota (S47):** 5 h: 24% · semana: 29% (fim da S46) → 31%.
 - **Harness:** nenhuma mudança. Na jornada: A69 e a linha de cota.
 - **Próximo:** o merge do #103; a S48, #65. O corpo da #65 cita o Better Auth 1.7.15 (B7.4) e o `postgres` 3.4.9 (B7.5), e o `main` já está na 1.7.29 e no 4.2.0: a sessão confere os dois fatos no código instalado.
+
+### 07/12/2026 · Sessão 48 · F6 + F7 · R0 (spec B) · ticket #65, PR #104
+
+- **Resumo:** a S48, em Sonnet, entregou a #65 no PR #104 (`Closes #65`). O PR cobre o segredo do Better Auth no ambiente hospedado, a URL do banco com `verify-full` e a CA do projeto (`DATABASE_CA_CERT`, em PEM), a URL base sem barra final e a validação das variáveis dos scripts de banco, com a seção dos scripts no inventário. Foram dois commits (`7784db2` e `7bbc95b`), depois da reescrita da branch.
+- **Portão:** o merge do #104 está pendente e é do usuário. A sessão acompanhada recomenda o merge.
+- **Conferência:**
+  - pré-condição (#103 mergeado) e preflight da #65 → ok;
+  - fatos do passo 3 conferidos no código instalado: o Better Auth 1.7.29 só avisa no log abaixo de 32 caracteres, e o `sslmode` do `postgres` 4.2.0 foi mapeado. Os critérios valem como estão (ASSUMPTION na #65) → ok;
+  - `format:check`, `typecheck`, `lint`, `test` (842 passam e 44 falhas esperadas), `build` e `test:e2e` (67), todos com exit 0 → ok;
+  - seção de vermelho por critério e tabela única de findings no corpo do PR → ok;
+  - os dois reviews: 17 findings (7 fix, 9 accept, 1 reject), nenhum bug de correção → ok. O fix da validação completa da CA virou accept, porque a `instrumentation` carrega `@/env` também no bundle Edge;
+  - PR #104 com CI verde (`ci`, CodeQL e as duas análises), `mergeStateStatus` CLEAN e 15 arquivos, conferido pelo `gh` → ok;
+  - linha `Métricas:` na #65 (`findings=7/9/1 · assumptions=7 · ci-vermelho=1`) → ok;
+  - o #96 foi fechado pelo Dependabot depois do merge do #103 → ok.
+- **Decisões:** 3 comentários ASSUMPTION na #65. O de maior peso limita a B7.5 à URL do banco da aplicação e passa as URLs dos scripts no ambiente hospedado para a #79 e a #84. Os corpos da #79 e da #84 não têm critério de TLS, então essa passagem ainda não está escrita em nenhum ticket.
+- **Sinais:**
+  - A102 de novo (2 ocorrências): o `code-review xhigh <sha>` revisou o commit, e o diff do fix foi conferido à mão;
+  - A105, novo: senha fictícia literal no teste, gitleaks no CI e reescrita da branch;
+  - A106, novo: o `parseFindings` para na segunda tabela;
+  - fora do harness: a `instrumentation` do projeto carrega `@/env` sem conferir `NEXT_RUNTIME`, o que impede `node:crypto` na validação da configuração;
+  - ASSUMPTIONs: 7 neste ticket, pela contagem do `metrics` (3 comentários, ver A100).
+- **Cota (S48):** 5 h: 55% · semana: 31% (fim da S47) → 35%.
+- **Harness:** nenhuma mudança. Na jornada: A102, A105, A106 e a linha de cota.
+- **Próximo:** o merge do #104; a decisão sobre o critério de TLS dos scripts na #79 e na #84; a S49, #66 (`model:opus`, desbloqueada pela #64).
