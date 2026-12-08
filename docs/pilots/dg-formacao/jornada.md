@@ -2327,3 +2327,20 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Cota (S53):** 5 h: 56% · semana: 59% (fim da S52) → 68%, incluindo esta sessão acompanhada.
 - **Harness:** nenhuma mudança de template. Na jornada: A94, A110, A111, A112 e a linha de cota.
 - **Próximo:** o merge do #110; a S54, a sincronia de `docs/` com as 4 PROPOSTAs (#66, #68, #69 e #70); depois a S55, #71.
+
+### 08/12/2026 · Sessão acompanhada · ASSUMPTIONs da #70 contra a escala e o planejamento
+
+- **Pedido do usuário:** analisar se as 11 ASSUMPTION da #70 se alinham com a escalabilidade do projeto e com o planejamento do sistema.
+- **Base:** o diff do PR #110, o ADR-0009, as seções 8.3, 8.9 e 9.13 dos requisitos, a #83 e a #88. Fontes externas consultadas em 08/12: vercel.com/docs/functions/usage-and-pricing, vercel.com/docs/plans/hobby, vercel.com/docs/limits, axiom.co/docs/reference/limits e o CHANGELOG do `@vercel/otel`.
+- **Conclusão:** as 11 se alinham com o ADR-0009 e com a P-01, e nenhuma pede reversão. A D3 (OpenTelemetry à mão) segue o item 5 do ADR-0009 (só `after()`, sem o `waitUntil` da Vercel no MVP) melhor que o `@vercel/otel`. O estado em memória do envio (o teto de 1.000 e os envios encadeados) é encanamento da telemetria, não estado de negócio, e o item 6 do ADR-0009 continua cumprido.
+- **Achados:**
+  - risco de cota: o envio depois da resposta (D4) gasta a memória provisionada da Vercel Hobby (360 GB-hora por mês, cobrada "until the last in-flight request completes"). A métrica falta no inventário da seção 9.13 e na #88. Pela estimativa da sessão acompanhada, não medida, são cerca de 14% da cota por mês com 10 mil invocações por dia e cerca de 23% numa queda de 3 dias do Axiom, com o prazo padrão de 10 s do exportador;
+  - desvio dos requisitos: a seção 9.12.8 e a tabela de stack da seção 9 citam o `@vercel/otel`, e a D3 configura à mão;
+  - lacunas da spec B, sem relação com as ASSUMPTION: sem amostragem de traces (a RNF-OBS-04 pede "com amostragem"; hoje 100%, e cada trace gasta CPU ativa, a cota com margem desconhecida); sem spans das consultas ao banco (RNF-OBS-04); sem identificador pseudonimizado do perfil na lista fechada (RNF-OBS-01).
+- **Feito, com a aprovação do usuário:**
+  - comentário na #88 (issuecomment-7534041467): a métrica de memória provisionada da Vercel Hobby (360 GB-hora) entra no inventário como extensão da B5.1. Se o `vercel billing usage --json` não trouxer o número, ela vai para a revisão mensal;
+  - comentário na #83 (issuecomment-7534041843): as variáveis do export ficam obrigatórias em staging e produção (o compromisso da D2), e o envio depois da resposta ganha um prazo de no máximo 3 s (provisório), provado no seam 6 e medido no seam 9.
+- **Levar à retro da spec B e à R1:**
+  - o desvio do `@vercel/otel` na seção 9.12.8, para a sincronia `docs/` da retro;
+  - a amostragem de traces e o identificador pseudonimizado do perfil (uma chave a mais, com o HMAC do analytics), para a spec do R1;
+  - os spans do banco, a decidir no R1 pelo custo em CPU ativa.
