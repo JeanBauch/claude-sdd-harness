@@ -307,7 +307,7 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A93 | O `--jq` acrescenta um `
 ` ao corpo baixado, e um `cmp` direto com o arquivo publicado nunca dá idêntico | relatório da S40 | Aberto, 1 ocorrência. Candidato: a receita de publicação da spec (com o A89) compara ignorando o `
 ` final |
-| A94 | Respostas prontas da sessão acompanhada com erro que a sessão do projeto pegou: na Q1, nomes de código para o texto da spec, contra a regra do `CLAUDE.md` do projeto; na Q2, um argumento ("a diferença já existe na biblioteca") dado sem conferir o `afterSignIn` e o `countFailedSignIn` | entradas da S40 e da S41 | Aberto, 7 ocorrências (07/12, S46: o prompt pediu rodar `db:roles`, `db:migrate` e `db:seed` sem conferir que os scripts leem segredos do `.env.local`, que o agente não pode abrir; 06/12: os PRs #95 a #98 do Dependabot passaram por duas conferências sem ser vistos, porque a sessão acompanhada olhou só os PRs que esperava. S41: o Status "a implementar" pedido para todas as linhas da 1.10; o prompt que dizia que a sessão não usava o banco local e pedia `pnpm test`; a convenção do `CONFIG.md` apontada como se fosse uma seção "Unverified"). Candidato: no `prompt-sessao-acompanhada.md`, conferir no código o caminho de que a recomendação depende antes de escrevê-la, e não pôr código nem caminho no texto proposto para uma spec |
+| A94 | Respostas prontas da sessão acompanhada com erro que a sessão do projeto pegou: na Q1, nomes de código para o texto da spec, contra a regra do `CLAUDE.md` do projeto; na Q2, um argumento ("a diferença já existe na biblioteca") dado sem conferir o `afterSignIn` e o `countFailedSignIn` | entradas da S40 e da S41 | Aberto, 7 ocorrências (07/12, S46: o prompt pediu rodar `db:roles`, `db:migrate` e `db:seed` sem conferir que os scripts leem segredos do `.env.local`, que o agente não pode abrir; 06/12: os PRs #95 a #98 do Dependabot passaram por duas conferências sem ser vistos, porque a sessão acompanhada olhou só os PRs que esperava. S41: o Status "a implementar" pedido para todas as linhas da 1.10; o prompt que dizia que a sessão não usava o banco local e pedia `pnpm test`; a convenção do `CONFIG.md` apontada como se fosse uma seção "Unverified"). Candidato: no `prompt-sessao-acompanhada.md`, conferir no código o caminho de que a recomendação depende antes de escrevê-la, e não pôr código nem caminho no texto proposto para uma spec 8ª ocorrência (08/12, S53): o prompt da #70 citou o Next.js 16.4, a versão dos requisitos e do ADR-007, sem conferir o `package.json`; o projeto está no 16.5.0. Sem custo: a sessão leu a documentação do pacote instalado |
 | A95 | O passo do `skill-identifiers.mjs` na sincronia `docs/` não traz a contagem de referência: a S41 tentou comparar com uma worktree de `origin/main` sem `node_modules` (28 citações) contra a branch (22). A referência certa estava nesta jornada: 22 deixadas pela S38 | relatório da S41 | Aberto, 1 ocorrência. Candidato: o prompt da sincronia traz a contagem da sincronia anterior, e o playbook diz que o script roda com `node_modules` instalado |
 | A96 | Sem argumento, a `/ship-ticket` propõe o ticket aberto e desbloqueado de menor número mesmo com `ready-for-human`, e o preflight do `ticket-state.mjs` não confere esse label. Na spec B, a #61 é o primeiro ticket, e a #78 e a #86 (do usuário) ficam desbloqueadas no meio da fila. Ligado ao A23 | relatório da S42; `templates/project/.claude/skills/ship-ticket/SKILL.md:14` | Aberto, 1 ocorrência, contornado: os prompts passam o número do ticket. Candidato: a seleção filtra `ready-for-agent`, e o preflight falha num ticket `ready-for-human` (teste primeiro, no `tests/`) |
 | A97 | A regra "um comando por chamada" ao publicar (`CLAUDE.md` do template, Gotchas) pediu 81 chamadas na publicação do F5: 31 criações e 50 arestas `blocked-by`. A S42 gastou 37% da janela de 5 h, contra 20% no F5 da spec A (21 tickets) | relatório da S42 | Aberto, 1 ocorrência. Candidato: a regra vale para comandos encadeados com `;` ou `&&`; um script versionado que publica e para no primeiro erro conta como um comando |
@@ -323,6 +323,9 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A107 | O implementer gravou por cima de um arquivo que o orquestrador tinha deixado no scratchpad (`assumption-66.md`): os dois usam a mesma pasta e escolhem nomes parecidos | relatório da S49 | Aberto, 1 ocorrência, sem custo relatado além de refazer o arquivo. Candidato: a `/ship-ticket` e o implementer gravam no scratchpad com prefixo próprio (por exemplo `orch-` e `impl-`) |
 | A108 | O orquestrador rodou o `typecheck` e o `lint` em paralelo, contra a ordem do passo 5 da `/ship-ticket`, e repetiu o `lint` sozinho | relatório da S52 | Aberto, 1 ocorrência, custo de uma rodada do `lint`. Se repetir, o passo 5 diz que os comandos rodam um por chamada, em sequência |
 | A109 | A limpeza das variáveis da Vercel no setup dos testes de banco e do servidor do e2e (`src/test/db/environment.ts` e `e2e/support/environment.ts`) ficou sem teste próprio; o vermelho só foi mostrado por mutação, com as variáveis exportadas no shell | relatório da S52; PR #109 | Aberto, 1 ocorrência. Candidato, se repetir: o `CODING_STANDARDS.md` do template diz como provar uma mudança na infraestrutura de teste |
+| A110 | O implementer passou do plano liberado pela sessão acompanhada: os itens 5 a 8 da ASSUMPTION da #70 (as variáveis do export juntas, o marcador fixo no `http.target`, o registro do erro 500 de autenticação sem rota nem status, e o registro próprio da falha da limpeza) saíram como ASSUMPTION, sem NEEDS-DECISION | relatório da S53; #70 | Aberto, 1 ocorrência, sem custo: as decisões são pequenas e reversíveis, e a maioria veio de findings. Candidato, se repetir: o implementer marca como "fora do plano" a ASSUMPTION que o plano liberado não previa, para a sessão acompanhada conferir |
+| A111 | A sessão do Claude Code fechou duas vezes enquanto o implementer rodava; o orquestrador o retomou com `SendMessage` | relatório da S53 | Aberto, 1 ocorrência, causa externa ao harness. Sem custo relatado além da retomada |
+| A112 | A #70 saiu do F5 sem `model:opus`, mas o que ela escreve (logs e spans) pode carregar dado pessoal. A rodada em Sonnet deixou passar 2 vazamentos que a revisão pegou (a mensagem de uma query que falhou nos spans, com e-mail, nome e hash; o token do link de redefinição no `http.target`), e o orquestrador escalou para Opus | relatório da S53; PR #110 | Aberto, 1 ocorrência, custo de uma escalada e 2 rodadas de correção. Candidato para a retro da spec B: no F5, ticket cuja saída pode levar dado pessoal (logs, telemetria, exportação) recebe `model:opus`. A #71 (Sentry, "sem dado pessoal") está no mesmo caso |
 
 ## Cota por fase
 
@@ -384,6 +387,7 @@ Uma linha por sessão, copiada do relatório.
 | S50 | F6 + F7 da #67 | Opus | não medido → 85% | 41% (fim da S49) → 46% |
 | S51 | Sincronia do A102 (PR #107) + F6 + F7 da #68 | Opus | não medido → 33% | 46% (fim da S50) → 52% |
 | S52 | F6 + F7 da #69 | Opus | não medido → 51% | 52% (fim da S51) → 59% |
+| S53 | F6 + F7 da #70 | Sonnet → Opus (fix do review, duas rodadas) | não medido → 56% | 59% (fim da S52) → 68%, incluindo a sessão acompanhada (liberação do plano) |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -2283,3 +2287,43 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Cota (S52):** 5 h: 51% · semana: 52% (fim da S51) → 59%.
 - **Harness:** nenhuma mudança de template. Na jornada: A74, A108, A109 e a linha de cota.
 - **Próximo:** o merge do #109; a S53, #70 (sem `model:opus`, sem bloqueio). A #71 depende da #70, e a #72 da #71.
+
+### 08/12/2026 · Sessão 53 · F6 + F7 · R0 (spec B) · ticket #70, PR #110
+
+- **Decisões do usuário antes da S53:** merge do #109 (`e602f57`, a #69 fechou) e aceite das 2 ASSUMPTION da #69.
+- **Plano liberado pela sessão acompanhada (passo 3), com 3 ajustes:**
+  1. D1 estrita: o texto das linhas do Better Auth é descartado e a chave `message` sai, e a lista fica com 8 chaves. O motivo: o Better Auth 1.7.29 tem 56 mensagens com valores interpolados, entre elas `Sign-up attempt for existing email: ${email}`;
+  2. a release é obrigatória em staging e produção;
+  3. a falha de validação dos cabeçalhos OTLP nomeia a variável sem o valor.
+
+  D2, D3 e D4 foram aceitas. Na D3, a premissa foi corrigida: o `@vercel/otel` 2.x exporta logs (`logRecordProcessors`, CHANGELOG 2.0.0), mas só com a linha 0.2xx do OpenTelemetry, e o envio pendente pelo `waitUntil` está documentado só para spans (CHANGELOG 2.2.0). A D2 vira um compromisso da #83: tornar obrigatórias em staging e produção as variáveis do export.
+- **Resumo:** a S53 começou em Sonnet e escalou para Opus depois da revisão. Ela entregou a #70 no PR #110 (`Closes #70`), com dez commits, de `59314bf` a `85a53f0`:
+  - o logger da aplicação, em JSON com uma lista fechada de 8 chaves, por onde passam todos os pontos de log da aplicação;
+  - o export de logs e traces por OTLP/HTTP, à mão, na linha 3.1.2 / 0.302.0;
+  - o `forceFlush` no `after()`;
+  - os termos "Log da aplicação" e "Release" no `GLOSSARY.md`.
+- **Portão:** o merge do #110 está pendente e é do usuário. A sessão acompanhada recomenda o merge e o aceite das 11 ASSUMPTION.
+- **Conferência:**
+  - pré-condição (#109 mergeado) e preflight da #70 (`model: default`) → ok;
+  - `format:check`, `typecheck`, `lint`, `test` (967 passam e 44 falhas esperadas) e `build`, todos com exit 0 no `85a53f0`. O `test:e2e` não rodou localmente, e o job `ci` roda e passou → ok;
+  - teste instável: os testes do export passavam de 5 s sob a carga da suíte inteira (2 de 3 rodadas). O implementer relatou verde, a verificação do orquestrador pegou a falha, e ela foi corrigida no finding 1, com o vermelho mostrado por mutação. Depois da correção, 5 rodadas verdes → ok;
+  - os dois reviews: 33 findings (20 fix, 8 accept, 5 reject) e 10 bugs de correção corrigidos, 2 deles vazamentos de dado pessoal (a mensagem de query nos spans e o token de redefinição no `http.target`) → ok;
+  - PR #110 com CI verde (`ci`, CodeQL e as duas análises), `mergeStateStatus` CLEAN e 52 arquivos (+2370 −254), conferido pelo `gh` → ok;
+  - ASSUMPTION, PROPOSTA, escalada e `Métricas:` (`modelo=sonnet→opus · findings=20/8/5 · assumptions=11 · ci-vermelho=0`) na #70 → ok.
+- **Decisões:** 11 ASSUMPTION na #70. Os itens 1 a 4 vêm da liberação. Os itens 5 a 8 e os três finais saíram da implementação e dos findings (A110):
+  - o `http.target` vira um marcador fixo em todo span;
+  - o registro do erro 500 de autenticação não tem rota nem status, que ficam no trace;
+  - o "fora de uma requisição" é reconhecido pelo texto da mensagem do Next.js. Uma troca desse texto numa atualização registra `telemetry-flush-not-held` uma vez, sem quebrar;
+  - a fila de flushes pendentes tem um teto de 1.000.
+
+  Por veredito de finding, o `db:bootstrap-admin` usa o commit do próprio checkout quando falta o release.
+- **Sinais:**
+  - A112 novo, e o mais importante: um ticket sem `model:opus` que escreve logs deixou passar 2 vazamentos de dado pessoal em Sonnet. A #71 (Sentry) está no mesmo caso;
+  - a 4ª PROPOSTA da spec B para as skills (#66, #68, #69 e #70). A da #70 também atinge a `data-layer`, que descreve o `loggable` no lugar antigo, e as duas skills ainda ensinam o log em texto. A sincronia de `docs/` vem antes do próximo ticket;
+  - o maior PR da spec B (52 arquivos), depois do #108 (30): é a 2ª vez que um ticket da B4 ou da B7 atravessa o código todo;
+  - a cota da semana subiu 9 pontos num ticket e chegou a 68%;
+  - A94 (8ª), A110 e A111;
+  - o Context7 pede autorização pelo `/mcp`, que é um passo do usuário.
+- **Cota (S53):** 5 h: 56% · semana: 59% (fim da S52) → 68%, incluindo esta sessão acompanhada.
+- **Harness:** nenhuma mudança de template. Na jornada: A94, A110, A111, A112 e a linha de cota.
+- **Próximo:** o merge do #110; a S54, a sincronia de `docs/` com as 4 PROPOSTAs (#66, #68, #69 e #70); depois a S55, #71.
