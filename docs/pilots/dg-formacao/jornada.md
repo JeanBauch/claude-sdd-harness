@@ -327,6 +327,8 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A111 | A sessão do Claude Code fechou duas vezes enquanto o implementer rodava; o orquestrador o retomou com `SendMessage` | relatório da S53 | Aberto, 1 ocorrência, causa externa ao harness. Sem custo relatado além da retomada |
 | A112 | A #70 saiu do F5 sem `model:opus`, mas o que ela escreve (logs e spans) pode carregar dado pessoal. A rodada em Sonnet deixou passar 2 vazamentos que a revisão pegou (a mensagem de uma query que falhou nos spans, com e-mail, nome e hash; o token do link de redefinição no `http.target`), e o orquestrador escalou para Opus | relatório da S53; PR #110 | Aberto, 1 ocorrência, custo de uma escalada e 2 rodadas de correção. Candidato para a retro da spec B: no F5, ticket cuja saída pode levar dado pessoal (logs, telemetria, exportação) recebe `model:opus`. A #71 (Sentry, "sem dado pessoal") está no mesmo caso |
 | A113 | O `skill-identifiers.mjs` lista como citação sem par uma opção de biblioteca que o código deixa sem valor de propósito (`advanced.trustedProxyHeaders` do Better Auth, desligada no preview da #69): a opção não aparece em `src` porque não é escrita. A S54 contornou citando a opção pela descrição, sem o nome, e a skill ficou menos precisa | relatório da S54; PR #111 | Aberto, 1 ocorrência, sem custo além da redação. Candidato para a retro da spec B: o script aceita uma lista de exceções por skill, ou procura o identificador também nos tipos das dependências diretas |
+| A114 | O passo 4 da `/ship-ticket` tem um prompt fixo para o implementer (`Ticket #<n>, spec #<spec>…`), sem lugar para o plano que a sessão acompanhada liberou. Na S55, o orquestrador passou o plano e os ajustes por um arquivo temporário, e a #71 não tem cópia dele | relatório da S55 | Aberto, 1 ocorrência, sem custo. Candidato para a retro da spec B: o passo 4 acrescenta ao prompt o plano liberado, quando houver, e o corpo do PR lista as decisões dele |
+| A115 | A liberação do plano da #71 aceitou a D4, que listava 3 falhas engolidas para o `telemetry.error`, sem comparar a lista com o código. Outras 7 falhas engolidas continuam só no log, e nem o plano, nem os reviews, nem o PR as citam | sessão acompanhada, conferência da S55; PR #112 | Aberto, 1 ocorrência, achado antes do merge e sem efeito: nenhum ambiente tem DSN ainda. Candidato: uma decisão de plano que enumera pontos do código traz a busca que gerou a lista e o destino de cada ocorrência, inclusive das que ficam de fora (mesma família do A33) |
 
 ## Cota por fase
 
@@ -390,6 +392,7 @@ Uma linha por sessão, copiada do relatório.
 | S52 | F6 + F7 da #69 | Opus | não medido → 51% | 52% (fim da S51) → 59% |
 | S53 | F6 + F7 da #70 | Sonnet → Opus (fix do review, duas rodadas) | não medido → 56% | 59% (fim da S52) → 68%, incluindo a sessão acompanhada (liberação do plano) |
 | S54 | Sincronia `docs/` com as 4 PROPOSTAs da spec B (PR #111) | Sonnet | não medido → 5% | 68% (fim da S53) → 70%, incluindo a sessão acompanhada (liberação da tabela) |
+| S55 | F6 + F7 da #71 | Opus | não medido → 100% na primeira janela; 5% na seguinte | 70% (fim da S54) → 85%, incluindo a sessão acompanhada (liberação do plano) |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -2374,3 +2377,38 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Cota (S54):** 5 h: 5% · semana: 68% (fim da S53) → 70%.
 - **Harness:** nenhuma mudança de template. Na jornada: A113 e a linha de cota.
 - **Próximo:** o merge do #111; a S55, #71 (Sentry, `model:opus`), com o plano conferido pela sessão acompanhada antes da `/ship-ticket`.
+
+### 09/12/2026 · Sessão 55 · F6 + F7 · R0 (spec B) · ticket #71, PR #112
+
+- **Decisões do usuário antes da S55:** merge do #111 (`5a79619`).
+- **Plano liberado pela sessão acompanhada, com 4 ajustes:**
+  1. D5 restrita no servidor: do erro saem só o nome, o código e a pilha. No navegador a mensagem fica, mascarada;
+  2. o `telemetry.error` só acrescenta um destino, e os registros de log da #70 ficam iguais;
+  3. D10: `@sentry/*` recusado em tudo fora de `src/infra/**`, com teste de lint;
+  4. D9: o DSN falso só no build do job de E2E.
+
+  As outras decisões foram aceitas: `@sentry/nextjs` 11.23.0 fixada (D1), sem `withSentryConfig` (D2), `SENTRY_DSN` escrita no `<html>` e fixada no build (D3), `allowUrls` com a origem da página (D7), só erro sem `digest` no navegador (D8) e `openTelemetryIntegration()` (D12).
+- **Resumo:** a S55, em Opus (`model:opus`), entregou a #71 no PR #112 (`Closes #71`), com três commits (`c15e99a`, `5b0c894` e `1c1339a`).
+- **Portão:** o merge do #112 está pendente e é do usuário. A sessão acompanhada recomenda o merge e o aceite das ASSUMPTION.
+- **Conferência:**
+  - pré-condição (#111 mergeado, #70 fechada) → ok;
+  - `format:check`, `typecheck`, `lint`, `test` (1.020 passam e 44 falhas esperadas), `build` e `test:e2e` (72), todos com exit 0 no `1c1339a` → ok;
+  - 31 findings com veredito (21 fix, 9 accept, 1 reject), contados na tabela do PR → ok;
+  - PR #112 com CI verde (`ci`, CodeQL e as duas análises), `mergeStateStatus` CLEAN e 43 arquivos (+2890 −59), conferido pelo `gh` → ok;
+  - ASSUMPTION, PROPOSTAs e `Métricas:` (`modelo=opus · findings=21/9/1 · assumptions=9 · ci-vermelho=0`) na #71 → ok;
+  - os 4 ajustes, conferidos no diff → ok;
+  - a segunda correção (`1c1339a`) não teve review, pela regra da skill. A sessão acompanhada leu o filtro de dados pessoais nesse commit e não achou problema → ok;
+  - lacuna da evidência: os servidores do E2E rodam sem DSN, e nenhum teste sobe o build de produção com o Sentry do servidor. A sessão acompanhada subiu o build do `1c1339a` com um Sentry falso local e o banco inalcançável: um login com 500 e um erro de página geraram um evento cada, sem e-mail, senha, IP, cookie, token nem query → ok;
+  - "erros inesperados do back chegam ao Sentry" → ok com ressalva: 7 falhas engolidas vão só ao log (A115).
+- **Decisões:** 9 ASSUMPTION contadas na #71, uma delas substituída por outra. Uma decisão do agente fora do plano: `SENTRY_DSN` em https obrigatório em staging e produção.
+- **Sinais:**
+  - A115 novo, erro da sessão acompanhada. Falhas que o código engole e que não chegam ao Sentry: `password-reset-sessions-revoke-failed`, `password-reset-failed-sign-ins-clear-failed`, `password-reset-email-verify-failed`, `password-reset-record-failed`, `password-reset-request-record-failed`, `staff-invite-link-send-failed` e `staff-gate-refusal-record-failed`. A proposta é levá-las à #72;
+  - a ASSUMPTION 2 deixa para a #61 a opção de não guardar IP e os filtros do painel do Sentry, mas o corpo da #61 não os cita. A D3 deixa a obrigatoriedade do `SENTRY_DSN` para depois, e nenhum ticket a tem. As duas pedem um comentário;
+  - 2 PROPOSTAs na #71: as skills `auth-identity` e `data-layer`, e a linha do `test:e2e` no `CLAUDE.md`. Até a segunda entrar, um build local sem o DSN falso faz `e2e/error-reporting.spec.ts` falhar;
+  - a revisão pegou 9 bugs de correção em Opus, quase todos na máscara de dado pessoal ou nas integrações que o SDK liga sozinho. Confirma o A112;
+  - A74 de novo nas duas rodadas de correção, sem custo. A114 novo;
+  - o ticket mais caro da spec B até aqui: 15 pontos da semana e uma janela de 5 h inteira;
+  - um ponto da revisão, anterior à #71, ficou fora dos registros públicos pela RNF-SEG-13 e está com o usuário.
+- **Cota (S55):** 5 h: 100% na primeira janela e 5% na seguinte · semana: 70% (fim da S54) → 85%; a semana vira em 11/12, às 13h.
+- **Harness:** nenhuma mudança de template. Na jornada: A114, A115 e a linha de cota.
+- **Próximo:** o merge do #112; a S56, a sincronia `docs/` com as 2 PROPOSTAs; depois da virada da semana, a S57, #72. A #61, do usuário, não gasta cota e bloqueia a #78.
