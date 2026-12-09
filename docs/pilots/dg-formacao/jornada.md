@@ -199,6 +199,13 @@ Saiu da análise de registros, auditoria e cotas gratuitas que a sessão acompan
 - **"Não encontrado" decidido pela requisição (S25, A4.7):** com Cache Components, todo 404 de página da seção 4 decidido pela sessão ou pela posse (curso em rascunho, perfil de outra conta, curso de outro instrutor no backoffice) responde 200 com a página de não encontrado e o noindex. O teste segue o do #19: compara com um endereço inexistente e confere que nada do recurso aparece na resposta bruta, com o shell e o payload RSC. Route Handlers e Server Actions mantêm o status e o resultado da seção 4. Desde 01/12, vale também para o 403 de página decidido pelo papel (achado 24 do #24, decisão do usuário).
 - **Página de não encontrado em pt-BR (RF-INS-07):** hoje o "não encontrado" é o padrão do Next, em inglês ("404: This page could not be found."). Ela entra com a camada visual da R1, por decisão do usuário em 29/11; o E2E do #19 compara com o endereço inexistente e continua valendo.
 - **Navegação do backoffice (#24, item 4 de issuecomment-7314105390):** a tela do convite só abre pelo endereço, e a página inicial do backoffice tem só o título e "Sair". A navegação do backoffice entra com o design system da R1.
+- **Carga por CSV e template de conteúdo (sessão acompanhada de 09/12/2026):** a equipe de conteúdo já preenche `conteudo/dg-formacao-template-conteudo-v0.xlsx` (nesta pasta). A spec da R1 parte das abas dele para definir o CSV e decide:
+  - **Publicação dos cursos importados:** a R1 traz o catálogo, que só mostra cursos publicados, e o importador, que cria rascunhos (RF-ADM-08); a aprovação, os autores e o envio de capas e PDFs estão na R4 (seção 10.4). Ou a R1 usa cursos fictícios e os reais são publicados na R4 (preferência da sessão acompanhada), ou a R1 antecipa uma aprovação mínima, os autores e as capas.
+  - **Dois textos sem coluna no modelo v3 (seção 9.5):** a chamada da seção "Sobre o curso" (RF-CUR-03) e o texto "Sobre esta aula" do protótipo, porque `lessons` só tem `summary`, usado no resumo curto do currículo (RF-CUR-04).
+  - **Duração:** o template pede minutos inteiros, e o modelo guarda `videos.duration_seconds`.
+  - **Arquivos:** o template traz só o nome do arquivo; o importador ou o envio da R4 liga o nome ao arquivo.
+  - **Linhas de exemplo:** têm o código `EX` e o autor com "(exemplo)" no nome; o importador as ignora, junto da coluna Situação.
+  - **Listas provisórias:** categorias (DP-19), idades (DP-06) e públicos do perfil infantil (DP-03).
 
 ## Levar à R5
 
@@ -2420,3 +2427,13 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
   - #61 (issuecomment-7564914615): no painel do Sentry, a opção de não guardar IP, a regra que remove a localização e a conferência dos filtros de entrada (ASSUMPTION 2 da #71);
   - #83 (issuecomment-7564915228): `SENTRY_DSN` obrigatório em staging e produção, e os atributos do `<html>` conferidos num preview (D3 da #71).
 - **Próximo:** o merge do #112, que o usuário vai fazer; depois a S56, a sincronia `docs/` com as 2 PROPOSTAs da #71.
+
+### 09/12/2026 · Sessão acompanhada · Template de conteúdo para a equipe dos cursos
+
+- **Pedido do usuário:** adiantar, em paralelo ao desenvolvimento, a preparação do conteúdo dos cursos, com um template base que nivele as equipes. As colunas e as validações definitivas ficam para as specs das próximas fatias.
+- **Feito:** `conteudo/dg-formacao-template-conteudo-v0.xlsx`, com as abas Leia-me, Guia dos campos, Autores, Cursos, Aulas, Materiais e Listas. Cada aba de dados tem o cabeçalho na primeira linha, para sair como CSV. A coluna Situação diz o que falta em cada linha.
+- **Fontes:** RN-02 e RN-16 (campos obrigatórios), RF-CUR-01 a 08, RF-APR-01, 02 e 05, RF-ADM-02, 03 e 17, o modelo v3 (seção 9.5) e as telas `curso.html`, `assistir.html` e `cursos.html` do protótipo.
+- **Escolhas da sessão acompanhada, fora dos requisitos:** os tamanhos sugeridos dos textos (tirados dos textos do protótipo), as medidas das imagens (1920 × 1080 e 800 × 800), os nomes dos arquivos e a aula numerada no curso inteiro.
+- **Conferência:** planilha recalculada no LibreOffice com linhas de teste (curso completo, incompleto e repetido; aula sem curso, com número repetido e com link de fora do YouTube; material de aula inexistente); a Situação saiu como esperado, sem erro de fórmula. Não foi aberta no Excel nem no Google Sheets.
+- **Estimativa pedida pelo usuário (R1 a R5, sem specs):** 74 a 106 tickets e, com o resto da R0-B, 9 a 13 semanas no ritmo medido (31 tickets em 17 dias). Margem de erro de até 50%; a spec da R1 traz a primeira correção.
+- **Próximo:** o mesmo da entrada anterior, a S56. O #112 já foi mergeado (`eda55c3`).
