@@ -326,6 +326,7 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A110 | O implementer passou do plano liberado pela sessão acompanhada: os itens 5 a 8 da ASSUMPTION da #70 (as variáveis do export juntas, o marcador fixo no `http.target`, o registro do erro 500 de autenticação sem rota nem status, e o registro próprio da falha da limpeza) saíram como ASSUMPTION, sem NEEDS-DECISION | relatório da S53; #70 | Aberto, 1 ocorrência, sem custo: as decisões são pequenas e reversíveis, e a maioria veio de findings. Candidato, se repetir: o implementer marca como "fora do plano" a ASSUMPTION que o plano liberado não previa, para a sessão acompanhada conferir |
 | A111 | A sessão do Claude Code fechou duas vezes enquanto o implementer rodava; o orquestrador o retomou com `SendMessage` | relatório da S53 | Aberto, 1 ocorrência, causa externa ao harness. Sem custo relatado além da retomada |
 | A112 | A #70 saiu do F5 sem `model:opus`, mas o que ela escreve (logs e spans) pode carregar dado pessoal. A rodada em Sonnet deixou passar 2 vazamentos que a revisão pegou (a mensagem de uma query que falhou nos spans, com e-mail, nome e hash; o token do link de redefinição no `http.target`), e o orquestrador escalou para Opus | relatório da S53; PR #110 | Aberto, 1 ocorrência, custo de uma escalada e 2 rodadas de correção. Candidato para a retro da spec B: no F5, ticket cuja saída pode levar dado pessoal (logs, telemetria, exportação) recebe `model:opus`. A #71 (Sentry, "sem dado pessoal") está no mesmo caso |
+| A113 | O `skill-identifiers.mjs` lista como citação sem par uma opção de biblioteca que o código deixa sem valor de propósito (`advanced.trustedProxyHeaders` do Better Auth, desligada no preview da #69): a opção não aparece em `src` porque não é escrita. A S54 contornou citando a opção pela descrição, sem o nome, e a skill ficou menos precisa | relatório da S54; PR #111 | Aberto, 1 ocorrência, sem custo além da redação. Candidato para a retro da spec B: o script aceita uma lista de exceções por skill, ou procura o identificador também nos tipos das dependências diretas |
 
 ## Cota por fase
 
@@ -388,6 +389,7 @@ Uma linha por sessão, copiada do relatório.
 | S51 | Sincronia do A102 (PR #107) + F6 + F7 da #68 | Opus | não medido → 33% | 46% (fim da S50) → 52% |
 | S52 | F6 + F7 da #69 | Opus | não medido → 51% | 52% (fim da S51) → 59% |
 | S53 | F6 + F7 da #70 | Sonnet → Opus (fix do review, duas rodadas) | não medido → 56% | 59% (fim da S52) → 68%, incluindo a sessão acompanhada (liberação do plano) |
+| S54 | Sincronia `docs/` com as 4 PROPOSTAs da spec B (PR #111) | Sonnet | não medido → 5% | 68% (fim da S53) → 70%, incluindo a sessão acompanhada (liberação da tabela) |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -2344,3 +2346,31 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
   - o desvio do `@vercel/otel` na seção 9.12.8, para a sincronia `docs/` da retro;
   - a amostragem de traces e o identificador pseudonimizado do perfil (uma chave a mais, com o HMAC do analytics), para a spec do R1;
   - os spans do banco, a decidir no R1 pelo custo em CPU ativa.
+
+### 08/12/2026 · Sessão 54 · Sincronia `docs/` · R0 (spec B) · PROPOSTAs da #66, #68, #69 e #70, PR #111
+
+- **Decisões do usuário antes da S54:** merge do #110 (`4b18401`, a #70 fechou).
+- **Tabela liberada pela sessão acompanhada (passo 4):** 24 linhas, e cada item dos 4 comentários tem ao menos uma linha. As 4 regras da seção "Unverified: decided in #59" da SIGN-IN.md vão para o corpo (linhas 1, 2, 3, 9 e 10), então a seção sai. Respostas às 3 perguntas da sessão:
+  1. o GLOSSARY.md entra, com "Orçamento diário de avisos" definido pelo código (1 a 100, padrão 30 em produção e 10 nos outros ambientes, conferido no `env` do `main`), e não pela proposta ("10 no staging");
+  2. entram os dois casos de reserva do preview e o caso dos pedidos de outra origem, que vão além do texto das PROPOSTAs e têm teste;
+  3. o que o trace de um erro 500 de autenticação nomeia vai para uma seção "Unverified" nova da HTTP-HANDLER.md; o kebab-case dos eventos fica no corpo da data-layer, como convenção que nenhum teste confere.
+
+  Ajuste: a regra movida não cita a versão 1.7.15 do Better Auth.
+- **Resumo:** a S54, em Sonnet, levou as 4 PROPOSTAs às skills `auth-identity` (SIGN-IN, CONFIG, EMAIL-LINKS e HTTP-HANDLER) e `data-layer` (seção "Logs" nova e o `loggable` no logger da aplicação) e ao GLOSSARY.md, num commit (`8e2bdb6`), no PR #111.
+- **Portão:** o merge do #111 está pendente e é do usuário. A sessão acompanhada recomenda o merge.
+- **Conferência (playbook, "Sincronia `docs/`"):**
+  - branch `docs/skills-spec-b-proposals` a partir do `main` atualizado → ok;
+  - tabela item a item revisada antes do commit → ok;
+  - `skill-identifiers.mjs`: 23 antes e 21 depois. Saíram `ACCOUNT_LOCKED` e o caminho do `loggable`; o `trustedProxyHeaders` entrou e foi reescrito sem o nome (A113) → ok;
+  - `pnpm format:check` com exit 0, e o diff só com os 6 arquivos da tabela (+104 −48), conferido pelo `gh` → ok;
+  - PR #111 sem reviews (é documentação), com CI verde (`ci`, CodeQL e as duas análises) e `mergeStateStatus` CLEAN, conferido pelo `gh` → ok;
+  - respostas item a item nas 4 issues (7535184650, 7535185537, 7535186455 e 7535187331), conferidas pelo `gh` → ok.
+- **Decisões:** as 5 da tabela liberada, mais 2 do agente: remover a seção "Unverified" da SIGN-IN.md (a B7.3 já está no código, pela #67 e a #68) e citar a confiança nos cabeçalhos do proxy sem o identificador.
+- **Sinais:**
+  - A113 novo: o script trata como citação sem par a opção de biblioteca que fica sem valor de propósito;
+  - erro da sessão acompanhada: o texto da liberação falava em "27 eventos em src", e o agente contou 26. O `git grep` contou também os eventos de teste (`every-field`, `some-detail`, `some-failure` e outros), e a liberação não dizia isso. O agente deixou o número fora da skill, o que foi a decisão certa. Lição, a mesma do A33: um número que entra num prompt traz o comando e o escopo que o produziram;
+  - o rótulo `model:opus` entrou na #71 em 08/12 (23:11 UTC), o que segue o candidato do A112. O corpo da #71 ainda diz "Sonnet", mas a `/ship-ticket` lê o rótulo (`ticket-state.mjs`);
+  - na R1, a CSP (ADR-010, linha R1 da seção 10.4) vai precisar liberar o endereço de envio do Sentry no front, que a #71 traz.
+- **Cota (S54):** 5 h: 5% · semana: 68% (fim da S53) → 70%.
+- **Harness:** nenhuma mudança de template. Na jornada: A113 e a linha de cota.
+- **Próximo:** o merge do #111; a S55, #71 (Sentry, `model:opus`), com o plano conferido pela sessão acompanhada antes da `/ship-ticket`.
