@@ -2412,3 +2412,11 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Cota (S55):** 5 h: 100% na primeira janela e 5% na seguinte · semana: 70% (fim da S54) → 85%; a semana vira em 11/12, às 13h.
 - **Harness:** nenhuma mudança de template. Na jornada: A114, A115 e a linha de cota.
 - **Próximo:** o merge do #112; a S56, a sincronia `docs/` com as 2 PROPOSTAs; depois da virada da semana, a S57, #72. A #61, do usuário, não gasta cota e bloqueia a #78.
+
+### 09/12/2026 · Sessão acompanhada · Comentários da conferência da #71
+
+- **Publicado, com a aprovação do usuário:**
+  - #72 (issuecomment-7564914046): as 7 falhas engolidas do A115 passam pelo `telemetry.error`, com 1 evento cada, e a sessão refaz a busca no código antes de implementar;
+  - #61 (issuecomment-7564914615): no painel do Sentry, a opção de não guardar IP, a regra que remove a localização e a conferência dos filtros de entrada (ASSUMPTION 2 da #71);
+  - #83 (issuecomment-7564915228): `SENTRY_DSN` obrigatório em staging e produção, e os atributos do `<html>` conferidos num preview (D3 da #71).
+- **Próximo:** o merge do #112, que o usuário vai fazer; depois a S56, a sincronia `docs/` com as 2 PROPOSTAs da #71.
