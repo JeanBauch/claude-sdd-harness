@@ -335,7 +335,7 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A112 | A #70 saiu do F5 sem `model:opus`, mas o que ela escreve (logs e spans) pode carregar dado pessoal. A rodada em Sonnet deixou passar 2 vazamentos que a revisão pegou (a mensagem de uma query que falhou nos spans, com e-mail, nome e hash; o token do link de redefinição no `http.target`), e o orquestrador escalou para Opus | relatório da S53; PR #110 | Aberto, 1 ocorrência, custo de uma escalada e 2 rodadas de correção. Candidato para a retro da spec B: no F5, ticket cuja saída pode levar dado pessoal (logs, telemetria, exportação) recebe `model:opus`. A #71 (Sentry, "sem dado pessoal") está no mesmo caso |
 | A113 | O `skill-identifiers.mjs` lista como citação sem par uma opção de biblioteca que o código deixa sem valor de propósito (`advanced.trustedProxyHeaders` do Better Auth, desligada no preview da #69): a opção não aparece em `src` porque não é escrita. A S54 contornou citando a opção pela descrição, sem o nome, e a skill ficou menos precisa | relatório da S54; PR #111 | Aberto, 1 ocorrência, sem custo além da redação. Candidato para a retro da spec B: o script aceita uma lista de exceções por skill, ou procura o identificador também nos tipos das dependências diretas |
 | A114 | O passo 4 da `/ship-ticket` tem um prompt fixo para o implementer (`Ticket #<n>, spec #<spec>…`), sem lugar para o plano que a sessão acompanhada liberou. Na S55, o orquestrador passou o plano e os ajustes por um arquivo temporário, e a #71 não tem cópia dele | relatório da S55 | Aberto, 1 ocorrência, sem custo. Candidato para a retro da spec B: o passo 4 acrescenta ao prompt o plano liberado, quando houver, e o corpo do PR lista as decisões dele |
-| A115 | A liberação do plano da #71 aceitou a D4, que listava 3 falhas engolidas para o `telemetry.error`, sem comparar a lista com o código. Outras 7 falhas engolidas continuam só no log, e nem o plano, nem os reviews, nem o PR as citam | sessão acompanhada, conferência da S55; PR #112 | Aberto, 1 ocorrência, achado antes do merge e sem efeito: nenhum ambiente tem DSN ainda. Candidato: uma decisão de plano que enumera pontos do código traz a busca que gerou a lista e o destino de cada ocorrência, inclusive das que ficam de fora (mesma família do A33) |
+| A115 | A liberação do plano da #71 aceitou a D4, que listava 3 falhas engolidas para o `telemetry.error`, sem comparar a lista com o código. Outras 7 falhas engolidas continuam só no log, e nem o plano, nem os reviews, nem o PR as citam | sessão acompanhada, conferência da S55; PR #112 | Aberto, 1 ocorrência, achado antes do merge e sem efeito: nenhum ambiente tem DSN ainda. Candidato: uma decisão de plano que enumera pontos do código traz a busca que gerou a lista e o destino de cada ocorrência, inclusive das que ficam de fora (mesma família do A33). 2ª ocorrência em 10/12: o comentário da sessão acompanhada na #72 também saiu incompleto. Faltam `sign-in-record-failed` e `sign-in-failed-sign-ins-update-failed`, que num login recusado respondem 401 e não chegam ao Sentry. O achado veio da conferência da tabela da S56, que tinha o mesmo erro |
 
 ## Cota por fase
 
@@ -400,6 +400,7 @@ Uma linha por sessão, copiada do relatório.
 | S53 | F6 + F7 da #70 | Sonnet → Opus (fix do review, duas rodadas) | não medido → 56% | 59% (fim da S52) → 68%, incluindo a sessão acompanhada (liberação do plano) |
 | S54 | Sincronia `docs/` com as 4 PROPOSTAs da spec B (PR #111) | Sonnet | não medido → 5% | 68% (fim da S53) → 70%, incluindo a sessão acompanhada (liberação da tabela) |
 | S55 | F6 + F7 da #71 | Opus | não medido → 100% na primeira janela; 5% na seguinte | 70% (fim da S54) → 85%, incluindo a sessão acompanhada (liberação do plano) |
+| S56 | Sincronia `docs/` com as 2 PROPOSTAs da #71 (PR #113) | Sonnet | não medido → 9% | 85% (fim da S55) → 90%, incluindo a sessão acompanhada (conferência da S55 e liberação da tabela) |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -2437,3 +2438,30 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Conferência:** planilha recalculada no LibreOffice com linhas de teste (curso completo, incompleto e repetido; aula sem curso, com número repetido e com link de fora do YouTube; material de aula inexistente); a Situação saiu como esperado, sem erro de fórmula. Não foi aberta no Excel nem no Google Sheets.
 - **Estimativa pedida pelo usuário (R1 a R5, sem specs):** 74 a 106 tickets e, com o resto da R0-B, 9 a 13 semanas no ritmo medido (31 tickets em 17 dias). Margem de erro de até 50%; a spec da R1 traz a primeira correção.
 - **Próximo:** o mesmo da entrada anterior, a S56. O #112 já foi mergeado (`eda55c3`).
+
+### 11/12/2026 · Sessão 56 · Sincronia `docs/` · R0 (spec B) · PROPOSTAs da #71, PR #113
+
+- **Decisões do usuário antes da S56:** merge do #112 (`eda55c3`, a #71 fechou), com o aceite das ASSUMPTION da #71.
+- **Tabela liberada pela sessão acompanhada (passo 4), com 5 ajustes:**
+  1. o Sentry recebe nome, código e pilha, nunca a mensagem;
+  2. uma falha de limpeza numa requisição que já termina em 500 fica só no log, para a requisição gerar um evento só;
+  3. a skill não copia a lista das falhas engolidas e aponta para a #72;
+  4. `sign-in-record-failed` e `sign-in-failed-sign-ins-update-failed` só terminam em 500 quando a sessão foi criada. Num login recusado a resposta é 401, e o Sentry não recebe nada;
+  5. as linhas do próprio Better Auth vão só ao log, em qualquer nível, com o logout como exemplo.
+- **Resumo:** a S56, em Sonnet, levou as 2 PROPOSTAs à `auth-identity` (HTTP-HANDLER.md), à `data-layer` (SKILL.md, "Logs") e ao `CLAUDE.md`, num commit (`8ca27e4`), no PR #113.
+- **Portão:** o merge do #113 está pendente e é do usuário. A sessão acompanhada recomenda o merge.
+- **Conferência (playbook, "Sincronia `docs/`"):**
+  - tabela item a item revisada antes do commit → ok;
+  - os 5 ajustes, conferidos no diff → ok;
+  - `skill-identifiers.mjs`: 21 antes e 21 depois, nenhuma nova → ok;
+  - `pnpm format:check` com exit 0 e o diff só com os 3 arquivos da tabela (+30 −12) → ok;
+  - PR #113 sem reviews (é documentação), com CI verde (`ci`, CodeQL e as duas análises) e `mergeStateStatus` CLEAN, conferido pelo `gh` → ok;
+  - uma resposta para cada PROPOSTA na #71 (7620042035 e 7620043260), conferidas pelo `gh` → ok.
+- **Sinais:**
+  - A115, 2ª ocorrência: a lista da sessão acompanhada na #72 está incompleta e pede um complemento;
+  - a B4.7 conta com o evento da B4.8 para o alerta de falha de envio de e-mail, mas a B4.8 só cobre o 429. Uma chave inválida do Resend pararia os e-mails sem aviso;
+  - uma falha que o Better Auth captura e registra sozinho (o logout, por exemplo) fica só no log. Candidato para a #87: um monitor do Axiom para `better-auth-log` em nível `error`.
+- **Cota (S56):** 5 h: 9% · semana: 85% (fim da S55) → 90%; a semana vira em 11/12, às 12h59.
+- **Harness:** nenhuma mudança de template. Na jornada: A115 e a linha de cota.
+- **Pendentes do usuário:** o merge do #113; os complementos na #72 e na #87; o modelo da #72; a #61.
+- **Próximo:** a S57, #72, depois da virada da semana, com o plano conferido pela sessão acompanhada antes da `/ship-ticket`.
