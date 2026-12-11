@@ -2515,3 +2515,10 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
   - #79 (issuecomment-7622973160): a parte 1 do script de papéis recusa conexão sem `verify-full` e a CA quando o host não é local (candidato do A116).
 - **Pendentes do usuário:** as decisões D1 a D5, a aprovação da B1.1 e a criação das contas.
 - **Próximo:** a S58, #72, em Opus, depois da virada da semana.
+
+### 11/12/2026 · Sessão acompanhada · Plano da #72 liberado e complemento da #87
+
+- **Plano da S58 (#72), feito antes da virada da semana:** liberado com 4 ajustes: um 429 de código desconhecido conta como falha inesperada, e não como rate limit; o e-mail falso também executa a ação de falha; uma falha nessa ação não muda o envio; a tabela cobre o envio pedido fora de uma requisição. As falhas que o Better Auth engole ficam fora da #72, com a #87. A falha da marca diária gera um evento por falha, sem limite.
+- **Conferência:** a busca das falhas engolidas foi refeita no código, e a tabela cobre todas. O comentário ASSUMPTION da #72 (issuecomment-7623617407) traz os 4 ajustes, as 2 respostas e a tabela final → ok.
+- **Publicado, com a aprovação do usuário:** #87 (issuecomment-7623626366): um alerta por evento para os avisos diários, porque a regra de issue nova dispara só na primeira vez, e os três casos do Better Auth que servem de base para a decisão do monitor do Axiom.
+- **Próximo:** o usuário digita `/ship-ticket 72` depois das 12h59.
