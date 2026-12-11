@@ -2589,3 +2589,15 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
   7. os nomes públicos novos, com o termo do `GLOSSARY.md` de cada um (A79).
 - **Depois do plano liberado:** a S60 publica a ASSUMPTION na #73, e o usuário digita `/ship-ticket 73` na mesma sessão, sem `/clear` (A114).
 - **Pendentes do usuário:** a decisão de Cron Jobs ou Schedules, no plano da S60; a #61 (contas, com o roteiro corrigido).
+
+### 11/12/2026 · Sessão acompanhada · Plano da S60 (#73) conferido
+
+- **Conferência dos 7 pontos pedidos:** todos cobertos. Fatos do plano conferidos no `deeb49b`: o `matcher` do proxy cobre só `/conta` e `/backoffice`; as três limpezas existem em `src/data/auth` e `src/data/audit`; `telemetry.error` leva a falha ao log só por `loggable()`; `src/jobs/` é a camada de jobs da 9.12.1 (tabela de camadas dos requisitos); o termo "Job diário" existe no `GLOSSARY.md`; `vercel.json` ainda não existe; a `auth-identity` ainda diz "The job's route does not exist yet".
+- **Ajustes pedidos:**
+  1. a regra nova de `no-restricted-imports` não pode sobrescrever as atuais: o `eslint.base.mjs` avisa que a regra troca as opções em cada bloco que casa, e cada bloco lista o conjunto completo. O `boundaries.test.ts` prova que um arquivo coberto pelos dois blocos (a rota e `src/jobs`) ainda recusa um pacote de provedor e um arquivo interno de outro módulo;
+  2. a rota lê o cabeçalho antes de qualquer desvio pelo segredo. Sem isso, o build sem `CRON_SECRET` (o do CI) poderia pré-renderizar um 401 estático. A linha `ƒ /api/jobs/daily` vem desse build;
+  3. o `CRON_SECRET` obrigatório em staging pede o valor também no Preview da Vercel, diferente do de produção. A ASSUMPTION cita a #78 e o inventário da B1.1;
+  4. o teste do seam 7 confere só a chave `crons` do `vercel.json`, porque a #78 e a #84 podem acrescentar outras;
+  5. se o Context7 mostrar que o `importNames` não pega `import * as` ou um `export … from`, a regra cobre esses casos, ou a ASSUMPTION registra o limite junto do `import()`.
+- **Decisão do usuário:** `crons` com GET ou `schedules`. A sessão acompanhada recomenda `crons` com GET (fontes do plano e da entrada da S59).
+- **Próximo:** a S60 publica a ASSUMPTION na #73 com os ajustes, e o usuário digita `/ship-ticket 73` na mesma sessão, sem `/clear` (A114).
