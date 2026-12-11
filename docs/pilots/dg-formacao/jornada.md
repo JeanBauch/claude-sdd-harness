@@ -2465,3 +2465,11 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** nenhuma mudança de template. Na jornada: A115 e a linha de cota.
 - **Pendentes do usuário:** o merge do #113; os complementos na #72 e na #87; o modelo da #72; a #61.
 - **Próximo:** a S57, #72, depois da virada da semana, com o plano conferido pela sessão acompanhada antes da `/ship-ticket`.
+
+### 11/12/2026 · Sessão acompanhada · Complementos da #72 e da #87
+
+- **Feito, com a aprovação do usuário:**
+  - #72 (issuecomment-7620261121): as duas falhas do login recusado entram na lista, as duas falhas de limpeza ficam de fora com o motivo, e uma falha de envio que não é 429 gera no máximo um evento por dia;
+  - #72: rótulo `model:opus`, porque o ticket passou a mexer no login e na redefinição de senha. O corpo ainda diz "Sonnet", e o rótulo vale;
+  - #87 (issuecomment-7620261580): decidir se um monitor do Axiom avisa dos registros `better-auth-log` em nível `error`, dentro do limite de 3 monitores.
+- **Próximo:** o merge do #113, do usuário; a S57, #72, em Opus, depois da virada da semana.
