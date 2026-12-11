@@ -340,6 +340,7 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A117 | O roteiro da #61 marcou como "não verificado" o que uma busca na documentação oficial responde: a verificação em duas etapas da Vercel, do Resend e do Better Stack. A recomendação da D5 se apoiava na falta de 2FA próprio da Vercel, que existe | sessão acompanhada, conferência da S57; #61 | Aberto, 1 ocorrência, sem custo além da conferência. Candidato: num passo de pesquisa, "não verificado" vem depois de uma busca no site do provedor, e não só da leitura das páginas já citadas na spec |
 | A118 | O shell do implementer passou `pnpm lint` e `pnpm test` para segundo plano depois de 120 e 180 s, mesmo com o tempo máximo pedido no passo 4 do `implementer.md` | relatório da S58 | Aberto, 1 ocorrência, sem custo relatado: a verificação terminou com exit 0. Candidato, se repetir: o passo 4 manda esperar a tarefa de segundo plano e ler o código de saída, em vez de supor que o comando terminou |
 | A119 | O implementer viu, na saída de um `gh issue view`, um bloco com aparência de lembrete do sistema que pedia para checar o rate limit e esperar, e o ignorou | relatório da S58 | Aberto, 1 ocorrência, sem efeito. A sessão acompanhada não achou o texto em nenhuma issue nem PR citados, e desde 01/12 nenhum comentário é de outra conta além do Dependabot: a origem não é conteúdo de terceiros no repositório. Comportamento certo do agente; sem mudança no harness |
+| A120 | O `skill-identifiers.mjs` confere identificadores e arquivos citados nas skills, mas não os nomes de teste, que as skills citam como prova de cada regra. A S59 escreveu um script avulso para isso, no scratchpad | relatório da S59; PR #115 | Aberto, 1 ocorrência, sem custo além do script. Candidato para a retro da spec B: o script também lista os nomes de teste citados (entre aspas, depois de um arquivo `*.test.ts`) que nenhum teste tem |
 
 ## Cota por fase
 
@@ -407,6 +408,7 @@ Uma linha por sessão, copiada do relatório.
 | S56 | Sincronia `docs/` com as 2 PROPOSTAs da #71 (PR #113) | Sonnet | não medido → 9% | 85% (fim da S55) → 90%, incluindo a sessão acompanhada (conferência da S55 e liberação da tabela) |
 | S57 | Inventário e roteiro das contas (B1.1 da #61) | Sonnet | não medido → 20% | 90% (fim da S56) → 91%, sem a sessão acompanhada que conferiu o relatório |
 | S58 | F6 + F7 da #72 (plano antes da virada da semana, implementação depois) | Opus | não medido → 48% | 91% (fim da S57) até a virada de 11/12, às 12h59; depois 0% → 7%, incluindo a sessão acompanhada (conferência do plano) |
+| S59 | Sincronia `docs/` com a PROPOSTA da #72 (PR #115) | Sonnet | não medido → 61% (a janela da S58 continuou) | 7% (fim da S58) → 8%, incluindo a sessão acompanhada (liberação da tabela) |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -2549,3 +2551,26 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** nenhuma mudança de template. Na jornada: A114, A118, A119 e a linha de cota.
 - **Pendentes do usuário:** o merge do #114; a #61.
 - **Próximo:** a S59, sincronia `docs/` com a PROPOSTA da #72, depois do merge; em seguida a S60, #73 (`model:opus`, desbloqueada).
+
+### 11/12/2026 · Sessão 59 · Sincronia `docs/` · R0 (spec B) · PROPOSTA da #72, PR #115
+
+- **Decisões do usuário antes da S59:** merge do #114 (`2b69112`, a #72 fechou), com o aceite das ASSUMPTION da #72.
+- **Tabela liberada pela sessão acompanhada (passo 4), com ajustes:** os itens 1 a 7 como propostos; o registro de `sign-in-session-delete-failed` como "não verificado por teste"; E1 a E3 aceitos, o E3 com a remissão à regra do `onFailure`; E4 (`passwordResetRequest`) e E5 (staff gate) achados pela sessão acompanhada; a busca de cada nome de evento da ASSUMPTION nas skills, no `CLAUDE.md` e em `docs/`; a linha `_No código_` no verbete.
+- **Resumo:** a S59, em Sonnet, levou a PROPOSTA e os E1 a E5 a 5 arquivos de skill e ao `GLOSSARY.md`, num commit (`b30f626`), no PR #115.
+- **Portão:** o merge do #115 está pendente e é do usuário. A sessão acompanhada recomenda o merge.
+- **Conferência (playbook, "Sincronia `docs/`"):**
+  - tabela revisada antes do commit, e os ajustes no diff → ok;
+  - a busca dos nomes de evento não achou nada além do E1 a E5 → ok;
+  - `skill-identifiers.mjs`: 21 antes e 21 depois, a mesma lista → ok;
+  - `pnpm format:check` com exit 0 e o diff só com os 6 arquivos da tabela (+48 −18) → ok;
+  - PR #115 sem reviews (é documentação), com CI verde (`ci`, CodeQL e as duas análises) e `mergeStateStatus` CLEAN, conferido pelo `gh` → ok;
+  - resposta item a item à PROPOSTA na #72 (issuecomment-7631877772) → ok.
+- **Sinais:**
+  - A115, mesma família: a primeira lista de textos defasados da S59 tinha 3 dos 5. A busca pelos nomes de evento, pedida na liberação, fechou a lista;
+  - A120 novo;
+  - atritos sem custo: o hook bloqueou um `sleep` (a `/ship-ticket` já usa `gh pr checks --watch`), o `gh pr checks` não viu os checks logo depois de criar o PR, e o Grep omitiu linhas longas das skills.
+- **Pesquisa para a #73 (11/12):** a Vercel trata o Cron Jobs como legado e documenta a migração para Schedules. O `Authorization: Bearer <CRON_SECRET>` não muda, mas Schedules chama por POST, e o Cron Jobs por GET. Manter os dois agendamentos roda a rota duas vezes. No Hobby, Schedules permite até uma execução a cada 15 min (https://vercel.com/docs/schedules/migrate-from-cron-jobs, https://vercel.com/docs/schedules).
+- **Cota (S59):** 5 h: 61% (a janela da S58 continuou) · semana: 7% → 8%; a semana vira em 18/12, às 12h59.
+- **Harness:** nenhuma mudança de template. Na jornada: A120 e a linha de cota.
+- **Pendentes do usuário:** o merge do #115; a #61.
+- **Próximo:** a S60, #73, em Opus, com o plano conferido pela sessão acompanhada antes da `/ship-ticket`.
