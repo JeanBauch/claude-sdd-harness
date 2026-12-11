@@ -336,6 +336,8 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A113 | O `skill-identifiers.mjs` lista como citação sem par uma opção de biblioteca que o código deixa sem valor de propósito (`advanced.trustedProxyHeaders` do Better Auth, desligada no preview da #69): a opção não aparece em `src` porque não é escrita. A S54 contornou citando a opção pela descrição, sem o nome, e a skill ficou menos precisa | relatório da S54; PR #111 | Aberto, 1 ocorrência, sem custo além da redação. Candidato para a retro da spec B: o script aceita uma lista de exceções por skill, ou procura o identificador também nos tipos das dependências diretas |
 | A114 | O passo 4 da `/ship-ticket` tem um prompt fixo para o implementer (`Ticket #<n>, spec #<spec>…`), sem lugar para o plano que a sessão acompanhada liberou. Na S55, o orquestrador passou o plano e os ajustes por um arquivo temporário, e a #71 não tem cópia dele | relatório da S55 | Aberto, 1 ocorrência, sem custo. Candidato para a retro da spec B: o passo 4 acrescenta ao prompt o plano liberado, quando houver, e o corpo do PR lista as decisões dele |
 | A115 | A liberação do plano da #71 aceitou a D4, que listava 3 falhas engolidas para o `telemetry.error`, sem comparar a lista com o código. Outras 7 falhas engolidas continuam só no log, e nem o plano, nem os reviews, nem o PR as citam | sessão acompanhada, conferência da S55; PR #112 | Aberto, 1 ocorrência, achado antes do merge e sem efeito: nenhum ambiente tem DSN ainda. Candidato: uma decisão de plano que enumera pontos do código traz a busca que gerou a lista e o destino de cada ocorrência, inclusive das que ficam de fora (mesma família do A33). 2ª ocorrência em 10/12: o comentário da sessão acompanhada na #72 também saiu incompleto. Faltam `sign-in-record-failed` e `sign-in-failed-sign-ins-update-failed`, que num login recusado respondem 401 e não chegam ao Sentry. O achado veio da conferência da tabela da S56, que tinha o mesmo erro |
+| A116 | O roteiro da #61 manda rodar a parte 1 do script de papéis com uma URL sem `sslmode`. O script passa a URL direto ao cliente, que então conecta sem criptografia, e o Supabase aceita conexão sem SSL por padrão. O `create role` leva as três senhas em texto. Os critérios de TLS da #79 e da #84 cobrem só as execuções dos pipelines, não a parte 1 rodada à mão | sessão acompanhada, conferência da S57; #61 | Aberto, 1 ocorrência, achado antes de o usuário rodar o comando. Contorno: `sslmode=verify-full&sslrootcert=<arquivo da CA>` na URL. Candidato: o script recusa, fora do banco local, uma URL sem `verify-full` e a CA, também na parte 1 (extensão do critério da #79) |
+| A117 | O roteiro da #61 marcou como "não verificado" o que uma busca na documentação oficial responde: a verificação em duas etapas da Vercel, do Resend e do Better Stack. A recomendação da D5 se apoiava na falta de 2FA próprio da Vercel, que existe | sessão acompanhada, conferência da S57; #61 | Aberto, 1 ocorrência, sem custo além da conferência. Candidato: num passo de pesquisa, "não verificado" vem depois de uma busca no site do provedor, e não só da leitura das páginas já citadas na spec |
 
 ## Cota por fase
 
@@ -401,6 +403,7 @@ Uma linha por sessão, copiada do relatório.
 | S54 | Sincronia `docs/` com as 4 PROPOSTAs da spec B (PR #111) | Sonnet | não medido → 5% | 68% (fim da S53) → 70%, incluindo a sessão acompanhada (liberação da tabela) |
 | S55 | F6 + F7 da #71 | Opus | não medido → 100% na primeira janela; 5% na seguinte | 70% (fim da S54) → 85%, incluindo a sessão acompanhada (liberação do plano) |
 | S56 | Sincronia `docs/` com as 2 PROPOSTAs da #71 (PR #113) | Sonnet | não medido → 9% | 85% (fim da S55) → 90%, incluindo a sessão acompanhada (conferência da S55 e liberação da tabela) |
+| S57 | Inventário e roteiro das contas (B1.1 da #61) | Sonnet | não medido → 20% | 90% (fim da S56) → 91%, sem a sessão acompanhada que conferiu o relatório |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -2473,3 +2476,33 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
   - #72: rótulo `model:opus`, porque o ticket passou a mexer no login e na redefinição de senha. O corpo ainda diz "Sonnet", e o rótulo vale;
   - #87 (issuecomment-7620261580): decidir se um monitor do Axiom avisa dos registros `better-auth-log` em nível `error`, dentro do limite de 3 monitores.
 - **Próximo:** o merge do #113, do usuário; a S57, #72, em Opus, depois da virada da semana.
+
+### 11/12/2026 · Sessão 57 · F6 · R0 (spec B) · ticket #61, critério B1.1
+
+- **Decisões do usuário antes da S57:** merge do #113 (`2734c09`); adiantar a preparação da #61 antes da #72. A jornada previa a S57 para a #72, que passa a ser a S58.
+- **Resumo:** a S57, em Sonnet, publicou na #61 o inventário e o roteiro das contas (issuecomment-7622564756). A pedido do usuário, gravou também uma versão de trabalho fora do repositório. Nenhuma conta foi criada, e não houve código nem PR.
+- **Portão:** a B1.1 pede a leitura e a aprovação do usuário, pendentes. A sessão acompanhada recomenda aprovar depois das correções abaixo. A #61 segue aberta.
+- **Conferência (B1.1):**
+  - as 9 contas, com plano, região, quem cria e o que não muda depois → ok;
+  - variáveis e segredos com nome, lugar, escopo, validade e rotação, comparados com o `.env.example` e o `script-env.ts` → ok;
+  - a nota da cota do Resend e a dos 2 projetos do Supabase → ok;
+  - os itens do comentário do Sentry de 09/12 → ok;
+  - nenhum valor de segredo no comentário → ok;
+  - o comentário manda colar "o checklist abaixo", mas o checklist só está na versão de trabalho → falta;
+  - o comando da parte 1 do script de papéis → falta: sem `sslmode`, a conexão sai sem criptografia (A116). Medido com um servidor falso local: a URL do roteiro abre em texto claro; com `sslmode=verify-full&sslrootcert=<CA>` abre em TLS, e recusa a CA errada e o nome de host errado;
+  - reviews, CI e `Métricas:` → não se aplica (sem código).
+- **Pesquisa da sessão acompanhada (11/12):**
+  - a Vercel tem 2FA próprio e o exige de todos os usuários até 20/01/2027 (vercel.com/docs/two-factor-authentication);
+  - o Resend tem MFA (resend.com/changelog/multi-factor-authentication), e o plano gratuito aceita domínio em qualquer região (resend.com/changelog/three-domains-on-the-free-tier);
+  - o Better Stack tem 2FA (betterstack.com/docs/uptime/two-factor-authentication);
+  - o Supabase aceita conexão sem SSL por padrão e tem a opção de exigir (supabase.com/docs/guides/platform/ssl-enforcement);
+  - não confirmados: 2FA próprio no Axiom, cartão na assinatura do R2 e se a CA do Supabase é a mesma em todos os projetos.
+- **Sinais:**
+  - A116 e A117 novos;
+  - se a CA do Supabase for a mesma nos dois projetos, o caso negativo da B3.7 (#82, "com a CA de outro projeto, a conexão falha") não se prova com ela e pede uma CA estranha. O usuário compara os dois arquivos baixados;
+  - se o Axiom não tiver 2FA, a B1.2 não se cumpre ao pé da letra nessa conta;
+  - o exemplo `https://api.axiom.co` do `.env.example` contraria a documentação do Axiom, segundo o relatório. A #83 confere.
+- **Cota (S57):** 5 h: 20% · semana: 90% (fim da S56) → 91%; a semana vira em 11/12, às 12h59.
+- **Harness:** nenhuma mudança de template. Na jornada: A116, A117 e a linha de cota.
+- **Pendentes do usuário:** as decisões D1 a D5 da #61; a correção do roteiro e o complemento na #61; a criação das contas.
+- **Próximo:** a S58, #72, em Opus, depois da virada da semana. A #61 corre em paralelo, com o usuário, e bloqueia a #78.
