@@ -2574,3 +2574,18 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** nenhuma mudança de template. Na jornada: A120 e a linha de cota.
 - **Pendentes do usuário:** o merge do #115; a #61.
 - **Próximo:** a S60, #73, em Opus, com o plano conferido pela sessão acompanhada antes da `/ship-ticket`.
+
+### 11/12/2026 · Sessão acompanhada · Passagem para uma sessão acompanhada nova
+
+- **Motivo:** o contexto desta sessão acompanhada pesou. O usuário abre uma nova com `prompt-sessao-acompanhada.md`, e o ritual retoma daqui.
+- **Estado:** o #115 foi mergeado (`deeb49b`). Nenhum PR aberto. A S60 (#73, Opus) recebeu o prompt de abertura e vai parar no passo 3, com o plano, sem código.
+- **O que conferir no plano da S60, pedido no prompt:**
+  1. Cron Jobs (`crons`, GET) ou Schedules (`schedules`, POST por padrão), com as fontes e a recomendação da sessão. O critério B4.11 diz "Vercel Cron", e a escolha é do usuário. Os fatos da Vercel estão na entrada da S59;
+  2. a comparação do segredo em tempo constante, inclusive com tamanhos diferentes, e o `CRON_SECRET` em cada ambiente (validação da configuração e inventário de variáveis, B7.8);
+  3. a rota dinâmica com Cache Components, e fora do rate limit e do proxy, se for o caso;
+  4. a ordem das três limpezas (A2.14, A2.21 e A5.7), o que a #73 faz quando uma falha, e a fronteira com a #74 (`job_runs`, falha por limpeza e heartbeat) e com a #75 (volume);
+  5. a prova de que as limpezas não ficam expostas por nenhuma outra rota;
+  6. o seam 5 (401 sem o cabeçalho, 200 com ele), com o segredo do E2E e o build;
+  7. os nomes públicos novos, com o termo do `GLOSSARY.md` de cada um (A79).
+- **Depois do plano liberado:** a S60 publica a ASSUMPTION na #73, e o usuário digita `/ship-ticket 73` na mesma sessão, sem `/clear` (A114).
+- **Pendentes do usuário:** a decisão de Cron Jobs ou Schedules, no plano da S60; a #61 (contas, com o roteiro corrigido).
