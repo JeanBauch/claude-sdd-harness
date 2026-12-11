@@ -2601,3 +2601,4 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
   5. se o Context7 mostrar que o `importNames` não pega `import * as` ou um `export … from`, a regra cobre esses casos, ou a ASSUMPTION registra o limite junto do `import()`.
 - **Decisão do usuário:** `crons` com GET ou `schedules`. A sessão acompanhada recomenda `crons` com GET (fontes do plano e da entrada da S59).
 - **Próximo:** a S60 publica a ASSUMPTION na #73 com os ajustes, e o usuário digita `/ship-ticket 73` na mesma sessão, sem `/clear` (A114).
+- **Publicado, com a aprovação do usuário:** #78 (issuecomment-7632558022): o `CRON_SECRET` também no Preview, com um valor diferente do de produção, e as regras do valor que o plano da #73 fixou. A regra vale no `main` com o merge do PR da #73.
