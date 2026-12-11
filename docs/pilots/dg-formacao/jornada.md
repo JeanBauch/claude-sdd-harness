@@ -334,10 +334,12 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A111 | A sessão do Claude Code fechou duas vezes enquanto o implementer rodava; o orquestrador o retomou com `SendMessage` | relatório da S53 | Aberto, 1 ocorrência, causa externa ao harness. Sem custo relatado além da retomada |
 | A112 | A #70 saiu do F5 sem `model:opus`, mas o que ela escreve (logs e spans) pode carregar dado pessoal. A rodada em Sonnet deixou passar 2 vazamentos que a revisão pegou (a mensagem de uma query que falhou nos spans, com e-mail, nome e hash; o token do link de redefinição no `http.target`), e o orquestrador escalou para Opus | relatório da S53; PR #110 | Aberto, 1 ocorrência, custo de uma escalada e 2 rodadas de correção. Candidato para a retro da spec B: no F5, ticket cuja saída pode levar dado pessoal (logs, telemetria, exportação) recebe `model:opus`. A #71 (Sentry, "sem dado pessoal") está no mesmo caso |
 | A113 | O `skill-identifiers.mjs` lista como citação sem par uma opção de biblioteca que o código deixa sem valor de propósito (`advanced.trustedProxyHeaders` do Better Auth, desligada no preview da #69): a opção não aparece em `src` porque não é escrita. A S54 contornou citando a opção pela descrição, sem o nome, e a skill ficou menos precisa | relatório da S54; PR #111 | Aberto, 1 ocorrência, sem custo além da redação. Candidato para a retro da spec B: o script aceita uma lista de exceções por skill, ou procura o identificador também nos tipos das dependências diretas |
-| A114 | O passo 4 da `/ship-ticket` tem um prompt fixo para o implementer (`Ticket #<n>, spec #<spec>…`), sem lugar para o plano que a sessão acompanhada liberou. Na S55, o orquestrador passou o plano e os ajustes por um arquivo temporário, e a #71 não tem cópia dele | relatório da S55 | Aberto, 1 ocorrência, sem custo. Candidato para a retro da spec B: o passo 4 acrescenta ao prompt o plano liberado, quando houver, e o corpo do PR lista as decisões dele |
+| A114 | O passo 4 da `/ship-ticket` tem um prompt fixo para o implementer (`Ticket #<n>, spec #<spec>…`), sem lugar para o plano que a sessão acompanhada liberou. Na S55, o orquestrador passou o plano e os ajustes por um arquivo temporário, e a #71 não tem cópia dele | relatório da S55 | Aberto, 1 ocorrência, sem custo. Candidato para a retro da spec B: o passo 4 acrescenta ao prompt o plano liberado, quando houver, e o corpo do PR lista as decisões dele. 2ª ocorrência na S58 (#72): o plano liberado e os nomes públicos ficaram só no contexto da sessão, e o usuário evitou o `/clear` antes da `/ship-ticket` para não perdê-los. A ASSUMPTION da #72 guardou as decisões, mas não os nomes nem os testes |
 | A115 | A liberação do plano da #71 aceitou a D4, que listava 3 falhas engolidas para o `telemetry.error`, sem comparar a lista com o código. Outras 7 falhas engolidas continuam só no log, e nem o plano, nem os reviews, nem o PR as citam | sessão acompanhada, conferência da S55; PR #112 | Aberto, 1 ocorrência, achado antes do merge e sem efeito: nenhum ambiente tem DSN ainda. Candidato: uma decisão de plano que enumera pontos do código traz a busca que gerou a lista e o destino de cada ocorrência, inclusive das que ficam de fora (mesma família do A33). 2ª ocorrência em 10/12: o comentário da sessão acompanhada na #72 também saiu incompleto. Faltam `sign-in-record-failed` e `sign-in-failed-sign-ins-update-failed`, que num login recusado respondem 401 e não chegam ao Sentry. O achado veio da conferência da tabela da S56, que tinha o mesmo erro |
 | A116 | O roteiro da #61 manda rodar a parte 1 do script de papéis com uma URL sem `sslmode`. O script passa a URL direto ao cliente, que então conecta sem criptografia, e o Supabase aceita conexão sem SSL por padrão. O `create role` leva as três senhas em texto. Os critérios de TLS da #79 e da #84 cobrem só as execuções dos pipelines, não a parte 1 rodada à mão | sessão acompanhada, conferência da S57; #61 | Aberto, 1 ocorrência, achado antes de o usuário rodar o comando. Contorno: `sslmode=verify-full&sslrootcert=<arquivo da CA>` na URL. Candidato: o script recusa, fora do banco local, uma URL sem `verify-full` e a CA, também na parte 1 (extensão do critério da #79) |
 | A117 | O roteiro da #61 marcou como "não verificado" o que uma busca na documentação oficial responde: a verificação em duas etapas da Vercel, do Resend e do Better Stack. A recomendação da D5 se apoiava na falta de 2FA próprio da Vercel, que existe | sessão acompanhada, conferência da S57; #61 | Aberto, 1 ocorrência, sem custo além da conferência. Candidato: num passo de pesquisa, "não verificado" vem depois de uma busca no site do provedor, e não só da leitura das páginas já citadas na spec |
+| A118 | O shell do implementer passou `pnpm lint` e `pnpm test` para segundo plano depois de 120 e 180 s, mesmo com o tempo máximo pedido no passo 4 do `implementer.md` | relatório da S58 | Aberto, 1 ocorrência, sem custo relatado: a verificação terminou com exit 0. Candidato, se repetir: o passo 4 manda esperar a tarefa de segundo plano e ler o código de saída, em vez de supor que o comando terminou |
+| A119 | O implementer viu, na saída de um `gh issue view`, um bloco com aparência de lembrete do sistema que pedia para checar o rate limit e esperar, e o ignorou | relatório da S58 | Aberto, 1 ocorrência, sem efeito. A sessão acompanhada não achou o texto em nenhuma issue nem PR citados, e desde 01/12 nenhum comentário é de outra conta além do Dependabot: a origem não é conteúdo de terceiros no repositório. Comportamento certo do agente; sem mudança no harness |
 
 ## Cota por fase
 
@@ -404,6 +406,7 @@ Uma linha por sessão, copiada do relatório.
 | S55 | F6 + F7 da #71 | Opus | não medido → 100% na primeira janela; 5% na seguinte | 70% (fim da S54) → 85%, incluindo a sessão acompanhada (liberação do plano) |
 | S56 | Sincronia `docs/` com as 2 PROPOSTAs da #71 (PR #113) | Sonnet | não medido → 9% | 85% (fim da S55) → 90%, incluindo a sessão acompanhada (conferência da S55 e liberação da tabela) |
 | S57 | Inventário e roteiro das contas (B1.1 da #61) | Sonnet | não medido → 20% | 90% (fim da S56) → 91%, sem a sessão acompanhada que conferiu o relatório |
+| S58 | F6 + F7 da #72 (plano antes da virada da semana, implementação depois) | Opus | não medido → 48% | 91% (fim da S57) até a virada de 11/12, às 12h59; depois 0% → 7%, incluindo a sessão acompanhada (conferência do plano) |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -2522,3 +2525,27 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Conferência:** a busca das falhas engolidas foi refeita no código, e a tabela cobre todas. O comentário ASSUMPTION da #72 (issuecomment-7623617407) traz os 4 ajustes, as 2 respostas e a tabela final → ok.
 - **Publicado, com a aprovação do usuário:** #87 (issuecomment-7623626366): um alerta por evento para os avisos diários, porque a regra de issue nova dispara só na primeira vez, e os três casos do Better Auth que servem de base para a decisão do monitor do Axiom.
 - **Próximo:** o usuário digita `/ship-ticket 72` depois das 12h59.
+
+### 11/12/2026 · Sessão 58 · F6 + F7 · R0 (spec B) · ticket #72, PR #114
+
+- **Decisões do usuário antes da S58:** começar o plano antes da virada da semana e a `/ship-ticket 72` depois dela, na mesma sessão; o plano liberado com 4 ajustes (entrada anterior).
+- **Resumo:** a S58, em Opus (`model:opus`), entregou a #72 no PR #114 (`Closes #72`), com dois commits (`54d0087` e `01ace74`), 16 arquivos (+1369 −79) e sem migration.
+- **Portão:** o merge do #114 está pendente e é do usuário. A sessão acompanhada recomenda o merge e o aceite das ASSUMPTION.
+- **Conferência (DoD):**
+  - `format:check`, `typecheck`, `lint` e `test` (1.067 passam e 44 falhas esperadas) com exit 0 no `01ace74`, com o comando e a saída no PR → ok;
+  - vermelho antes do verde em cada critério, na tabela do PR, com as mutações marcadas → ok;
+  - 8 findings com veredito (4 fix, 4 accept, 0 reject) → ok;
+  - ASSUMPTION com os 7 itens e a tabela final das falhas engolidas (issuecomment-7623617407), e os 4 ajustes do plano no código (`attempt.ts`, `resend.ts`, `emails.ts`) → ok;
+  - PR #114 com CI verde (`ci`, CodeQL e as duas análises) no `01ace74` e `mergeStateStatus` CLEAN, conferido pelo `gh` → ok;
+  - `Métricas:` (`modelo=opus · findings=4/4/0 · assumptions=7 · ci-vermelho=0`) e PROPOSTA (issuecomment-7629756872) na #72 → ok;
+  - `build` e `test:e2e` não rodaram localmente: o ticket não os pede, e o CI os roda → não se aplica.
+- **Sinais:**
+  - nenhum bug de correção nos reviews em Opus, com o plano conferido antes; nenhuma ASSUMPTION fora do plano (contraste com o A110 e o A112);
+  - A114, 2ª ocorrência; A118 e A119 novos;
+  - a PROPOSTA tira da `data-layer` a seção "Unverified: swallowed failures that still go only to the log", que a #72 resolveu. Até a sincronia, a skill pré-carregada pelo implementer descreve um estado que não vale mais;
+  - o `MaxListenersExceededWarning` do `pnpm test` segue desde a #71, sem efeito no resultado;
+  - o aviso do PR sobre o agrupamento dos eventos diários já está na #87 (issuecomment-7623626366).
+- **Cota (S58):** 5 h: 48% · semana: 7% na semana nova, que virou em 11/12, às 12h59.
+- **Harness:** nenhuma mudança de template. Na jornada: A114, A118, A119 e a linha de cota.
+- **Pendentes do usuário:** o merge do #114; a #61.
+- **Próximo:** a S59, sincronia `docs/` com a PROPOSTA da #72, depois do merge; em seguida a S60, #73 (`model:opus`, desbloqueada).
