@@ -2506,3 +2506,12 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** nenhuma mudança de template. Na jornada: A116, A117 e a linha de cota.
 - **Pendentes do usuário:** as decisões D1 a D5 da #61; a correção do roteiro e o complemento na #61; a criação das contas.
 - **Próximo:** a S58, #72, em Opus, depois da virada da semana. A #61 corre em paralelo, com o usuário, e bloqueia a #78.
+
+### 11/12/2026 · Sessão acompanhada · Correções do roteiro da #61
+
+- **Feito, com a aprovação do usuário:**
+  - #61 (issuecomment-7622972573): a URL da parte 1 com TLS verificado, a verificação em duas etapas da Vercel, do Resend e do Better Stack, a base da D2 e da D5, a instalação do `age` e o checklist que faltava. Vale sobre o comentário da S57;
+  - a versão de trabalho do roteiro, fora do repositório, com as mesmas correções;
+  - #79 (issuecomment-7622973160): a parte 1 do script de papéis recusa conexão sem `verify-full` e a CA quando o host não é local (candidato do A116).
+- **Pendentes do usuário:** as decisões D1 a D5, a aprovação da B1.1 e a criação das contas.
+- **Próximo:** a S58, #72, em Opus, depois da virada da semana.
