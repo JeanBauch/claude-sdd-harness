@@ -2703,3 +2703,4 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** nenhuma mudança de template. Na jornada: A92, A118 e A122 atualizados; A126.
 - **Pendentes do usuário:** o merge do #118; a #61; o comentário na #86 (proposto).
 - **Próximo:** a S63, sincronia `docs/` com as duas PROPOSTAs da #74 e o A122, depois do merge; em seguida a S64, #75 (`model:opus`).
+- **Publicado, com a aprovação do usuário:** #86 (issuecomment-7656108915): o bootstrap pede também `CRON_SECRET` e `DAILY_JOB_HEARTBEAT_URL` (esta a partir do merge do #118), com os valores só na sessão do terminal; validar só o que cada script usa fica como candidato da retro da spec B.
