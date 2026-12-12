@@ -2774,3 +2774,4 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** nenhuma mudança de template. Na jornada: A127 e A128.
 - **Pendentes do usuário:** o merge do #120; a #61; o comentário do fluid compute na #78 (proposto).
 - **Próximo:** a S65, #76 (health check), com o plano antes da `/ship-ticket`. A PROPOSTA da #75 espera a próxima sincronia `docs/`, junto da que a #76 gerar.
+- **Publicado, com a aprovação do usuário:** #78 (issuecomment-7661748582): o fluid compute fica ligado no projeto da Vercel, e o primeiro deploy confirma os 300 s da rota do job diário.
