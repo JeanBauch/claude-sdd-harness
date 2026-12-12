@@ -344,6 +344,8 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A121 | O `src/lint/boundaries.test.ts` passou a levar de 126 a 186 s localmente depois da #73, com timeouts aleatórios relatados pelo implementer. O job `ci` foi de 8m03s (PR #114) para 10m16s (PR #116) | relatório da S60; PR #116 | Aberto, 1 ocorrência. Risco: teste instável no CI e mais cota por rodada. Candidato para a retro da spec B: medir o tempo por caso e agrupar os exemplos do lint numa só execução do ESLint |
 | A122 | O E2E local falha no `error-reporting.spec.ts` quando o build sai com `APP_ENV=ci`; precisa de build com `APP_ENV=local`. A linha do `pnpm test:e2e` no `CLAUDE.md` do projeto não diz isso | relatório da S60 | Aberto, 1 ocorrência. Candidato: a linha do `CLAUDE.md` do projeto diz com qual `APP_ENV` o build local do E2E é feito |
 | A123 | O limite de 5 h interrompeu os dois revisores do `mattpocock-skills:code-review`; o orquestrador os retomou com `SendMessage` depois do reset | relatório da S60 | Aberto, 1 ocorrência, causa externa (cota), mesma família do A111. Sem custo além da espera |
+| A124 | O `.prettierignore` do projeto ignora `.claude/` inteiro ("managed by claude-sdd-harness"), mas as skills de `.claude/skills/` são do projeto. O `format:check` não pega uma tabela desalinhada numa skill, e a S61 alinhou a tabela à mão, com um script no scratchpad | relatório da S61; PR #117 | Aberto, 1 ocorrência, sem custo além do script. Candidato para a retro da spec B: o ignore cobre só o que o template copia (hooks, agents, scripts e as skills do harness), e as skills do projeto passam pelo Prettier |
+| A125 | O CI roda o E2E inteiro num PR só de documentação (10 min no #117), e o `gh pr checks --watch` estourou o timeout de 10 min do shell | relatório da S61 | Aberto, 1 ocorrência. Um filtro de caminhos no workflow deixaria o check obrigatório sem rodar e o ruleset bloquearia o merge. Candidato: o job roda sempre, mas pula os passos de build e E2E quando o diff só toca `.claude/skills`, `docs/` e `GLOSSARY.md` |
 
 ## Cota por fase
 
@@ -2639,3 +2641,24 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
   - candidato da camada de infraestrutura vira item 6, com a prova em `boundaries.test.ts` ("provider SDKs stay in the infrastructure layer (A6.1)"). A #74 põe o ping de heartbeat atrás de uma interface dessa camada;
   - Interface, Ações e Composição ficam como candidatos, sem item.
 - **Próximo:** a S61 aplica a tabela, abre o PR e responde na #73.
+
+### 12/12/2026 · Sessão 61 · Sincronia `docs/` · R0 (spec B) · PROPOSTAs da #73, PR #117
+
+- **Decisões do usuário antes da S61:** merge do #116 (`f1b6299`); tabela liberada com os itens 1 a 6 (entrada anterior).
+- **Resumo:** a S61, em Sonnet, levou as duas PROPOSTAs da #73 e os itens 5 e 6 a três skills e ao `GLOSSARY.md`, num commit (`c77157f`), no PR #117 (4 arquivos, +27 −10).
+- **Portão:** o merge do #117 está pendente e é do usuário. A sessão acompanhada recomenda o merge.
+- **Conferência (playbook, "Sincronia `docs/`"):**
+  - tabela revisada antes do commit, com os ajustes no diff → ok;
+  - `skill-identifiers.mjs`: 20 antes e 20 depois, os mesmos itens → ok;
+  - cada nome de teste citado existe no código, conferido por busca (fecha o risco do A120 nesta sincronia) → ok;
+  - `pnpm format:check` com exit 0, e o diff só com os 4 arquivos da tabela, conferido pelo `gh` → ok;
+  - PR #117 sem reviews (é documentação), com CI verde e `mergeStateStatus` CLEAN no `c77157f` → ok;
+  - resposta item a item na #73 (issuecomment-7653033753) → ok.
+- **Sinais:**
+  - a S61 trocou também a terceira menção ("until then the ticket wins") por #74, sem ordem. O pedido citava "as duas menções", e a intenção cobria as três. Aceito; a sessão registrou a mudança no PR e na #73;
+  - A124 e A125 novos;
+  - o prompt da S61 citou "Sincronia docs/" sem a crase do título da seção, e a busca pelo título falhou. Os prompts da sessão acompanhada citam o título como o arquivo o escreve.
+- **Cota (S61):** 5 h: 6% · semana: 16% → 17%.
+- **Harness:** nenhuma mudança de template. Na jornada: A124 e A125.
+- **Pendentes do usuário:** o merge do #117; a #61.
+- **Próximo:** a S62, #74 (`model:opus`), com o plano conferido pela sessão acompanhada antes da `/ship-ticket`.
