@@ -2627,3 +2627,15 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** nenhuma mudança de template. Na jornada: A92 (2ª ocorrência), A121 a A123.
 - **Pendentes do usuário:** o merge do #116; a #61.
 - **Próximo:** a S61, sincronia `docs/` com as duas PROPOSTAs da #73, depois do merge; em seguida a S62, #74 (`model:opus`), com o plano conferido antes da `/ship-ticket`.
+
+### 12/12/2026 · Sessão acompanhada · Tabela da S61 liberada
+
+- **Decisões do usuário antes da S61:** merge do #116 (`f1b6299`, a #73 fechou), com o aceite das duas ASSUMPTION da #73.
+- **Conferência da tabela:** os fatos conferidos na branch `docs/skills-daily-job`: o texto da `auth-identity`, a tabela de camadas da `next-architecture`, a `data-layer` (Unverified do `job_runs`), os nomes dos testes citados e a regra do `_No código_` no cabeçalho do `GLOSSARY.md`.
+- **Liberada, com ajustes:**
+  - itens 1 a 3 como propostos. O "só GET" e o tempo constante ficam como "não verificado por teste", com o motivo; o item 2 cita também o E2E (`e2e/daily-job.spec.ts`, seam 5);
+  - item 4 entra: é a regra do cabeçalho do glossário, não um termo novo;
+  - candidato da `data-layer` vira item 5: a seção cita a #74 pelo número, porque o implementer da #74 pré-carrega a skill;
+  - candidato da camada de infraestrutura vira item 6, com a prova em `boundaries.test.ts` ("provider SDKs stay in the infrastructure layer (A6.1)"). A #74 põe o ping de heartbeat atrás de uma interface dessa camada;
+  - Interface, Ações e Composição ficam como candidatos, sem item.
+- **Próximo:** a S61 aplica a tabela, abre o PR e responde na #73.
