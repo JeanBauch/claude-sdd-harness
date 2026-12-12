@@ -2672,7 +2672,7 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
   - as tabelas ficam no schema `app`, fora da Data API do Supabase;
   - a #78 cria os heartbeats do Better Stack antes da produção, então a variável obrigatória em production não trava o primeiro deploy;
   - a #85 já espera que uma execução no staging não pingue o heartbeat (mesmo desenho do backup);
-  - a requisito 9.5 descreve `job_runs` com as colunas do plano.
+  - a seção 9.5 dos requisitos descreve `job_runs` com as colunas do plano.
 - **Ajustes pedidos:**
   1. o `e2eEnvironment` e o `src/test/db/environment.ts` limpam `DAILY_JOB_HEARTBEAT_URL`, como já fazem com as variáveis da Vercel e o `SENTRY_DSN` (A109);
   2. a decisão 5 muda: `recordJobRun` entra na lista `cleanups` do lint, porque a spec decide que só o job grava. A prova estende o exemplo ruim que existe; se precisar de caso novo, um só (A121);
