@@ -2737,3 +2737,16 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** nenhuma mudança de template. Na jornada: A92, A120 e A122 atualizados.
 - **Pendentes do usuário:** o merge do #119; a #61.
 - **Próximo:** a S64, #75 (`model:opus`), com o plano conferido pela sessão acompanhada antes da `/ship-ticket`.
+
+### 12/12/2026 · Sessão acompanhada · Plano da S64 (#75) conferido
+
+- **Decisões do usuário antes da S64:** merge do #119 (`a8fa834`).
+- **Conferência dos pontos a a f:** todos cobertos, com fontes atuais (Postgres 17 e Vercel). O raciocínio da corrida confere com o comentário do módulo:
+  - a trava fica na instrução 1, que espera o insert do perfil;
+  - a releitura fica na instrução 2, com snapshot novo;
+  - o `now()` é fixo na transação, então a instrução 2 não alcança conta que a 1 não travou, salvo o resíduo da conta de equipe que perde o papel entre as duas, que o sign-up não alcança;
+  - o snapshot único do CTE vale só dentro da instrução 2.
+- **Conferido no `main`:** as 5 tabelas com chave para a conta têm índice na coluna, e o helper `statementsSentDuring` existe (NF-6). As versões instaladas são `next` 16.5.0 e `better-auth` 1.7.29. As linhas "Next.js 16.4" e "Better Auth 1.7" do prompt da sessão acompanhada ficaram para trás; vale o `package.json`.
+- **Ajuste pedido:** a ASSUMPTION 1 (`maxDuration = 300`) registra que depende do fluid compute ligado no projeto da Vercel (#78), com a fonte. Sem ele, o máximo do Hobby é menor.
+- **Decisão do usuário:** as 3 ASSUMPTION. A sessão acompanhada recomenda aceitar.
+- **Próximo:** a S64 publica a ASSUMPTION na #75, e o usuário digita `/ship-ticket 75` na mesma sessão, sem `/clear` (A114).
