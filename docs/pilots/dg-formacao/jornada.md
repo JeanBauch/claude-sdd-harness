@@ -2662,3 +2662,21 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** nenhuma mudança de template. Na jornada: A124 e A125.
 - **Pendentes do usuário:** o merge do #117; a #61.
 - **Próximo:** a S62, #74 (`model:opus`), com o plano conferido pela sessão acompanhada antes da `/ship-ticket`.
+
+### 12/12/2026 · Sessão acompanhada · Plano da S62 (#74) conferido
+
+- **Decisões do usuário antes da S62:** merge do #117 (`7c383dd`).
+- **Conferência dos pontos a a g:** todos cobertos. Conferido no `main`:
+  - a parte 2 do roles script é o lugar das exceções de privilégio (MIGRATIONS.md);
+  - a lista `cleanups` do `eslint.base.mjs` é o mecanismo da B4.11;
+  - as tabelas ficam no schema `app`, fora da Data API do Supabase;
+  - a #78 cria os heartbeats do Better Stack antes da produção, então a variável obrigatória em production não trava o primeiro deploy;
+  - a #85 já espera que uma execução no staging não pingue o heartbeat (mesmo desenho do backup);
+  - a requisito 9.5 descreve `job_runs` com as colunas do plano.
+- **Ajustes pedidos:**
+  1. o `e2eEnvironment` e o `src/test/db/environment.ts` limpam `DAILY_JOB_HEARTBEAT_URL`, como já fazem com as variáveis da Vercel e o `SENTRY_DSN` (A109);
+  2. a decisão 5 muda: `recordJobRun` entra na lista `cleanups` do lint, porque a spec decide que só o job grava. A prova estende o exemplo ruim que existe; se precisar de caso novo, um só (A121);
+  3. o padrão de 30 s do `connect_timeout` do postgres.js é conferido no Context7 e registrado na ASSUMPTION;
+  4. o "cron só roda na produção" vem da leitura da S60 (tabela do plano da #73, "Preview: só roda na produção").
+- **Decisão do usuário:** heartbeat na opção A (critério literal) ou B (`/fail` do Better Stack). A sessão acompanhada recomenda a A agora; a B entra na #87 depois de testada num heartbeat de teste.
+- **Próximo:** a S62 publica a ASSUMPTION na #74, e o usuário digita `/ship-ticket 74` na mesma sessão, sem `/clear` (A114).
