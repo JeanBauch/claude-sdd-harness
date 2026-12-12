@@ -2775,3 +2775,18 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Pendentes do usuário:** o merge do #120; a #61; o comentário do fluid compute na #78 (proposto).
 - **Próximo:** a S65, #76 (health check), com o plano antes da `/ship-ticket`. A PROPOSTA da #75 espera a próxima sincronia `docs/`, junto da que a #76 gerar.
 - **Publicado, com a aprovação do usuário:** #78 (issuecomment-7661748582): o fluid compute fica ligado no projeto da Vercel, e o primeiro deploy confirma os 300 s da rota do job diário.
+
+### 12/12/2026 · Sessão acompanhada · Plano da S65 (#76) conferido
+
+- **Decisões do usuário antes da S65:** merge do #120 (a #75 fechou).
+- **Conferência dos pontos a a g:** todos cobertos, com fontes. O ponto de risco do prompt (rota pré-renderizada no build) tem a defesa e a prova: `connection()` e o 503 no servidor de banco desligado, que usa o mesmo build. Conferido no `main`:
+  - `postgres` ^4.2.0 no `package.json`;
+  - o `.env.example` põe o `dg_app` no pooler de transação nos ambientes hospedados;
+  - o verbete "Release" existe e "Health check" não.
+- **Ajustes pedidos:**
+  1. o teste do servidor mudo não pode somar 10 s ao `pnpm test` (A128): `checkDatabase` recebe o prazo, com 5 s de padrão, e o servidor falso fecha na hora a conexão de cancelamento. A ASSUMPTION diz o pior caso real (cerca de 10 s);
+  2. a ASSUMPTION cita o arquivo de tipos do `postgres` instalado onde está o `.signal()`;
+  3. o timeout de 30 s do monitor do Better Stack, lido de um resumo, fica como não verificado na ASSUMPTION; a #87 o confere.
+- **Achado do plano fora do escopo:** o README do postgres.js 4.2.0 diz que o Supavisor anterior à 2.10 trava consultas em pipeline no modo transação, e o cliente usa `max_pipeline` 100. A busca da sessão acompanhada não confirmou a versão do Supavisor do Supabase. A KB do Supabase descreve consultas penduradas do postgres-js em funções serverless (https://supabase.com/kb/troubleshooting/troubleshooting-connect_timeout-or-hanging-queries-in-vercel-serverless-functions-775f92). Candidato a conferência na #82 (staging).
+- **Decisões do usuário:** as três do plano (sem Sentry no health check, prazo de 5 s, chave `release`). A sessão acompanhada recomenda aceitar as três.
+- **Próximo:** a S65 publica a ASSUMPTION na #76, e o usuário digita `/ship-ticket 76` na mesma sessão, sem `/clear` (A114).
