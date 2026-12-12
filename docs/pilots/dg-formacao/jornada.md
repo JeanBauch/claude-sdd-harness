@@ -310,7 +310,7 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A89 | O `gh issue create` recusa corpo acima de 65.536 caracteres; o `gh issue edit --body-file` aceitou 84.917, e o publicado ficou idêntico ao rascunho. Nada no harness prevê o limite | relatório da S39 (#59) | Aberto, 1 ocorrência. Candidato: a receita "criar enxuto e editar" no F2 do playbook, marcada como comportamento observado, não documentado |
 | A90 | A `to-spec` do Matt manda aplicar `ready-for-agent` ao publicar, contra o F2 do playbook e o `CLAUDE.md` do template | relatório da S39 | Já coberto pelo playbook e pelo template; a sessão seguiu o harness. Sem mudança |
 | A91 | O `docs/agents/issue-tracker.md` do projeto, gerado pelo setup das skills do Matt, manda heredoc para corpo longo; o `CLAUDE.md` do template manda Write com `--body-file` | relatório da S39; A19 | Aberto. No projeto, a linha muda no PR `docs/` dos desvios da spec B. No harness, candidato: o bootstrap do playbook ajusta essa linha depois do setup |
-| A92 | `gh issue view <n> --comments` sem TTY devolveu saída vazia com exit 0; a sessão leu a issue por `--json body` | relatório da S40 | Aberto, 1 ocorrência. Candidato: o prompt F3 do playbook lê a issue por `--json body,comments` |
+| A92 | `gh issue view <n> --comments` sem TTY devolveu saída vazia com exit 0; a sessão leu a issue por `--json body` | relatório da S40 | Aberto, 1 ocorrência. Candidato: o prompt F3 do playbook lê a issue por `--json body,comments`. 2ª ocorrência na S60 (#73), sem custo além de uma releitura com `--json` |
 | A93 | O `--jq` acrescenta um `
 ` ao corpo baixado, e um `cmp` direto com o arquivo publicado nunca dá idêntico | relatório da S40 | Aberto, 1 ocorrência. Candidato: a receita de publicação da spec (com o A89) compara ignorando o `
 ` final |
@@ -341,6 +341,9 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A118 | O shell do implementer passou `pnpm lint` e `pnpm test` para segundo plano depois de 120 e 180 s, mesmo com o tempo máximo pedido no passo 4 do `implementer.md` | relatório da S58 | Aberto, 1 ocorrência, sem custo relatado: a verificação terminou com exit 0. Candidato, se repetir: o passo 4 manda esperar a tarefa de segundo plano e ler o código de saída, em vez de supor que o comando terminou |
 | A119 | O implementer viu, na saída de um `gh issue view`, um bloco com aparência de lembrete do sistema que pedia para checar o rate limit e esperar, e o ignorou | relatório da S58 | Aberto, 1 ocorrência, sem efeito. A sessão acompanhada não achou o texto em nenhuma issue nem PR citados, e desde 01/12 nenhum comentário é de outra conta além do Dependabot: a origem não é conteúdo de terceiros no repositório. Comportamento certo do agente; sem mudança no harness |
 | A120 | O `skill-identifiers.mjs` confere identificadores e arquivos citados nas skills, mas não os nomes de teste, que as skills citam como prova de cada regra. A S59 escreveu um script avulso para isso, no scratchpad | relatório da S59; PR #115 | Aberto, 1 ocorrência, sem custo além do script. Candidato para a retro da spec B: o script também lista os nomes de teste citados (entre aspas, depois de um arquivo `*.test.ts`) que nenhum teste tem |
+| A121 | O `src/lint/boundaries.test.ts` passou a levar de 126 a 186 s localmente depois da #73, com timeouts aleatórios relatados pelo implementer. O job `ci` foi de 8m03s (PR #114) para 10m16s (PR #116) | relatório da S60; PR #116 | Aberto, 1 ocorrência. Risco: teste instável no CI e mais cota por rodada. Candidato para a retro da spec B: medir o tempo por caso e agrupar os exemplos do lint numa só execução do ESLint |
+| A122 | O E2E local falha no `error-reporting.spec.ts` quando o build sai com `APP_ENV=ci`; precisa de build com `APP_ENV=local`. A linha do `pnpm test:e2e` no `CLAUDE.md` do projeto não diz isso | relatório da S60 | Aberto, 1 ocorrência. Candidato: a linha do `CLAUDE.md` do projeto diz com qual `APP_ENV` o build local do E2E é feito |
+| A123 | O limite de 5 h interrompeu os dois revisores do `mattpocock-skills:code-review`; o orquestrador os retomou com `SendMessage` depois do reset | relatório da S60 | Aberto, 1 ocorrência, causa externa (cota), mesma família do A111. Sem custo além da espera |
 
 ## Cota por fase
 
@@ -2602,3 +2605,25 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Decisão do usuário:** `crons` com GET ou `schedules`. A sessão acompanhada recomenda `crons` com GET (fontes do plano e da entrada da S59).
 - **Próximo:** a S60 publica a ASSUMPTION na #73 com os ajustes, e o usuário digita `/ship-ticket 73` na mesma sessão, sem `/clear` (A114).
 - **Publicado, com a aprovação do usuário:** #78 (issuecomment-7632558022): o `CRON_SECRET` também no Preview, com um valor diferente do de produção, e as regras do valor que o plano da #73 fixou. A regra vale no `main` com o merge do PR da #73.
+
+### 11/12/2026 · Sessão 60 · F6 + F7 · R0 (spec B) · ticket #73, PR #116
+
+- **Decisões do usuário antes da S60:** `crons` com GET, e não `schedules`; o plano liberado com os ajustes 3 a 7 (entrada "Plano da S60 (#73) conferido"); as ASSUMPTION 2 a 5 aceitas.
+- **Resumo:** a S60, em Opus (`model:opus`), entregou a #73 no PR #116 (`Closes #73`), com dois commits (`78d2618` e `b22019e`), 38 arquivos (+986 −16) e sem migration.
+- **Portão:** o merge do #116 está pendente e é do usuário. A sessão acompanhada recomenda o merge e o aceite das duas ASSUMPTION.
+- **Conferência (DoD):**
+  - `format:check`, `typecheck`, `lint` e `test` (1.119 passam e 44 falhas esperadas) com exit 0 no `b22019e` → ok;
+  - seam 5: `CRON_SECRET= pnpm build` com `ƒ /api/jobs/daily` (ajuste 4) e `pnpm test:e2e` com 76 passando, no `78d2618`. O `b22019e` mexe só no lint e nos testes de fronteira, e o CI roda o build e o E2E nele → ok;
+  - 18 findings com veredito (5 fix, 8 accept, 5 reject). Os 5 reject conferidos no PR: dois cobertos pelo plano (#1 e #17), dois são skill atrasada e viraram PROPOSTA (#5 e #9), e o #8 (`src/infra/scheduler`) se apoia na ADR-0009 → ok;
+  - ASSUMPTION do plano (issuecomment-7632584715) e do implementer (issuecomment-7633401412), esta com os nomes das contagens e os arquivos de teste isentos → ok;
+  - PR #116 com CI verde (`ci`, CodeQL e as duas análises) e `mergeStateStatus` CLEAN no `b22019e`, conferido pelo `gh` → ok;
+  - `Métricas:` (`modelo=opus · findings=5/8/5 · assumptions=5 · ci-vermelho=0`) e duas PROPOSTAs (issuecomment-7633403098 e issuecomment-7637674634) → ok.
+- **Sinais:**
+  - nenhum bug de correção nos reviews em Opus com o plano conferido antes, como na S58;
+  - o ajuste 3 (a regra de imports sobrescrevendo as atuais) foi achado na conferência do plano, não nos reviews;
+  - A92, 2ª ocorrência; A121, A122 e A123 novos. O A121 é o que mais pesa: um teste de 3 min com timeouts aleatórios pode deixar o CI instável;
+  - a ASSUMPTION 1 do implementer nomeia a contagem `securityEvents`, e o plano dizia `purgedSecurityEvents`. Sem efeito: a #74 pode renomear ao levar ao `job_runs`.
+- **Cota (S60):** 5 h: 15% (a janela virou durante os reviews) · semana: 8% → 16%.
+- **Harness:** nenhuma mudança de template. Na jornada: A92 (2ª ocorrência), A121 a A123.
+- **Pendentes do usuário:** o merge do #116; a #61.
+- **Próximo:** a S61, sincronia `docs/` com as duas PROPOSTAs da #73, depois do merge; em seguida a S62, #74 (`model:opus`), com o plano conferido antes da `/ship-ticket`.
