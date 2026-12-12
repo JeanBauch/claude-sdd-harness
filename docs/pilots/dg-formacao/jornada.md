@@ -347,6 +347,8 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A124 | O `.prettierignore` do projeto ignora `.claude/` inteiro ("managed by claude-sdd-harness"), mas as skills de `.claude/skills/` são do projeto. O `format:check` não pega uma tabela desalinhada numa skill, e a S61 alinhou a tabela à mão, com um script no scratchpad | relatório da S61; PR #117 | Aberto, 1 ocorrência, sem custo além do script. Candidato para a retro da spec B: o ignore cobre só o que o template copia (hooks, agents, scripts e as skills do harness), e as skills do projeto passam pelo Prettier |
 | A125 | O CI roda o E2E inteiro num PR só de documentação (10 min no #117), e o `gh pr checks --watch` estourou o timeout de 10 min do shell | relatório da S61 | Aberto, 1 ocorrência. Um filtro de caminhos no workflow deixaria o check obrigatório sem rodar e o ruleset bloquearia o merge. Candidato: o job roda sempre, mas pula os passos de build e E2E quando o diff só toca `.claude/skills`, `docs/` e `GLOSSARY.md` |
 | A126 | A conferência do plano da #74 pela sessão acompanhada aceitou "a URL do heartbeat nunca vai ao log nem ao Sentry" olhando só o erro do adaptador. A instrumentação automática levava a URL inteira, com o token no caminho, ao span do fetch do Next.js e ao breadcrumb `http` do Sentry. O review pegou (achados 1 e 2 do PR #118) | relatório da S62; PR #118 | Aberto, 1 ocorrência, corrigido antes do merge. Candidato: quando um segredo vai numa URL, a conferência do plano pergunta pelos spans de saída e pelos breadcrumbs, e não só pelo erro |
+| A127 | O `ticket-state.mjs metrics` conta como ASSUMPTION todo item numerado do comentário `ASSUMPTION:`. Desde que o comentário passou a levar o plano liberado (fluxo do A114), as listas numeradas do plano também contam: a #75 deu `assumptions=5` para 3 ASSUMPTION (2 itens do plano + 3) | relatório da S64; `templates/project/.claude/scripts/ticket-state.mjs` (`itemsOf`) | Aberto, 1 ocorrência notada; as métricas da S60 e da S62 também podem estar infladas. Candidato para a retro da spec B: o `itemsOf` conta só os itens da seção cujo título tem "ASSUMPTION", quando houver uma, com o caso no teste do script |
+| A128 | O teste dos 70 mil da #75 somou 61 s ao passo `pnpm test` do CI (3 min 41 s → 4 min 42 s), contra os 10 a 20 s que o plano estimou pela medição local | relatório da S64; runs 49005430908 e 49035902691 | Aberto, 1 ocorrência. O plano mediu a exclusão, mas não o preparo das 70 mil contas no Postgres do CI. Candidato: o plano de um teste de volume mede o teste inteiro antes de estimar o efeito no CI. Mesma família do A121 (tempo de teste) |
 
 ## Cota por fase
 
@@ -2750,3 +2752,25 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Ajuste pedido:** a ASSUMPTION 1 (`maxDuration = 300`) registra que depende do fluid compute ligado no projeto da Vercel (#78), com a fonte. Sem ele, o máximo do Hobby é menor.
 - **Decisão do usuário:** as 3 ASSUMPTION. A sessão acompanhada recomenda aceitar.
 - **Próximo:** a S64 publica a ASSUMPTION na #75, e o usuário digita `/ship-ticket 75` na mesma sessão, sem `/clear` (A114).
+
+### 12/12/2026 · Sessão 64 · F6 + F7 · R0 (spec B) · ticket #75, PR #120
+
+- **Decisões do usuário antes da S64:** as 3 ASSUMPTION do plano aceitas, com o ajuste do fluid compute (entrada "Plano da S64 (#75) conferido").
+- **Resumo:** a S64, em Opus (`model:opus`), entregou a #75 no PR #120 (`Closes #75`), com dois commits (`efd6adb` e `1119433`), 7 arquivos (+280 −35) e sem migration.
+- **Portão:** o merge do #120 está pendente e é do usuário. A sessão acompanhada recomenda o merge.
+- **Conferência (DoD):**
+  - `format:check`, `typecheck`, `lint` e `test` (1.147 passam e 44 falhas esperadas, 300 s) com exit 0 → ok;
+  - 9 findings com veredito (6 fix, 1 accept, 2 reject). Os 2 reject conferidos no PR: um segue a doc do Postgres 17, o outro a convenção dos helpers de teste locais → ok;
+  - ASSUMPTION do plano (issuecomment-7660130954), com o máximo do Hobby sem fluid compute marcado como não verificado → ok;
+  - PR #120 com CI verde (`ci`, CodeQL e as duas análises) e `mergeStateStatus` CLEAN no `1119433`, conferido pelo `gh` → ok;
+  - `Métricas:` (issuecomment-7661484276) e PROPOSTA (issuecomment-7660440688) → ok, com a contagem de ASSUMPTION inflada (A127: são 3, e não 5);
+  - tempo do passo `pnpm test` no CI antes e depois, pedido na liberação → ok (+61 s).
+- **Sinais:**
+  - nenhum bug de correção nos reviews em Opus com o plano conferido; o fix mais sério foi um limite oculto de 60 s no teste dos 70 mil, que o faria falhar num CI mais lento;
+  - o helper `statementsSentDuring` passou a ignorar a leitura de `pg_type` do driver, que dependia do número de conexões;
+  - A127 e A128 novos;
+  - o `pnpm db:up` num pipe escondeu o Docker parado. O `CLAUDE.md` do projeto já avisa; foi erro da sessão, sem custo relatado.
+- **Cota (S64):** 5 h: 29% · semana: 26% → 31%.
+- **Harness:** nenhuma mudança de template. Na jornada: A127 e A128.
+- **Pendentes do usuário:** o merge do #120; a #61; o comentário do fluid compute na #78 (proposto).
+- **Próximo:** a S65, #76 (health check), com o plano antes da `/ship-ticket`. A PROPOSTA da #75 espera a próxima sincronia `docs/`, junto da que a #76 gerar.
