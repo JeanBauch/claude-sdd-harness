@@ -2704,3 +2704,14 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Pendentes do usuário:** o merge do #118; a #61; o comentário na #86 (proposto).
 - **Próximo:** a S63, sincronia `docs/` com as duas PROPOSTAs da #74 e o A122, depois do merge; em seguida a S64, #75 (`model:opus`).
 - **Publicado, com a aprovação do usuário:** #86 (issuecomment-7656108915): o bootstrap pede também `CRON_SECRET` e `DAILY_JOB_HEARTBEAT_URL` (esta a partir do merge do #118), com os valores só na sessão do terminal; validar só o que cada script usa fica como candidato da retro da spec B.
+
+### 12/12/2026 · Sessão acompanhada · Tabela da S63 liberada
+
+- **Decisões do usuário antes da S63:** merge do #118 (`e6440ff`, a #74 fechou), com o aceite das duas ASSUMPTION da #74.
+- **Conferência:** a tabela cobre os 4 itens da PROPOSTA C1 e os 2 da C2. As skills não tinham regra de telemetria para spans e breadcrumbs (busca por Sentry, trace, span e breadcrumb no `main`), então o item 5 é texto novo onde a PROPOSTA o pôs. A explicação do A122 vem do código (`e2e/support/environment.ts`, `src/app/layout.tsx` e `e2e/error-reporting.spec.ts`) e fecha o sintoma da S60; o da S62 fica sem causa isolada, e a linha nova o cobre ao exportar tudo o que o build lê.
+- **Liberada, com ajustes:**
+  - 1a a 1e, 2, 3, 4a, 4b e A122 como propostos;
+  - 4c: a skill descreve a regra e não cita o texto da mensagem do lint, que nenhum teste confere. Some a ressalva de "não verificado";
+  - 5: entra onde está. A regra geral é citada pelas funções (`originsOnly`, `attributesWithOriginsOnly` e `originOf`), e o texto diz que os testes provam o caso do ping do heartbeat;
+  - E1 entra: a "Second exception" da `auth-identity` lista as funções que pulam o portão, e a #74 criou duas.
+- **Próximo:** a S63 aplica a tabela, abre o PR e responde na #74.
