@@ -3018,3 +3018,15 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Requisitos:** a seção 10.4 põe a operação na primeira fatia. A mudança é só de ordem: todo o R0 continua no MVP (seção 10.1), e nenhum usuário real entra antes do milestone 2.
 - **Próximo:** a conferência do plano da S69 (#88) e o relatório da S68.
 - **Comentário na #59** (issuecomment-7678151454), publicado com o sim do usuário: a ordem, os dois milestones, o desvio da seção 10.4 e a retro da spec depois do milestone "Antes do lançamento".
+
+### 13/12/2026 · Sessão acompanhada · Plano da S69 (#88) conferido, com pesquisa
+
+- **Conferência do plano:** os pontos a a e do prompt foram respondidos. O plano foi escrito antes do merge do #130, que já está na `main` (`3577f5c`).
+- **Pesquisa e conferência da sessão acompanhada:**
+  - **Supabase, tamanho do banco:** a página `database-size` diz "evaluated per organization, summing the database size across all of your projects", e a restrição (402) vem pela média diária do ciclo. A página de cobrança diz "500 MB per project" na tabela, mas "applied to your entire organization" no texto. A de preços diz "per project". Nenhuma tem data. A leitura que não deixa o aviso chegar tarde é por organização, o que diverge da B5.1 e da linha da 9.13 ("por projeto");
+  - **consequência para a #89:** só o job diário de produção grava em `job_runs` (decisão de 04/12), então a soma com o staging precisa de outra fonte;
+  - **contagens fixas:** a #87 diz "O inventário de cotas conta os 6 usados" (Better Stack). A B4.3 (#83) diz que o staging e a produção dividem os 2 datasets do Axiom. Nenhum ticket cria monitor do Axiom;
+  - **a 9.13** não define o upgrade do R2, do Axiom e do Better Stack.
+- **Recomendações à decisão do usuário:** banco por organização; janela `none` nas contagens do Axiom; memória provisionada como `manual`, com ponteiro na #90; upgrades confirmados na página de preços de cada provedor na data; contagens 6, 2 e 0.
+- **Sinal:** a pergunta 1 é uma divergência entre as páginas do mesmo provedor. Candidato para a retro da spec B: a fonte de uma cota registra a página que descreve a restrição, e não só a de preços.
+- **Levar à R2:** o `/media/{id}` passa pela Vercel? Se passar, conta na transferência e no Fast Origin Transfer do Hobby (10 GB pela página do Hobby, segundo a S69), que o inventário ainda não tem.
