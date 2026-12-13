@@ -2900,3 +2900,18 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** nenhuma mudança de template. Na jornada: A132, A133 e a linha da S66 na cota.
 - **Pendentes do usuário:** o merge do #128 e do #127 (Dependabot, minor e patch); a #61, a #78 e a #86.
 - **Próximo:** a S67, #125 (teste de lint), com o plano conferido pela sessão acompanhada antes da `/ship-ticket`. Depois, a #77.
+
+### 13/12/2026 · Sessão acompanhada · Plano da S67 (#125) conferido, com pesquisa
+
+- **Decisões do usuário antes da S67:** merge do #128 e do #127 (`22048a1`).
+- **Conferência do plano:** o diagnóstico confere com o código. O `eslint-config-next` 16.5.1 registra os resolvedores pela chave do caminho absoluto (`dist/index.js`, `require.resolve('eslint-import-resolver-typescript')`, só com `alwaysTryTypes`), e a chave `typescript` do `eslint.base.mjs:232` vem depois. Os 20 destinos `@/…` dos exemplos existem em `lint-examples/src`, então a correção do alias não deixa nenhum exemplo bom passar por import não resolvido.
+- **Pesquisa e medição da sessão acompanhada** (script no scratchpad; ESLint 9.39.5, `eslint-plugin-import` 2.32.0, processo novo por variante):
+  - o pré-cálculo de SCC do `import/no-cycle` (ligado por padrão; opção `disableScc`, documentada no `docs/rules/no-cycle.md` do pacote instalado) percorre o grafo de imports de valor pelo `ExportMapBuilder`, inclusive o `node_modules`. O `ignoreExternal` só vale para a busca depois dele;
+  - `invite-staff.ts` e `instrumentation.ts`: 25,9 s de base; 25,4 s com `ignoreExternal`; 5,5 s com `ignoreExternal` e `disableScc`; 5,3 s com `settings["import/ignore"] = ["node_modules"]`. Sem mensagem em nenhuma variante;
+  - lint do repositório (272 arquivos, a configuração real): 136,5 s de base; 27,8 s com `ignoreExternal` e `disableScc`; 14,9 s com `import/ignore`. Sem mensagem em nenhuma variante. No CI do `22048a1`, o passo `pnpm lint` levou 88 s;
+  - os exemplos de ciclo (`analytics` e `home`) continuam com `import/no-cycle` nas três variantes, e o `editorial` passa;
+  - só duas regras `import/*` estão ativas (`no-cycle` e `no-anonymous-default-export`), e só a primeira usa o mapa de exports. O `import/ignore` tira dela só o caminho pelo `node_modules`, onde um ciclo com o código do projeto não existe;
+  - Vitest: o `beforeAll` aceita o limite como segundo argumento, e o padrão dos hooks é 10 s.
+- **Ajustes pedidos:** ver o prompt de liberação na resposta desta entrada. Medir primeiro com `import/ignore` mais a correção do alias; o `beforeAll` e os aquecimentos só entram se a medição pedir; um caso novo prova o `import/ignore` na configuração real; o PR traz o tempo do `pnpm lint` antes e depois.
+- **Decisão do usuário:** o `import/ignore` muda a configuração do `pnpm lint` (sem tirar regra). A sessão acompanhada recomenda aceitar, como ASSUMPTION.
+- **Sinal:** a medição da sessão acompanhada achou um ganho de cerca de 9 vezes no lint do repositório, fora do que o ticket mirava. Candidato para a retro da spec B: o plano de um ticket de desempenho mede a ferramenta inteira, e não só o arquivo do sintoma.
