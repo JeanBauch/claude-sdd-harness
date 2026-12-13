@@ -359,6 +359,8 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A136 | A tabela de findings da `/ship-ticket` (passos 6 e 8) e a linha `Métricas:` não preveem um achado que a RNF-SEG-13 proíbe descrever no PR: os dois contam um a menos que o relatório, e o registro privado não tem passo | relatório da S68; `templates/project/.claude/skills/ship-ticket/SKILL.md` | Aberto, 1 ocorrência, custo de uma decisão que ficou só no chat. Candidato para a retro da spec B: a skill conta o achado sem descrevê-lo e para, para o usuário decidir o registro privado antes de a sessão acabar |
 | A137 | Os ajustes de plano da sessão acompanhada citaram caminhos de arquivo, que o `CLAUDE.md` do projeto proíbe em tickets; a sessão do projeto reescreveu pelo papel dos arquivos | relatório da S68; #77, comentário 7676017849 | Aberto, 1 ocorrência, sem custo além da reescrita. Vale desde já: os ajustes de plano descrevem os arquivos pelo papel |
 | A138 | O prompt da S69 dava o merge do #130 como feito, e ele estava aberto. O passo 1 (`git pull` com o critério do merge no log) pegou a diferença | relatório da S69 | Aberto, 1 ocorrência, sem custo: o plano é só leitura e o merge veio antes da `/ship-ticket`. Vale desde já: uma pré-condição que depende do usuário entra como passo verificável, e não como fato no cabeçalho do prompt |
+| A139 | O `/relatorio-sessao` digitado pelo usuário chegou à S70 como texto e não abriu a skill. A sessão seguiu o `SKILL.md` direto, a pedido do usuário. É diferente do A9, do A15 e do A43, em que o modelo tentava abrir uma skill que só o usuário abre: aqui foi o próprio usuário. A causa não foi confirmada. A suspeita é o comando ter sido enviado pelo Remote Control | relatório da S70 | Aberto, 1 ocorrência, sem custo: o relatório saiu completo. Se acontecer de novo, anotar de onde o comando foi enviado (PC ou celular) |
+| A140 | O prompt de abertura da S70 pedia uma pergunta por vez, e a `mattpocock-skills:grilling` (1.3.1) pede todas as perguntas já desbloqueadas numa rodada, cada uma com a resposta recomendada. A sessão seguiu o prompt. O mesmo grilling, em rodadas, gastaria menos turnos | relatório da S70; `grilling/SKILL.md` da 1.3.1 | Aberto, 1 ocorrência, custo de turnos a mais em 13 perguntas. Vale desde já: um prompt que usa uma skill não contradiz o método dela |
 
 ## Cota por fase
 
@@ -437,6 +439,7 @@ Uma linha por sessão, copiada do relatório.
 | S67 | F6 + F7 da #125 (PR #129) | Sonnet | não medido → 49% | 38% (fim da S66) → 42%, incluindo a sessão acompanhada (conferência e pesquisa do plano) |
 | S68 | F6 + F7 da #77 (PR #130) | Sonnet → Opus (bug de correção no review) | não medido → 83% | 42% (fim da S67) → 47%, incluindo a sessão acompanhada (conferência e pesquisa do plano) |
 | S69 | F6 + F7 da #88 (PR #131) | Sonnet | não medido → 26% | 47% (fim da S68) → 51%, incluindo a sessão acompanhada (conferência e pesquisa do plano, prazo do MVP e milestones) |
+| S70 | F1, grilling da #2 (PR #132, só documentação) | Opus | não medido → 10% | 51% (fim da S69) → 54%, incluindo a sessão acompanhada (opiniões nas Q10 a Q13, com pesquisa) |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -3050,3 +3053,34 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** nenhuma mudança de template. Na jornada: A118, A138 e a linha da S69 na cota.
 - **Pendentes do usuário:** o merge do #131; a #61 e a #78, que destravam o resto do milestone Fundação (#79, #82 e #83).
 - **Próximo:** com a #88 feita, o milestone Fundação só tem tickets que esperam conta. O caminho para as funcionalidades é: S70, grilling da #2 (cursos por liberação), antes da spec da R1; depois, uma sincronia `docs/` com a nota da `data-layer` (o catálogo é da R1, não da R3) e a linha da 9.13 (banco por organização); depois, a skill `ui-design-system` e o F2 da R1.
+
+### 13/12/2026 · Sessão 70 · F1 (grilling da #2) · antes da R1 · issue #2, PR #132
+
+- **Resumo:** a S70, em Opus, fez o grilling da #2 (cursos por liberação). Foram 13 perguntas: as 6 da issue e 7 derivadas. As decisões foram ao comentário da #2 (issuecomment-7682286912) e ao PR #132 (`Refs #2`, commit `41c574b`), que leva os requisitos à v2.9 e atualiza o glossário. O PR é só documentação.
+- **Decisões do usuário:**
+  - a liberação é da conta, e não do perfil;
+  - o curso restrito fica invisível para quem não tem liberação ("não encontrado");
+  - a restrição fica na política de acesso (D-01), com o valor `by_grant`, porque `restricted` já nomeia o grupo de rotas do backoffice;
+  - só o admin libera, com a permissão `course:grant` e a auditoria;
+  - liberar e revogar são ações sensíveis da 9.12.3;
+  - a liberação é individual e sem prazo;
+  - a revogação é imediata e oculta a matrícula e o progresso, sem apagá-los;
+  - o pedido é feito fora do sistema, e não há aviso no MVP;
+  - a funcionalidade entra no MVP, dividida da R1 à R5;
+  - não há ADR.
+- **Decisão na Q13:** a sessão propôs a opção B (pseudonimizar as linhas de auditoria na exclusão da conta, com um papel próprio e uma exceção à regra de só inserção). A sessão acompanhada recomendou uma opção D, mais barata para o prazo, e o usuário a escolheu. Pela D, o diff de uma ação sobre uma conta nunca guarda os dados que identificam a pessoa, e a exclusão da conta apaga as liberações e mantém o registro de auditoria. As outras ligações vencem sozinhas (backups em 30 dias, registro de segurança em 6 meses). A retenção vai ao jurídico na DP-11. A B continua possível depois, sem retrabalho. Base no código: o diff do convite de equipe já guarda só o papel (`staff-invite.ts`). Base na pesquisa: a ANPD ainda não publicou o guia final de anonimização e pseudonimização, e o tema está "em andamento" na agenda regulatória.
+- **Portão:** o merge do #132 e a label da #2 são do usuário.
+- **Conferência:**
+  - `format:check` verde. O diff tem só `GLOSSARY.md` e os requisitos, e `restricted` sobra apenas no grupo de rotas, no lint e no "Evitar" do glossário → ok;
+  - PR #132 com `ci`, `docker`, CodeQL e as duas análises verdes, e `mergeStateStatus` CLEAN, conferido pelo `gh` → ok;
+  - sem reviews, como nas sincronias `docs/` → ok para um PR só de documentação;
+  - as 3 ASSUMPTION ficaram só no PR, o que é aceitável numa sessão F1 (o DoD de ticket não se aplica). As três são coerentes com as decisões:
+    - o "Perfil padrão" vê o catálogo sem a restrição de público-alvo;
+    - a liberação em lista, com validade, pendente e pelo editor fica na 10.3, sem data;
+    - o RF-CAT-15 fica como Futuro e o RF-ADM-19 como Pós-MVP.
+- **CI do `main`:** o merge do #131 (`14d7123`) passou na `ci` e no CodeQL.
+- **Sinais:** A139 e A140 novos.
+- **Cota (S70):** 5 h: 10% · semana: 51% → 54%.
+- **Harness:** nenhuma mudança de template. Na jornada: A139, A140 e a linha da S70 na cota.
+- **Pendentes do usuário:** o merge do #132 e a label da #2; a #61 e a #78 (contas).
+- **Próximo:** a sincronia `docs/` (a nota da `data-layer` de que o catálogo é da R1, a linha da 9.13 e a v2.9 nas skills que citam a política de acesso), depois a skill `ui-design-system` e o F2 da R1, lendo a v2.9.
