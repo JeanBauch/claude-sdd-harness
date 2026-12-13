@@ -352,6 +352,8 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A129 | A conferência do plano da #76 pela sessão acompanhada aceitou o prazo que cancela a consulta com `.signal()` e até pediu a citação do arquivo de tipos, mas não perguntou o que o cancelamento faz na pool da aplicação, que é compartilhada. A revisão achou que ele podia derrubar a consulta de outra requisição (`CONNECTION_DESTROYED`, reproduzido no Postgres local) e não cumpria o prazo atrás de uma consulta curta. Escalada para Opus | relatório da S65; PR #121 (achado R1 + E1); #76 (issuecomment-7663128266) | Aberto, 1 ocorrência, corrigido antes do merge. É o 2º furo de correção na conferência de plano da spec B, depois do A126. Candidato: quando o plano cancela, interrompe ou limita no tempo uma operação num recurso compartilhado (pool, conexão ou fila), a conferência pergunta o que acontece com os outros usuários desse recurso |
 | A130 | A regra do `ASSUMPTION (substitui <url>):` está no `implementer.md` e no cabeçalho do `ticket-state.mjs`, mas não no `CLAUDE.md` do template nem na `/ship-ticket`. Na S65 quem trocou o mecanismo depois da revisão foi a sessão principal, e um comentário dela precisou ser editado para a contagem sair certa | relatório da S65; `templates/project/CLAUDE.md` (linha do `ASSUMPTION:`) | Aberto, 1 ocorrência, sem custo além da edição. Candidato para a retro da spec B: a linha do `CLAUDE.md` do template ganha a forma `ASSUMPTION (substitui <url>):`, que vale também para a sessão principal |
 | A131 | A sessão acompanhada recomendou o merge direto do #124 (`better-auth` 1.7.29 → 1.7.30) só pelo CI verde, sem ler a B6.10 nem o `docs/agents/dependabot.md` do projeto: toda atualização do Better Auth passa antes por uma sessão do agente (notas da versão, `pnpm test`, `pnpm test:e2e` e comentário no PR). O usuário fez o merge seguindo a recomendação | entrada "Merge do #121 e conflitos do Dependabot"; PR #124 | Aberto, 1 ocorrência. Remédio feito na S66: conferência da B6.10 depois do merge, comentada no #124 (issuecomment-7673219311), sem mudança de código. Candidato: o ritual da sessão acompanhada, ao listar PR do Dependabot, cita o `docs/agents/dependabot.md` e separa os que pedem sessão do agente antes do merge |
+| A132 | O procedimento da B6.10 (`docs/agents/dependabot.md`, do projeto) cita `pnpm test` e `pnpm test:e2e`, mas não o `pnpm install --frozen-lockfile` nem o `pnpm build` com as variáveis do `ci.yml` de que o E2E depende. Também manda ler só as notas da versão, e a subida transitiva do `@better-auth/utils` (0.5.1 → 0.5.2, comparação de senha em tempo constante) estava só no lockfile | relatório da S66; #124 (issuecomment-7673219311) | Aberto, 1 ocorrência, sem custo: a S66 fez os passos que faltavam. Candidato para a próxima sincronia `docs/` do projeto: o procedimento lista install, build e testes na ordem, e manda ler também o diff do lockfile nos pacotes do mesmo escopo (`@better-auth/*`) |
+| A133 | A PROPOSTA da #75 tinha três imprecisões: atribuía ao NF-6 o limite de 65.535 valores (é a B4.13), dizia que as três limpezas comparam valores (só duas) e que as três passam ids por CTE (só a de contas). A sincronia da S66 as achou ao conferir o texto contra o código | relatório da S66; PR #128; #75 (issuecomment-7673493287) | Aberto, 1 ocorrência, corrigido antes do merge. A conferência da tabela funciona como portão. Candidato, se repetir: quem escreve a PROPOSTA confere cada critério e cada teste citado no código antes de publicar |
 
 ## Cota por fase
 
@@ -426,6 +428,7 @@ Uma linha por sessão, copiada do relatório.
 | S63 | Sincronia `docs/` com as PROPOSTAs da #74 e o A122 (PR #119) | Sonnet | não medido → 77% (a janela da S62 continuou) | 25% → 26% |
 | S64 | F6 + F7 da #75 (PR #120) | Opus | não medido → 29% | 26% → 31% |
 | S65 | F6 + F7 da #76 (PR #121) | Sonnet → Opus (bug de correção no review) | não medido → 0% (a janela virou) | 31% (fim da S64) → 36%, incluindo a sessão acompanhada (conferência do plano) |
+| S66 | Sincronia `docs/` com as PROPOSTAs da #75 e da #76 (PR #128) + B6.10 do #124 depois do merge | Sonnet | não medido → 19% | 36% (fim da S65) → 38%, incluindo a sessão acompanhada (conferência da S65, tickets #125 e #126, liberação da tabela) |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -2876,3 +2879,24 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
   - 3: "a database that fails it" vira "when the database fails the check";
   - 2, 4, 5, 6 e A1 a A6 como propostos.
 - **Próximo:** a S66 aplica a tabela, confere as citações, abre o PR e responde na #75 e na #76.
+
+### 13/12/2026 · Sessão 66 · Sincronia `docs/` · R0 (spec B) · PROPOSTAs da #75 e da #76, PR #128
+
+- **Decisões do usuário antes da S66:** merge do #121 e do #124; comentários do Dependabot no #122 e no #123; tabela liberada com 2 ajustes (entradas anteriores).
+- **Resumo:** a S66, em Sonnet, levou as PROPOSTAs da #75 e da #76 à `data-layer` e trocou "Next.js 16.4" por "Next.js 16" na `next-architecture` e na `seo`, num commit (`8b346cd`), no PR #128 (3 arquivos, +9 −6). Antes, fez a B6.10 do #124 (entrada "Sessão 66 (passo extra)").
+- **Portão:** o merge do #128 está pendente e é do usuário. A sessão acompanhada recomenda o merge.
+- **Conferência (playbook, "Sincronia `docs/`"):**
+  - tabela revisada antes do commit, e os 2 ajustes estão no diff: a nota da trava fica sob "A parent row that exists…" e cita `deleteUsersWithoutHolderProfile`, e a exceção do health check tem o texto pedido. Conferido no `8b346cd` → ok;
+  - `skill-identifiers.mjs`: 20 antes e 20 depois, a mesma lista → ok;
+  - os 9 nomes citados nas linhas novas existem → ok;
+  - `pnpm format:check` com exit 0 → ok;
+  - PR #128 sem reviews (é documentação), com CI verde e `mergeStateStatus` CLEAN no `8b346cd`, conferido pelo `gh` → ok;
+  - respostas na #75 (issuecomment-7673493287) e na #76 (issuecomment-7673494052) → ok.
+- **Sinais:**
+  - A121, 3ª ocorrência (já na entrada da B6.10); o ticket é a #125;
+  - A132 e A133 novos. O A133 mostra a sincronia pegando imprecisões da PROPOSTA, como deve;
+  - o "próximo passo" do relatório pede para abrir o ticket do nome minificado, que já é a #126.
+- **Cota (S66):** 5 h: 19% · semana: 36% → 38%.
+- **Harness:** nenhuma mudança de template. Na jornada: A132, A133 e a linha da S66 na cota.
+- **Pendentes do usuário:** o merge do #128 e do #127 (Dependabot, minor e patch); a #61, a #78 e a #86.
+- **Próximo:** a S67, #125 (teste de lint), com o plano conferido pela sessão acompanhada antes da `/ship-ticket`. Depois, a #77.
