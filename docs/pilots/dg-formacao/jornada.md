@@ -2845,3 +2845,11 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
   - #122 (minor e patch, nenhuma do Better Auth): esperar o rebase do Dependabot ou pedi-lo, e fazer o merge com o CI verde, sem sessão do agente;
   - #123 (`@types/node` 26, major): fechar. O CI roda em Node 24, e a B6.10 pediria uma sessão do agente para um major que não serve ao runtime. O comentário `@dependabot ignore this major version` fecha o PR e não reabre o 26.
 - **A tabela da S66 não chegou colada;** a liberação espera.
+
+### 13/12/2026 · Sessão acompanhada · Comentários do Dependabot no #122 e no #123
+
+- **Publicado, com a aprovação do usuário:**
+  - #123 (issuecomment-7672833053): `@dependabot ignore this major version`. O Dependabot fechou o PR e não volta a propor o `@types/node` 26;
+  - #122 (issuecomment-7672832700): `@dependabot rebase`, sem efeito. Às 13h05, antes do comentário, o Dependabot já tinha fechado o #122 e aberto o #127 no lugar, com 6 atualizações (as 5 do #122 mais o `jsdom` 31.1.0).
+- **Recomendação:** merge do #127 com o CI verde, sem sessão do agente (nenhuma atualização é major nem do Better Auth).
+- **Paralelo:** o usuário leva à S66 o passo extra da B6.10 do #124 (entrada anterior).
