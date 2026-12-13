@@ -18,7 +18,7 @@ Leia antes de responder, nesta ordem, e afirme só o que leu:
 
 Fatos que já estão decididos:
 - Nome DG Formação (Discipulando Gerações); identificador `dg-formacao`; repositório público `JeanBauch/dg-formacao` (DP-24).
-- Next.js 16.4 com Cache Components; Drizzle 0.45; Better Auth 1.7; shadcn com Radix; Vercel Hobby, Supabase Free e R2 (ADR-007).
+- Next.js 16 com Cache Components; Drizzle 0.45; Better Auth 1.7 (as versões exatas estão no `package.json` do projeto); shadcn com Radix; Vercel Hobby, Supabase Free e R2 (ADR-007).
 - Fatias de entrega R0 a R5.
 </contexto>
 
