@@ -2999,3 +2999,13 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Pendentes do usuário:** o merge do #130; o registro privado do achado, na própria sessão da S68 antes do `/clear`; a #61, a #78 e a #86.
 - **Próximo:** a S69, #88 (inventário de cotas), com o plano conferido antes da `/ship-ticket`; depois dela, a #126. Com as duas feitas, não sobra ticket de agente desbloqueado: o caminho passa pela #61 e pela #78, que são do usuário.
 
+
+### 13/12/2026 · Sessão acompanhada · Prazo do MVP, ordem do R0 e modelo desta sessão
+
+- **S68 (#77):** o PR #130 foi mergeado (`3577f5c`). O push na `main` rodou o job `docker` verde em 1 min 15 s, em paralelo ao `ci` (4 min 47 s), na execução 49145022928: é o "Dado um push na `main`" do B3.10, conferido pelo `gh`. O relatório da S68 ainda não chegou a esta sessão.
+- **Estimativa:** a sessão acompanhada estimou o MVP completo (R0 a R5) entre 14/02 e 15/03/2027 no ritmo do Pro: cerca de 7,5 pontos da semana por ticket, com as sessões em volta, e a cota semanal como gargalo. O usuário quer o MVP funcionando no fim de janeiro.
+- **Pesquisa de planos** (claude.com/pricing e dois artigos de suporte, 13/12/2026): Max a US$ 100 por mês, com 5x o Pro na janela de 5 h e na semana; Ultra a US$ 200, com 10x na semana e sem janela de 5 h. Os dois só têm cobrança mensal, e os preços não incluem impostos. Sem decisão do usuário.
+- **Decisões do usuário:**
+  - esta sessão continua em Opus, com as conferências e os reviews. A troca de modelo fica dentro dela (subagente Sonnet para leitura mecânica), e não com o `/model` do usuário, que perde o cache do prompt. A regra entrou no `prompt-sessao-acompanhada.md`;
+  - prioridade do R0: primeiro os tickets de fundação e os que as próximas fatias vão usar. Os tickets que esperam uma conta de provedor entram na fila assim que o usuário cria a conta, à frente das funcionalidades. O resto da operação vem depois das funcionalidades e antes do lançamento. A lista de cada grupo está pendente de confirmação do usuário.
+- **S69:** aberta pelo usuário para a #88 (inventário de cotas), já com o plano pronto, antes desta reorganização.

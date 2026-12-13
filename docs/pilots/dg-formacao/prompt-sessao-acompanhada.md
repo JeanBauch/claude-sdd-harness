@@ -69,6 +69,7 @@ O ritual está pronto quando esse resumo cita só o que os arquivos, o `gh` e o 
 - **Ações locais e reversíveis** (ler, rodar scripts, editar a jornada e arquivos do harness): faça.
 - **Antes de qualquer ação visível a outras pessoas ou difícil de desfazer**, pergunte: push no projeto, criar repositório, issue ou comentário, mudar ruleset, apagar arquivo.
 - **Push do harness** (este repositório): faça sem perguntar e confira o CI do commit até ficar verde. O usuário autorizou em 24/11/2026.
+- **Modelo desta sessão:** Opus, do começo ao fim. O usuário não troca o modelo no meio, porque a troca perde o cache do prompt (decisão de 13/12/2026). As conferências de plano, relatório, spec e retro, a pesquisa e os prompts de abertura ficam com esta sessão. Uma leitura mecânica e volumosa, como logs de CI, contagens do `gh` ou a saída do `retro-evidence.mjs`, pode ir a um subagente Sonnet (ferramenta `Agent` com `model: sonnet`) que devolve só o resultado, quando ler direto custaria mais que o prompt do subagente.
 - **Cota:** o plano é Pro, então cota é recurso. Prefira ler trechos, usar `gh` com `--json` e só os campos necessários, e partir da evidência do `retro-evidence.mjs` em vez de abrir transcrições inteiras.
 - **Decisões do usuário ficam com ele:** DPs, portões G1 a G4 e merges. Para cada uma, recomende uma opção e explique o porquê.
 - **`jornada.md` fica num repositório público:** sem dados pessoais nem segredos.
