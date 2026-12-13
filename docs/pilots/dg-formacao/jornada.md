@@ -2960,3 +2960,17 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Fatos conferidos no `main` (`22048a1`):** não há `Dockerfile` nem `.dockerignore`; o `next.config.ts` não tem `output`; o único workflow é o `ci.yml`, com Node 24; os scripts `db:migrate` (`drizzle-kit migrate`) e `db:roles` existem; o `protect-paths` não bloqueia `.github/`.
 - **Pendentes do usuário:** o merge do #129; a #61, a #78 e a #86.
 - **Depois da S68:** a #126 fica antes da #87; a retro da spec B tem na fila o A118 (4 ocorrências), o A127 (2), o A129, o A130, o A132, o A133 e o A134.
+
+### 13/12/2026 · Sessão acompanhada · Plano da S68 (#77) conferido, com pesquisa
+
+- **Decisões do usuário antes da S68:** merge do #129 (`9dd6d54`).
+- **Conferência do plano:** os pontos a a g da entrada anterior estão respondidos. Conferido no `main` (`9dd6d54`):
+  - o `setUpDatabase(database)` existe em `src/test/db/setup.ts` e é o mesmo caminho do E2E (`e2e/database.setup.ts`);
+  - o `setup.ts` importa `./test-database` sem extensão, que o Node não resolve. Os scripts que carregam código do app chamam o `registerSourceHooks` do `scripts/source-hooks.mts` antes de importar;
+  - o teste de workflows (seam 7) reprova o nome `DATABASE_ADMIN_URL` em qualquer valor do workflow (SEG-3: a credencial real nunca chega a um pipeline). O `pnpm test` e o E2E do job `ci` já passam a credencial fictícia do container pelo `setup.ts`, fora do texto do workflow;
+  - o `ci.yml` não tem `workflow_dispatch`, e o ruleset exige só o check `ci`;
+  - a home usa `next/image`, e o `proxy.ts` só cobre `/conta` e `/backoffice`.
+- **Pesquisa:** o exemplo oficial `with-docker` do Next (canary) usa `node:24.13.0-slim` com `corepack enable pnpm`, `ENV NODE_ENV=production`, `HOSTNAME="0.0.0.0"`, `PORT=3000`, cria `.next` com `chown node:node` ("permission for prerender cache") e copia `public`, `.next/standalone` e `.next/static` com `--chown=node:node`, antes do `USER node`. O plano não tinha a posse dos arquivos. O guia de Next.js da documentação do Docker deu 404 nas duas URLs tentadas.
+- **Ajustes pedidos:** posse dos arquivos e `NODE_ENV` como no exemplo; o script segue o padrão do `db-seed.mts` (hooks antes do import); `timeout-minutes` no job novo; a falta do `workflow_dispatch` registrada na ASSUMPTION (a execução do PR faz o papel do seam 8); a execução do push na `main` conferida depois do merge.
+- **SEG-3:** a sessão acompanhada considera que o script respeita a intenção da regra, porque usa só a credencial fictícia do container de serviço, como o `pnpm test`, e não lê `DATABASE_ADMIN_URL` do ambiente.
+- **Sinal:** o plano deixou de fora a posse dos arquivos para o `USER node`, que o exemplo oficial traz. O smoke test (dois `GET`) não pegaria essa falha, que só aparece quando o servidor grava o cache de prerender. Candidato para a retro da spec B: num artefato com receita oficial (Dockerfile, workflow), o plano compara linha a linha com o exemplo do mantenedor.
