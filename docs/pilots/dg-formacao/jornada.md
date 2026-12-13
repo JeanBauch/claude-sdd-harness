@@ -3009,3 +3009,11 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
   - esta sessão continua em Opus, com as conferências e os reviews. A troca de modelo fica dentro dela (subagente Sonnet para leitura mecânica), e não com o `/model` do usuário, que perde o cache do prompt. A regra entrou no `prompt-sessao-acompanhada.md`;
   - prioridade do R0: primeiro os tickets de fundação e os que as próximas fatias vão usar. Os tickets que esperam uma conta de provedor entram na fila assim que o usuário cria a conta, à frente das funcionalidades. O resto da operação vem depois das funcionalidades e antes do lançamento. A lista de cada grupo está pendente de confirmação do usuário.
 - **S69:** aberta pelo usuário para a #88 (inventário de cotas), já com o plano pronto, antes desta reorganização.
+
+### 13/12/2026 · Sessão acompanhada · Milestones da ordem do R0
+
+- **Decisão do usuário:** confirmada a divisão da entrada anterior, com os milestones no GitHub do projeto. Nenhuma label mudou.
+  - **Fundação** (milestone 1): #61, #78, #79, #82, #83 e #88. Um ticket que espera conta de provedor entra na fila quando o usuário cria a conta, à frente das funcionalidades.
+  - **Antes do lançamento** (milestone 2): #80, #81, #84 a #87, #89 a #91 e #126. Vêm depois das funcionalidades e antes do primeiro usuário real. Um deles pode subir se a conta já existir e sobrar folga na semana.
+- **Requisitos:** a seção 10.4 põe a operação na primeira fatia. A mudança é só de ordem: todo o R0 continua no MVP (seção 10.1), e nenhum usuário real entra antes do milestone 2.
+- **Próximo:** a conferência do plano da S69 (#88) e o relatório da S68.
