@@ -3017,3 +3017,4 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
   - **Antes do lançamento** (milestone 2): #80, #81, #84 a #87, #89 a #91 e #126. Vêm depois das funcionalidades e antes do primeiro usuário real. Um deles pode subir se a conta já existir e sobrar folga na semana.
 - **Requisitos:** a seção 10.4 põe a operação na primeira fatia. A mudança é só de ordem: todo o R0 continua no MVP (seção 10.1), e nenhum usuário real entra antes do milestone 2.
 - **Próximo:** a conferência do plano da S69 (#88) e o relatório da S68.
+- **Comentário na #59** (issuecomment-7678151454), publicado com o sim do usuário: a ordem, os dois milestones, o desvio da seção 10.4 e a retro da spec depois do milestone "Antes do lançamento".
