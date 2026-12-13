@@ -2862,3 +2862,17 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Sinais:** A121, 3ª ocorrência, agora com dois casos. O ticket já existe (#125), e a S66 não abre outro.
 - **Estado do Dependabot:** o #127 está CLEAN; o merge é do usuário, e a sessão acompanhada o recomenda.
 - **Próximo:** a tabela da S66 para liberação.
+
+### 13/12/2026 · Sessão acompanhada · Tabela da S66 liberada
+
+- **Conferência:** a tabela cobre os 2 itens da PROPOSTA da #75, a regra e o teste da PROPOSTA da #76, e as 2 ocorrências de "16.4" em `.claude/skills/`. Conferido no `main`:
+  - nenhum `.for('update')` sobrou em `src/` (A1); a trava da limpeza de contas está em SQL, em `deleteUsersWithoutHolderProfile`, com o motivo no comentário do módulo;
+  - os 6 nomes de teste citados existem, com o texto exato;
+  - A2: a B4.13 cita o limite de parâmetros, e o NF-6 da spec A é o número fixo de instruções;
+  - A3: o teste do rate limit compara as instruções e os valores com 2 e com 20 linhas, e o do registro de segurança só as instruções;
+  - o monitor a cada 3 min vem da #87.
+- **Liberada, com ajustes:**
+  - 1: a nota da trava de uma tabela vira subitem de "A parent row that exists…", onde a limpeza de contas já é o exemplo, e não de "Rows that exist", que fica sem exemplo no código. O exemplo cita a função `deleteUsersWithoutHolderProfile`, e não o arquivo (regra do playbook: cite módulo ou função). A ressalva usa a forma da skill: "no code calls it yet";
+  - 3: "a database that fails it" vira "when the database fails the check";
+  - 2, 4, 5, 6 e A1 a A6 como propostos.
+- **Próximo:** a S66 aplica a tabela, confere as citações, abre o PR e responde na #75 e na #76.
