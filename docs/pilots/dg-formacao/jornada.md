@@ -2944,3 +2944,19 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** nenhuma mudança de template. Na jornada: A118, A121, A127, A134, A135 e a linha da S67 na cota.
 - **Pendentes do usuário:** o merge do #129; a #61, a #78 e a #86.
 - **Próximo:** a S68, #77 (imagem Docker standalone), com o plano conferido pela sessão acompanhada antes da `/ship-ticket`. A #126 fica antes da #87.
+
+### 13/12/2026 · Sessão acompanhada · Passagem para a conferência do plano da S68 (#77)
+
+- **Motivo:** o contexto desta sessão acompanhada pesou; o usuário abre uma nova, com o `prompt-sessao-acompanhada.md`, para conferir o plano da S68.
+- **Estado:** a S68 (#77, imagem Docker standalone com smoke test, Sonnet) recebeu o prompt de abertura e vai mostrar o plano antes da `/ship-ticket`. Pré-condição do prompt: o merge do #129 (#125). Fluxo: plano no chat → conferência da sessão acompanhada → ASSUMPTION na #77 com os ajustes → o usuário digita `/ship-ticket 77` na mesma sessão, sem `/clear` (A114).
+- **O que o plano deve responder** (pontos a a g do prompt), com fonte atual para cada fato de ferramenta:
+  - a. onde vale o `output: "standalone"`. Conferido no Context7 (Next.js, `packages/next/src/server/next.ts`): com ele, o `next start` registra o aviso `"next start" does not work with "output: standalone" configuration`. O E2E sobe o servidor com `pnpm start` (`playwright.config.ts`, `webServer`), e o projeto tem guarda de linhas do console nos testes. O plano diz como ficam o E2E, o build da Vercel (#84) e o da imagem, por exemplo com a opção ligada só no build da imagem;
+  - b. o job em paralelo num push na `main`, e como o PR prova o critério antes do merge (`docker build` e `docker run` locais, a Prova da #77);
+  - c. o Postgres 17 de serviço, as migrations antes do smoke test e o papel do banco usado;
+  - d. as variáveis do build e do container (`APP_ENV=ci`, valores fictícios), sem segredo no workflow nem na imagem, e a imagem não publicada;
+  - e. a cópia de `public` e `.next/static` (o `server.js` standalone não as copia; documentação do `output` do Next) e o `.dockerignore` (sem `.env*`, `.git` e `node_modules` do host);
+  - f. o tempo do job novo e o caminho crítico do `ci` (hoje: `pnpm test` 204 s, `pnpm lint` 16 s no PR #129);
+  - g. os nomes públicos novos com o termo do `GLOSSARY.md` (A79).
+- **Fatos conferidos no `main` (`22048a1`):** não há `Dockerfile` nem `.dockerignore`; o `next.config.ts` não tem `output`; o único workflow é o `ci.yml`, com Node 24; os scripts `db:migrate` (`drizzle-kit migrate`) e `db:roles` existem; o `protect-paths` não bloqueia `.github/`.
+- **Pendentes do usuário:** o merge do #129; a #61, a #78 e a #86.
+- **Depois da S68:** a #126 fica antes da #87; a retro da spec B tem na fila o A118 (4 ocorrências), o A127 (2), o A129, o A130, o A132, o A133 e o A134.
