@@ -2915,3 +2915,8 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Ajustes pedidos:** ver o prompt de liberação na resposta desta entrada. Medir primeiro com `import/ignore` mais a correção do alias; o `beforeAll` e os aquecimentos só entram se a medição pedir; um caso novo prova o `import/ignore` na configuração real; o PR traz o tempo do `pnpm lint` antes e depois.
 - **Decisão do usuário:** o `import/ignore` muda a configuração do `pnpm lint` (sem tirar regra). A sessão acompanhada recomenda aceitar, como ASSUMPTION.
 - **Sinal:** a medição da sessão acompanhada achou um ganho de cerca de 9 vezes no lint do repositório, fora do que o ticket mirava. Candidato para a retro da spec B: o plano de um ticket de desempenho mede a ferramenta inteira, e não só o arquivo do sintoma.
+
+### 13/12/2026 · Sessão acompanhada · Decisão do `import/ignore` (#125)
+
+- **Decisão do usuário:** aceito o `settings["import/ignore"] = ["node_modules"]` no `eslint.base.mjs` como ASSUMPTION da #125, pela recomendação da entrada anterior.
+- **Próximo:** a S67 publica o plano com os ajustes na #125, e o usuário digita `/ship-ticket 125` na mesma sessão, sem `/clear`.
