@@ -3157,3 +3157,18 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** nenhuma mudança de template. Na jornada: a linha da S72 na cota e a linha da `ui-design-system` nas avaliações de skill.
 - **Pendentes do usuário:** o merge do #134 e as três decisões da sessão; a #61 e a #78 (contas).
 - **Próximo:** a spec da R1 (F2), lendo a v2.9, a `ui-design-system` e a "Course access", com os itens de "Levar à spec da R1" acima.
+
+### 14/12/2026 · Sessão acompanhada · Prazo do MVP no fim de fevereiro e prompt da S73 (F2 da R1)
+
+- **Decisão do usuário:** o prazo do MVP passa do fim de janeiro para o fim de fevereiro de 2027. A ordem do R0 decidida em 13/12 continua: as contas (#61 e #78) correm em paralelo à R1, a #79, a #82 e a #83 entram intercaladas nos tickets da R1, e o grupo "Antes do lançamento" fica depois da R5.
+- **Prompt da S73 (F2 da R1), com o prazo novo:** acrescenta quatro pontos de detalhe:
+  - as páginas do protótipo como fonte de cada tela, com cada seção rastreada até um RF;
+  - uma tabela de estados por tela (vazio, carregando, erro, "não encontrado", texto longo, 320 px, teclado e tom);
+  - um critério de conferência visual do usuário por capturas em 320, 768 e 1280 px;
+  - uma parada no mapa de histórias para a sessão acompanhada revisar antes da `to-spec`, com a proposta de dividir a R1 em duas specs se passar de 15 tickets.
+- **Recomendações da sessão acompanhada para as decisões do passo 3:**
+  - as telas de autenticação do R0 entram na R1;
+  - cursos fictícios no seed da R1, e os reais na R4;
+  - 320 px na RNF-UX-02;
+  - o axe como critério do ticket que instala o design system.
+- **Cota:** a semana está em 62% e vira na sexta, 18/12. O F3 da R1 fica para depois da virada.
