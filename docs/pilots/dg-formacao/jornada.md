@@ -97,7 +97,7 @@ U3 e U4 se sobrepõem ao item 3 das verificações do R0 (seção 10.4). A spec 
 | data-layer | 4 (`docs/agents/skill-evals/data-layer.json`) | R0.e, depois dos tickets que criam o schema | — |
 | auth-identity | 3 (`docs/agents/skill-evals/auth-identity.json`) | R0.e, depois do ticket da configuração do Better Auth | — |
 | testing-stack | a escrever | Fim do R0 | — |
-| ui-design-system | a escrever | Antes do R1 | — |
+| ui-design-system | 3 (`docs/agents/skill-evals/ui-design-system.json`, S72) | Depois do primeiro ticket da R1 que instala o design system | — |
 | integrations | a escrever | Antes do R2 | — |
 
 ## Levar ao F1
@@ -442,6 +442,7 @@ Uma linha por sessão, copiada do relatório.
 | S69 | F6 + F7 da #88 (PR #131) | Sonnet | não medido → 26% | 47% (fim da S68) → 51%, incluindo a sessão acompanhada (conferência e pesquisa do plano, prazo do MVP e milestones) |
 | S70 | F1, grilling da #2 (PR #132, só documentação) | Opus | não medido → 10% | 51% (fim da S69) → 54%, incluindo a sessão acompanhada (opiniões nas Q10 a Q13, com pesquisa) |
 | S71 | Sincronia `docs/` da v2.9 (PR #133) | Sonnet | não medido → 12% | 54% (fim da S70) → 55%, incluindo a sessão acompanhada (prompt e revisão da tabela) |
+| S72 | Skill `ui-design-system` (PR #134) | Opus | não medido → 61% | 55% (fim da S71) → 62%, incluindo a sessão acompanhada (prompt e revisão da proposta) |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -3117,3 +3118,42 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** nenhuma mudança de template. Na jornada: A141 e a linha da S71 na cota.
 - **Pendentes do usuário:** o merge do #133; a #61 e a #78 (contas).
 - **Próximo:** a skill `ui-design-system` e o F2 da R1 (spec), lendo a v2.9 e citando a "Course access" nos tickets de páginas públicas.
+
+### 14/12/2026 · Sessão 72 · Skill de projeto · antes da R1 · skill `ui-design-system`, PR #134
+
+- **Resumo:** a S72, em Opus, escreveu a skill `ui-design-system` (`SKILL.md` e `TOKENS.md`) e 3 evals, e trouxe o `DESIGN.md` do protótipo para `docs/`, idêntico ao original e listado na `.prettierignore`. Tudo foi num commit (`3b1a630`) no PR #134. O PR também liga a skill ao `implementer.md`, ao `CODING_STANDARDS.md` e ao placar das evals. O que depende de código fica na subseção Unverified, marcado como R1.
+- **Revisão da proposta (passo 4):** a sessão acompanhada recalculou uma amostra dos contrastes (D5, D8, D10, D15, D18, N9 e N12), e os números bateram. Recomendou:
+  - a paleta da prosa do DESIGN.md, que é a das páginas do protótipo;
+  - a classe `dark` por seção;
+  - os valores novos, com o foco afastado do controle (o vermelho encostado no botão vermelho dá 1:1);
+  - a escala de raio padrão;
+  - os componentes em `src/ui/primitives/`;
+  - a integração no mesmo PR;
+  - o TOKENS.md valendo sobre o DESIGN.md quando os dois divergem;
+  - a regra sem blur prevalecendo sobre a dica da `seo`.
+  O usuário aprovou os ajustes.
+- **Três decisões da sessão, além da proposta:**
+  - o foco desenhado com `outline` e uma faixa na cor do fundo, no lugar do `ring-offset`. A sessão acompanhada recomenda aceitar: o `expectLabelsAndVisibleFocus` (E2E) confere o `outline`, e as cores forçadas zeram o `box-shadow`, que é o que o `ring` usa;
+  - o realce `bg-primary` nos itens de menu, select e command, porque o realce do shadcn mede de 1,00:1 a 1,36:1. A sessão acompanhada recomenda aceitar e dá o motivo: a escolha fica num lugar só e se reverte fácil;
+  - sobre foto: moldura com `dark`, pílula `bg-background/70` e ícone de play `text-primary`, com os pares G1 a G4 conferidos.
+- **Portão:** o merge do #134 e as três decisões acima são do usuário. A sessão acompanhada recomenda o merge.
+- **Conferência:**
+  - `DESIGN.md` idêntico ao do protótipo (`cmp` e SHA-256) → ok;
+  - `skill-identifiers.mjs`: 20 antes e 20 depois, nenhuma da skill nova. Uma citação falsa plantada fora de Unverified apareceu na lista, o que prova que o script lê a skill nova → ok;
+  - contrastes dos 50 pares e as 8 classes do TOKENS.md geradas pelo Tailwind 4.3.5, por scripts no scratchpad → ok;
+  - `format:check` verde; PR #134 com `ci`, `docker`, CodeQL e as duas análises verdes, e CLEAN no `3b1a630` → ok;
+  - 8 arquivos no PR: a skill, as evals, o README das evals, o `DESIGN.md`, a `.prettierignore`, o `implementer.md` e o `CODING_STANDARDS.md` → ok, todos dentro dos ajustes aprovados.
+- **Levar à spec da R1 (revisão de lacunas, F3):**
+  - o DESIGN.md não tem cor de erro no dia nem borda de input com 3:1. O TOKENS.md já resolve as duas, e a spec cita a solução;
+  - a `img-src` da ADR-010, sem `data:`, bloqueia o `placeholder="blur"`. A skill proíbe o blur;
+  - a RNF-UX-02 fixa 360 px, e a WCAG 2.1 AA pede reflow a 320 px CSS (1.4.10). O candidato é a RNF-UX-02 passar a 320 px;
+  - o axe da seção 9.1 não está instalado (`@axe-core/playwright`). O candidato é um critério no ticket da R1 que instala o design system;
+  - a decisão adiada desde 26/11: se as telas de autenticação do R0 entram na R1.
+- **Sinais:**
+  - o prompt da S72, escrito pela sessão acompanhada, chamou a RNF-SEG-11 de CSP, quando a CSP é a RNF-SEG-02 com a ADR-010. A sessão corrigiu. É uma ocorrência isolada, sem custo, e por isso não ganhou número;
+  - o `verify-gate` pegou o Prettier na cópia literal, como deve;
+  - a compactação tirou do contexto a tabela de fontes, e a sessão a recuperou da transcrição.
+- **Cota (S72):** 5 h: 61% · semana: 55% → 62%. Faltam 38% até sexta, 18/12. A spec da R1 é o próximo trabalho grande.
+- **Harness:** nenhuma mudança de template. Na jornada: a linha da S72 na cota e a linha da `ui-design-system` nas avaliações de skill.
+- **Pendentes do usuário:** o merge do #134 e as três decisões da sessão; a #61 e a #78 (contas).
+- **Próximo:** a spec da R1 (F2), lendo a v2.9, a `ui-design-system` e a "Course access", com os itens de "Levar à spec da R1" acima.
