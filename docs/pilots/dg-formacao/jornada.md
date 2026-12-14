@@ -3172,3 +3172,49 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
   - 320 px na RNF-UX-02;
   - o axe como critério do ticket que instala o design system.
 - **Cota:** a semana está em 62% e vira na sexta, 18/12. O F3 da R1 fica para depois da virada.
+- **Revisão do passo 4 da S73 (mapa de histórias), pela sessão acompanhada:**
+  - cada item de "Levar à spec B e à R1" e do bloco "Levar à spec da R1" da S72 tem destino;
+  - cada seção das páginas do protótipo tem RF, ou virou pergunta ou desvio;
+  - cada tela tem a linha de estados;
+  - os critérios de tela citam a `ui-design-system`, e os de página pública, a "Course access";
+  - o Lighthouse e o Rich Results ficam presos à #78;
+  - acima de 15 tickets, a divisão em duas specs, com o corte.
+- **Prompt da S73, texto integral (para a sessão acompanhada que revisar os passos 3 a 5):**
+
+```
+Antes de colar (no PC): faça o merge do #134 no GitHub. Depois escolha o Opus e digite /clear (ou abra uma sessão nova). Não precisa do Docker.
+
+Sessão 73 · F2 Spec · Fatia R1 (Vitrine) · spec nova
+Objetivo: escrever e publicar a spec da R1 como issue type:spec, com cada item da R1, cada tela do protótipo e cada pendência que chegou até ela com destino, e "Perguntas em aberto: Nenhuma". O prazo do MVP passou para o fim de fevereiro: prefira detalhe a pressa.
+Leia primeiro: nos requisitos v2.9, a linha da R1 na seção 10.4 e os RFs e RNFs que ela cobre (home, catálogo, página do curso, institucionais, carga por CSV, SEO, CSP pela RNF-SEG-02 e ADR-010, cabeçalhos pela RNF-SEG-11, RPV-15, RNF-UX-01 a 05); as skills ui-design-system (com TOKENS.md) e data-layer (subseção Course access); na jornada do harness (F:/Projetos/IA/docs/pilots/dg-formacao/jornada.md), a seção "Levar à spec B e à R1" e o bloco "Levar à spec da R1" da entrada da Sessão 72; a spec B (#59) só como modelo de formato.
+Passos:
+1. Rode git switch main e git pull --ff-only: pronto quando o git log mostra o merge do #134. Se não mostrar, pare e avise o usuário.
+2. Leia as fontes de tela e de conteúdo, sem instalar nada no projeto:
+   (a) as páginas do protótipo em F:/Projetos/Frontend/ibav-sorocaba/ibav-sorocaba/ (index, cursos, curso, quem-somos, nossa-fe, login, cadastro e perfil, mais a pasta design-reference), só leitura;
+   (b) a planilha F:/Projetos/IA/docs/pilots/dg-formacao/conteudo/dg-formacao-template-conteudo-v0.xlsx (o .xlsx é um zip de XML; extraia no scratchpad).
+   Pronto quando você tem, por página, a lista das seções com o conteúdo de cada uma, e as abas e colunas da planilha.
+3. Monte duas tabelas, sem escrever a spec ainda:
+   (a) Rastreabilidade: cada item da linha da R1 na 10.4, cada item da R1 nas duas fontes da jornada e cada seção de cada página do protótipo, com o destino (história, "Fora de escopo" com o motivo, ou outra fatia). Uma seção do protótipo sem RF, ou um RF sem seção, vira pergunta ou desvio.
+   (b) Estados por tela: para cada tela da R1, uma linha por estado (vazio, carregando, erro, "não encontrado", texto longo, 320 px, teclado, tom dia ou noite), com o comportamento esperado ou o motivo de não se aplicar.
+   Junto, liste as decisões que só o usuário pode tomar. Entre elas, no mínimo:
+   (a) se as telas de autenticação do R0 (cadastro, login, conta, senha, confirmação e equipe) entram na R1 com o design system;
+   (b) se os cursos da R1 são fictícios (seed) e os reais entram na R4, ou se a R1 antecipa uma aprovação mínima;
+   (c) os dois textos sem coluna no modelo (chamada do "Sobre o curso" e "Sobre esta aula"), a duração em minutos contra duration_seconds e o nome do arquivo na planilha;
+   (d) RNF-UX-02 em 360 px contra o reflow em 320 px da WCAG 1.4.10;
+   (e) o axe (@axe-core/playwright) como critério do ticket que instala o design system;
+   (f) os limites do search_misses (tamanho do termo e teto por dia).
+   Pesquise na doc atual, e cite com data, cada fato de versão ou de biblioteca que uma decisão usar. Pergunte em rodadas, como a mattpocock-skills:grilling manda: todas as perguntas já desbloqueadas de uma vez, numeradas, cada uma com a sua recomendação. Pronto quando as duas tabelas estão no chat e cada decisão tem a resposta do usuário.
+4. Proponha o mapa de histórias: cada história com uma frase, os RFs, as telas e uma estimativa de quantos tickets ela vira. Se o total passar de 15 tickets, proponha também a divisão da R1 em duas specs, com o corte. Pronto quando o mapa está no chat e a sessão para e espera. O usuário leva o mapa à sessão acompanhada e cola de volta os ajustes.
+5. O usuário digita /mattpocock-skills:to-spec. A spec segue o formato da #59:
+   - histórias com critérios em Dado / Quando / Então, cada um com seam, comando e executor;
+   - requisitos não funcionais;
+   - Rastreabilidade e Estados por tela (as tabelas do passo 3);
+   - Desvios dos requisitos, para um PR docs/ depois do G2;
+   - fontes com data;
+   - "Perguntas em aberto: Nenhuma".
+   Cada história de tela tem um critério cujo executor é o usuário: a tela confere com a página do protótipo em capturas de 320, 768 e 1280 px, nos tons que ela usa, antes do merge. As conferências que precisam de uma URL publicada (Lighthouse e Rich Results Test) ficam marcadas como dependentes da #78, sem bloquear ticket. Os critérios de páginas públicas citam a subseção Course access da data-layer, e os de tela citam a ui-design-system.
+   Pronto quando a issue está publicada com os labels type:spec e needs-triage, sem ready-for-agent. Escreva o corpo com Write num arquivo do scratchpad e publique com gh issue edit --body-file. Se passar de 65.536 caracteres, crie a issue com um corpo curto e edite logo depois.
+Já decidido e vale aqui: o prazo do MVP é o fim de fevereiro de 2027; as decisões da #2 como estão na v2.9 (a R1 só libera free, e o ramo da liberação é da R4); a ui-design-system e o TOKENS.md, com a paleta da prosa do DESIGN.md e a classe dark por seção; componentes em src/ui/primitives/; CSP sem nonce (ADR-010), sem placeholder="blur"; o grupo "Antes do lançamento" fica depois da R5; a #79, a #82 e a #83 não entram nesta spec (são do milestone Fundação e entram intercaladas nos tickets da R1 quando as contas existirem).
+Fora de escopo: o F3 (lacunas) e o G2, que vêm noutra sessão; os tickets (F5); qualquer código; mudar requisitos ou skills (um desvio vai para a seção Desvios da spec).
+Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
+```
