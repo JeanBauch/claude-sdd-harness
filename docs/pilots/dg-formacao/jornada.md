@@ -3108,12 +3108,12 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
   - PR #133 sem reviews (é documentação), com `ci`, `docker`, CodeQL e as duas análises verdes e `mergeStateStatus` CLEAN → ok;
   - respostas nos tickets: não se aplica, porque a #2 está fechada e a origem de cada item está no corpo do PR → ok.
 - **Lacunas encontradas, fora do PR:**
-  - o job diário mede só o banco em que roda, e a cota do Supabase soma a organização: o staging ficaria fora da conta. O destino é a #89 (relatório diário do Supabase). Como medir (somar os dois bancos ou ler o uso da organização) é decisão do plano da #89, com pesquisa na hora;
+  - o job diário mede só o banco em que roda, e a cota do Supabase soma a organização: o staging ficaria fora da conta. O destino é a #89 (relatório diário do Supabase), comentada com o ok do usuário (issuecomment-7705432935). Como medir (somar os dois bancos ou ler o uso da organização) é decisão do plano da #89, com pesquisa na hora;
   - o papel só de leitura lê o registro de auditoria, que na R4 terá os ids de curso e conta de cada liberação, e a seção 7.2 diz que a lista é lida só pelo admin. Levar à spec da R4 e ao RIPD.
 - **Sinais:**
   - A141 novo (as skills do template já têm conteúdo do projeto);
   - o terceiro atrito do relatório (um ticket que carrega só a `seo` não vê as regras do curso restrito) vai para a spec da R1: os tickets de páginas públicas citam a subseção "Course access" da `data-layer`.
 - **Cota (S71):** 5 h: 12% · semana: 54% → 55%.
 - **Harness:** nenhuma mudança de template. Na jornada: A141 e a linha da S71 na cota.
-- **Pendentes do usuário:** o merge do #133; o comentário da lacuna na #89; a #61 e a #78 (contas).
+- **Pendentes do usuário:** o merge do #133; a #61 e a #78 (contas).
 - **Próximo:** a skill `ui-design-system` e o F2 da R1 (spec), lendo a v2.9 e citando a "Course access" nos tickets de páginas públicas.
