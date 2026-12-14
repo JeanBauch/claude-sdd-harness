@@ -361,6 +361,7 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A138 | O prompt da S69 dava o merge do #130 como feito, e ele estava aberto. O passo 1 (`git pull` com o critério do merge no log) pegou a diferença | relatório da S69 | Aberto, 1 ocorrência, sem custo: o plano é só leitura e o merge veio antes da `/ship-ticket`. Vale desde já: uma pré-condição que depende do usuário entra como passo verificável, e não como fato no cabeçalho do prompt |
 | A139 | O `/relatorio-sessao` digitado pelo usuário chegou à S70 como texto e não abriu a skill. A sessão seguiu o `SKILL.md` direto, a pedido do usuário. É diferente do A9, do A15 e do A43, em que o modelo tentava abrir uma skill que só o usuário abre: aqui foi o próprio usuário. A causa não foi confirmada. A suspeita é o comando ter sido enviado pelo Remote Control | relatório da S70 | Aberto, 1 ocorrência, sem custo: o relatório saiu completo. Se acontecer de novo, anotar de onde o comando foi enviado (PC ou celular) |
 | A140 | O prompt de abertura da S70 pedia uma pergunta por vez, e a `mattpocock-skills:grilling` (1.3.1) pede todas as perguntas já desbloqueadas numa rodada, cada uma com a resposta recomendada. A sessão seguiu o prompt. O mesmo grilling, em rodadas, gastaria menos turnos | relatório da S70; `grilling/SKILL.md` da 1.3.1 | Aberto, 1 ocorrência, custo de turnos a mais em 13 perguntas. Vale desde já: um prompt que usa uma skill não contradiz o método dela |
+| A141 | As skills que vêm do template (`next-architecture` e `seo`) já têm conteúdo só do projeto: a `next-architecture` traz as camadas `infra/` e `jobs/`, o job diário (B4.12) e o heartbeat, da spec B. Duas consequências: o `apply-template --only <skill> --force` apagaria esse conteúdo, e o `skill-identifiers.mjs` pula essas skills, então as citações do projeto nelas não são conferidas. Na S71, a sessão acompanhada tirou a regra do curso restrito dessas skills pela razão certa (a sincronia sobrescreve), mas partiu de uma premissa que já era falsa, a de que elas só têm o texto do template | relatório da S71; diff do `origin/main` do projeto contra `templates/project/.claude/skills/` em 14/12 | Aberto, 1 ocorrência, sem custo ainda. Vale desde já: antes de um `--only --force` numa skill do template, a sessão acompanhada compara o arquivo do projeto com o do template e leva as linhas do projeto ao prompt. Candidato para a retro da spec B: o `skill-identifiers.mjs` confere as linhas de uma skill do template que não estão no template, e o `apply-template` recusa sobrescrever uma skill que tem linhas fora do template |
 
 ## Cota por fase
 
@@ -440,6 +441,7 @@ Uma linha por sessão, copiada do relatório.
 | S68 | F6 + F7 da #77 (PR #130) | Sonnet → Opus (bug de correção no review) | não medido → 83% | 42% (fim da S67) → 47%, incluindo a sessão acompanhada (conferência e pesquisa do plano) |
 | S69 | F6 + F7 da #88 (PR #131) | Sonnet | não medido → 26% | 47% (fim da S68) → 51%, incluindo a sessão acompanhada (conferência e pesquisa do plano, prazo do MVP e milestones) |
 | S70 | F1, grilling da #2 (PR #132, só documentação) | Opus | não medido → 10% | 51% (fim da S69) → 54%, incluindo a sessão acompanhada (opiniões nas Q10 a Q13, com pesquisa) |
+| S71 | Sincronia `docs/` da v2.9 (PR #133) | Sonnet | não medido → 12% | 54% (fim da S70) → 55%, incluindo a sessão acompanhada (prompt e revisão da tabela) |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -3084,3 +3086,34 @@ As mesmas do registro do piloto (`docs/playbook.md`), preenchidas no F8 de cada 
 - **Harness:** nenhuma mudança de template. Na jornada: A139, A140 e a linha da S70 na cota.
 - **Pendentes do usuário:** o merge do #132 e a label da #2; a #61 e a #78 (contas).
 - **Próximo:** a sincronia `docs/` (a nota da `data-layer` de que o catálogo é da R1, a linha da 9.13 e a v2.9 nas skills que citam a política de acesso), depois a skill `ui-design-system` e o F2 da R1, lendo a v2.9.
+
+### 14/12/2026 · Sessão 71 · Sincronia `docs/` · antes da R1 · requisitos v2.9, PR #133
+
+- **Resumo:** a S71, em Sonnet, levou a v2.9 às skills do projeto e corrigiu a linha da 9.13, num commit (`1da2532`) no PR #133:
+  - a `data-layer` ganhou a subseção "Course access" (Unverified), com a política, a regra única, o cache, a recusa, o SEO e as liberações por fatia;
+  - os "R3" da `data-layer` foram conferidos um a um contra a 10.4: o catálogo e o arquivamento foram para a R1, e o `tx.rollback()` ficou sem fatia;
+  - a `auth-identity` (`PROFILES.md` e `STAFF.md`) ganhou o `course:grant`, liberar e revogar entre as ações sensíveis, o diff de auditoria sem dados que identificam a pessoa e a revogação que oculta, além da troca de "restricted course" por "course outside the child scope";
+  - a 9.13 passou a contar o banco por organização, com uma frase na 1.11 e sem versão nova.
+- **Revisão da tabela:** a sessão acompanhada pediu 4 ajustes, e os 4 estão no diff:
+  - c3 e c4 saíram da `next-architecture` e da `seo` e foram para a `data-layer`;
+  - c1 ganhou duas precisões: a checagem de acesso lê só a liberação da conta da sessão, e a página da conta liberada tem `noindex`;
+  - c10 deixa para a spec da R4 decidir onde a regra do diff é aplicada;
+  - b1 ganhou a frase na 1.11.
+- **Portão:** o merge do #133 é do usuário. A sessão acompanhada recomenda o merge.
+- **Conferência (playbook, "Sincronia `docs/`"):**
+  - branch a partir do `main` atualizado (`14d7123..ce7d042`) → ok;
+  - tabela revisada antes do commit → ok;
+  - `skill-identifiers.mjs`: 20 antes e 20 depois, a mesma lista → ok;
+  - `pnpm format:check` verde → ok;
+  - PR #133 sem reviews (é documentação), com `ci`, `docker`, CodeQL e as duas análises verdes e `mergeStateStatus` CLEAN → ok;
+  - respostas nos tickets: não se aplica, porque a #2 está fechada e a origem de cada item está no corpo do PR → ok.
+- **Lacunas encontradas, fora do PR:**
+  - o job diário mede só o banco em que roda, e a cota do Supabase soma a organização: o staging ficaria fora da conta. O destino é a #89 (relatório diário do Supabase). Como medir (somar os dois bancos ou ler o uso da organização) é decisão do plano da #89, com pesquisa na hora;
+  - o papel só de leitura lê o registro de auditoria, que na R4 terá os ids de curso e conta de cada liberação, e a seção 7.2 diz que a lista é lida só pelo admin. Levar à spec da R4 e ao RIPD.
+- **Sinais:**
+  - A141 novo (as skills do template já têm conteúdo do projeto);
+  - o terceiro atrito do relatório (um ticket que carrega só a `seo` não vê as regras do curso restrito) vai para a spec da R1: os tickets de páginas públicas citam a subseção "Course access" da `data-layer`.
+- **Cota (S71):** 5 h: 12% · semana: 54% → 55%.
+- **Harness:** nenhuma mudança de template. Na jornada: A141 e a linha da S71 na cota.
+- **Pendentes do usuário:** o merge do #133; o comentário da lacuna na #89; a #61 e a #78 (contas).
+- **Próximo:** a skill `ui-design-system` e o F2 da R1 (spec), lendo a v2.9 e citando a "Course access" nos tickets de páginas públicas.
