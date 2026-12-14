@@ -3218,3 +3218,56 @@ Já decidido e vale aqui: o prazo do MVP é o fim de fevereiro de 2027; as decis
 Fora de escopo: o F3 (lacunas) e o G2, que vêm noutra sessão; os tickets (F5); qualquer código; mudar requisitos ou skills (um desvio vai para a seção Desvios da spec).
 Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
 ```
+
+### 14/12/2026 · Sessão acompanhada · Revisão do passo 3 da S73 (rastreabilidade, estados e rodada 1)
+
+- **O que a S73 entregou:** as duas tabelas do passo 3 (rastreabilidade em cinco blocos e estados de 13 telas), 23 perguntas com recomendação e 23 suposições, sem escrever a spec. O `main` do projeto está em `ed7f91f`, com o merge do #134, e o passo 1 passou.
+- **Conferência da sessão acompanhada:**
+  - a linha da R1 na 10.4, os itens da R1 em "Levar à spec B e à R1" e o bloco da S72 têm destino → ok;
+  - toda RF das seções 5.3, 5.4, 5.7 e 5.9 tem destino. A A2 cabe na RF-CAT-08 ("paginação ou carregar mais") e não é desvio → ok;
+  - as versões citadas conferem no npm em 14/12: read-excel-file 9.3.28 (MIT), @axe-core/playwright 4.14.1 (MPL-2.0), embla-carousel-react 8.6.0, exceljs 4.4.0, xlsx 0.18.5 e csv-parse 7.0.3. O limite de 1 MB do corpo da Server Action e o status do "não encontrado" (200 com `noindex` depois do shell) conferem na doc que vem no pacote do Next 16.5.1 → ok;
+  - a planilha v0 foi lida no scratchpad: abas, Guia dos campos e capacidade (60 autores, 60 cursos, 800 aulas e 400 materiais; o modelo vazio descomprime para cerca de 3,2 MB).
+- **Lacunas que a S73 não marcou:**
+  1. o JSON-LD da RF-CUR-06 contra a RNF-SEG-12: o guia de JSON-LD do Next usa `dangerouslySetInnerHTML`, que o lint proíbe, e com `'unsafe-inline'` no `script-src` (ADR-010) o escape do `<` é a única barreira. Virou a Q24;
+  2. a skill `seo` pede um 404 real (`notFound()` antes do streaming, mais o teste de exemplo "unknown course returns a real 404") e também 404 para a combinação de filtros sem resultado. A Q20, a Course access e a RF-CAT-08 pedem 200 com `noindex`. O desvio entra na cópia da skill no projeto (A141);
+  3. a Q6 apaga módulos e aulas do rascunho, e a `data-layer` manda arquivar. Além disso, o Leia-me da planilha fala em "todas as equipes", com códigos C01, C02…, e duas equipes trocariam o rascunho uma da outra em silêncio. A proposta é uma pré-visualização antes de gravar;
+  4. os nomes de arquivo: `attachments` exige `storage_key`, `mime` e tamanho, então a R1 só valida e lista os nomes;
+  5. o build vai ler o banco, e a CI não está pronta para isso: o `pnpm build` da CI roda antes de o E2E preparar o banco, e o `docker build` recebe a URL do banco com `localhost`, que dentro do build não é o Postgres do runner;
+  6. a 9.12.2 manda guardar em cache "o resultado de cada combinação", e o termo livre torna as chaves ilimitadas. Fica como pergunta para o F3.
+- **Recomendações da sessão acompanhada (as decisões são do usuário):**
+  - Q1, Q2, Q10, Q12, Q14, Q15, Q18, Q21 e Q23: como a S73 recomendou;
+  - (c) Q4 e Q5: sim. A aula em vídeo sem link fica sem duração guardada, e o relatório avisa. O extrator do ID do YouTube é o mesmo que o backoffice da R4 vai usar. Os nomes de arquivo são só validados e listados;
+  - (f) Q11:
+    - 60 buscas por minuto por IP, porque o Wi-Fi da igreja divide o IP entre a turma inteira;
+    - os dígitos são contados no termo inteiro;
+    - o termo passa pela mesma normalização do `search_text`;
+    - só conta o zero do catálogo inteiro;
+    - o contador é genérico e serve também à escrita de progresso da R2;
+    - se o contador falhar, a busca segue;
+  - ajustes:
+    - Q3: limites medidos e versão exata;
+    - Q6: pré-visualização, a exceção ao arquivamento, e os autores;
+    - Q7: lista de mudanças do modelo v1;
+    - Q8: chave nomeada e registro de segurança;
+    - Q9: o desvio acrescenta o reflow a 320 px e mantém os 360 px, como a `ui-design-system`;
+    - Q13: cabeçalho fixo só a partir de 768 px, com `scroll-padding-top`;
+    - Q16: contato provisório sem endereço pessoal, porque o repositório é público;
+    - Q17: as WebP do Stitch entram só com o direito de uso confirmado;
+    - Q19: a CSP só com as origens que a R1 usa;
+    - Q20 e Q22: os desvios da `seo`;
+  - Q24 nova (exceção única para o componente de JSON-LD);
+  - suposições novas: carrossel sem rolagem automática, favicon a partir do símbolo e "Acesso gratuito" mantido;
+  - estados novos: busca limitada, categoria vazia, "Copiar link" sem área de transferência e arquivo acima de 1 MB.
+
+  O bloco de respostas foi entregue ao usuário para colar na S73.
+- **Sinais (candidatos à retro):**
+  - a skill `seo` do template dá o 404 real como regra geral, sem o caso em que a decisão depende da requisição, que é o da seção 4 dos requisitos e da Course access. Candidato a mudança no template na retro da R1, com o trailer `Retro-Source`;
+  - a `read-excel-file` tem um só mantenedor, que publica também 2 das 4 dependências dela (`unzipper-esm` e `worker-f`), e saiu 6 vezes de 06 a 14/12. O pnpm 12.18 do projeto já espera 1 dia antes de instalar uma versão nova (padrão desde o pnpm 11, não estrito; pnpm.io, "Settings"), e a versão entra exata.
+- **Pendentes do usuário:**
+  - as respostas da rodada 1 e da Q24;
+  - o direito de uso das WebP do Stitch;
+  - os dados reais (endereço, contato e declaração de fé), se já os tiver;
+  - o modelo v1 da planilha, depois do G2;
+  - as três decisões da S72;
+  - a #61 e a #78. Na #61, nada muda: o bucket `public` passa para a R4, e a issue já deixava os buckets `public` e `private` para as fatias que os usam.
+- **Próximo:** a S73 segue para a rodada 2 e o passo 4 (mapa de histórias), que volta para esta sessão.
