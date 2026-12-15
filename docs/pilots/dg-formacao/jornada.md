@@ -3390,3 +3390,36 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
   - a read-excel-file 9.3.27 abre as 7 abas, e a Cursos tem as 28 colunas → ok;
   - aberta no Excel → não conferido por aqui, fica com o usuário.
 - **Pendentes do usuário:** abrir a v2 no Excel e avisar a equipe; colar na S73 os ajustes das specs. As #135 e #136 não mudaram desde a publicação.
+
+### 15/12/2026 · Sessão 73 · F2 Spec · R1 (specs C e D) · #135 e #136, ajustes aplicados
+
+- **Resumo:** a S73 aplicou nas duas specs os ajustes da sessão acompanhada e os estados da C6, e corrigiu a #79. Nenhum commit no projeto (`main` em `ed7f91f`).
+- **Conferência, pelo diff das issues contra a versão revisada antes:**
+  - #135: C3.8 com as três exceções e a reprovação pelo conteúdo da página; C6.7 com os estados tela por tela; C6.8 com as capturas; nota 10 do HSTS → ok;
+  - #136: D2.19, divisão da D4, D3.7 com os 2 segundos, nota 10 das 60 buscas → ok;
+  - #79: o seed saiu da B3.5, com o comentário do motivo (issuecomment-7739232773) → ok;
+  - labels e `main` sem mudança → ok.
+- **Escolhas da S73, recomendadas pela sessão acompanhada:** o link "Onde Estamos" só no ticket 7; as falhas gerais e o envio em andamento capturados só em "Entrar"; abrir um endereço que já traz o termo não conta como busca sem resultado.
+- **Ficou para as próximas sessões:** a #135 ainda não cita a #137 (entra na S74), e a #136 ainda fala da planilha v1 e não da v2 (entra no F3 da D). As colunas são as mesmas, então nenhum critério muda.
+- **A #59 fica como está:** a frase do seed na B3.5 dela é a origem, e o comentário na #79 diz que vale o corpo do ticket.
+- **Cota (S73):** não medida.
+- **Próximo:** S74, F3 da #135, depois da virada da cota (18/12). Prompt:
+
+```
+Antes de colar (no PC): espere a cota da semana virar (sexta, 18/12, 12:59). Escolha o Opus e digite /clear, ou abra uma sessão nova. Não precisa do Docker.
+
+Sessão 74 · F3 Lacunas + G2 · Fatia R1 (Vitrine) · spec C, #135
+Objetivo: achar o que um agente teria de adivinhar ao implementar a #135, fechar cada ponto com o usuário e deixar a spec pronta para o G2.
+Leia primeiro: a #135 inteira (gh issue view 135 --json body,comments; o --comments sem terminal volta vazio); as skills ui-design-system (com o TOKENS.md), seo e next-architecture; a ADR-010. Da #136, só "Dependências e ordem" e "Desvios dos requisitos".
+Passos:
+1. Rode git switch main e git pull --ff-only: pronto quando o git status estiver limpo e sincronizado.
+2. Lance um subagente general-purpose NOVO (não um fork), somente leitura, para criticar a #135. Ele lê a issue, o GLOSSARY.md, docs/adr/ e o código atual, e procura: termos vagos ou em conflito com o glossário; atores, estados e erros que faltam; casos de borda e concorrência; critérios que não dá para testar; para cada critério, que interface pública do seam mostra o comportamento; requisitos não funcionais ausentes; capacidade e cotas (o que cresce sem limite, quem controla o volume e qual cota consome); conflitos com ADRs e com o código do R0; escopo que vazou entre a C e a D; a ordem dos 13 tickets (algum critério depende do que só nasce num ticket posterior?); e as decisões que um LLM teria de inferir sozinho. Formato: perguntas numeradas, cada uma com uma resposta recomendada, até 400 palavras, sem estilo nem redação. Pronto quando a lista voltar.
+3. Confira cada pergunta no código e na documentação atual antes de repassá-la, e descarte a que já tem resposta. Trate também as 10 notas "Para o F3" da #135. Cada nota termina com um destes destinos: fechada com fonte, pergunta para o usuário, ou conferência com dono, isto é, o ticket que a prova e o que fazer se ela falhar. Pronto quando nenhuma nota ficar sem destino.
+4. Poste numa rodada só as perguntas que sobraram, cada uma com a resposta recomendada, o motivo e a fonte, mais a tabela de destino das 10 notas. Pare. O usuário leva à sessão acompanhada e volta com as respostas.
+5. Com as respostas, escreva o corpo novo num arquivo fora do repositório e mostre o diff contra o publicado. Junte dois acertos pequenos: em "Fora de escopo", o visual dos e-mails é a #137; e, se uma resposta mudar um desvio, a linha dele muda também. Pare para a revisão do diff.
+6. Com o diff aprovado, publique por gh issue edit e confira que o publicado é igual ao arquivo, ignorando a quebra de linha final. Pronto quando a comparação passar e "Perguntas em aberto" disser "Nenhuma".
+7. G2: pergunte ao usuário se a spec está aprovada. Só com o sim dele, troque needs-triage por ready-for-agent na #135.
+Já decidido e vale aqui: a divisão da R1 em C e D e a ordem dos tickets da C, salvo erro de dependência; 320 px como largura mínima; cabeçalho em noite fixa, com a troca de tom só nas páginas com hero noturno; CSP sem nonce e sem YouTube; indexação fechada até o lançamento; textos, contato e endereço provisórios; fotos do protótipo com direito de uso; visual dos e-mails fora da R1 (#137). Os requisitos são base, não verdade absoluta: aponte conflito quando achar, com fonte.
+Fora de escopo: código; a #136, cujo F3 roda com o código da C já na main; o PR de docs/ com os desvios, que é a próxima sessão; criar tickets.
+Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
+```
