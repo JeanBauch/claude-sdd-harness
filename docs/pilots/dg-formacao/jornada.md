@@ -199,7 +199,7 @@ Saiu da análise de registros, auditoria e cotas gratuitas que a sessão acompan
 - **"Não encontrado" decidido pela requisição (S25, A4.7):** com Cache Components, todo 404 de página da seção 4 decidido pela sessão ou pela posse (curso em rascunho, perfil de outra conta, curso de outro instrutor no backoffice) responde 200 com a página de não encontrado e o noindex. O teste segue o do #19: compara com um endereço inexistente e confere que nada do recurso aparece na resposta bruta, com o shell e o payload RSC. Route Handlers e Server Actions mantêm o status e o resultado da seção 4. Desde 01/12, vale também para o 403 de página decidido pelo papel (achado 24 do #24, decisão do usuário).
 - **Página de não encontrado em pt-BR (RF-INS-07):** hoje o "não encontrado" é o padrão do Next, em inglês ("404: This page could not be found."). Ela entra com a camada visual da R1, por decisão do usuário em 29/11; o E2E do #19 compara com o endereço inexistente e continua valendo.
 - **Navegação do backoffice (#24, item 4 de issuecomment-7314105390):** a tela do convite só abre pelo endereço, e a página inicial do backoffice tem só o título e "Sair". A navegação do backoffice entra com o design system da R1.
-- **Carga por CSV e template de conteúdo (sessão acompanhada de 09/12/2026):** a equipe de conteúdo já preenche `conteudo/dg-formacao-template-conteudo-v0.xlsx` (nesta pasta). A spec da R1 parte das abas dele para definir o CSV e decide:
+- **Carga por CSV e template de conteúdo (sessão acompanhada de 09/12/2026):** a equipe de conteúdo já preenche o modelo, que está nesta pasta. Desde 15/12/2026 vale a versão 1, `conteudo/dg-formacao-template-conteudo-v1.xlsx`. Ela acrescenta a coluna "Acesso" ("Livre" ou "Só com liberação"), a última da aba Cursos, e a sigla da equipe no código do curso (CAS01). Quem já preenche a versão 0 pode continuar nela: sem a coluna, o curso entra como livre. A spec da R1 parte das abas do modelo para definir a carga e decide:
   - **Publicação dos cursos importados:** a R1 traz o catálogo, que só mostra cursos publicados, e o importador, que cria rascunhos (RF-ADM-08); a aprovação, os autores e o envio de capas e PDFs estão na R4 (seção 10.4). Ou a R1 usa cursos fictícios e os reais são publicados na R4 (preferência da sessão acompanhada), ou a R1 antecipa uma aprovação mínima, os autores e as capas.
   - **Dois textos sem coluna no modelo v3 (seção 9.5):** a chamada da seção "Sobre o curso" (RF-CUR-03) e o texto "Sobre esta aula" do protótipo, porque `lessons` só tem `summary`, usado no resumo curto do currículo (RF-CUR-04).
   - **Duração:** o template pede minutos inteiros, e o modelo guarda `videos.duration_seconds`.
@@ -3271,3 +3271,31 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
   - as três decisões da S72;
   - a #61 e a #78. Na #61, nada muda: o bucket `public` passa para a R4, e a issue já deixava os buckets `public` e `private` para as fatias que os usam.
 - **Próximo:** a S73 segue para a rodada 2 e o passo 4 (mapa de histórias), que volta para esta sessão.
+
+### 15/12/2026 · Sessão acompanhada · Decisões do usuário na rodada 1 da S73 e modelo de conteúdo v1
+
+- **Decisão do usuário:** as respostas recomendadas na entrada anterior valem, inclusive a Q24 (uma exceção só para o componente de JSON-LD), com seis mudanças:
+  - **Q7:** o modelo da planilha é atualizado aqui, e não pelo usuário depois do G2. A entrada anterior dizia que ele dependia do usuário, e a S73, que ele morava fora do repositório: ele está em `conteudo/`.
+  - **Q9:** 320 px passa a ser a largura mínima da RNF-UX-02, no lugar dos 360 px. Regra geral: toda adaptação por uma diretriz, como a WCAG, cumpre o padrão sem distorcer o layout esperado.
+  - **Q13:** o cabeçalho acompanha as seções, como no protótipo: noite sobre a primeira seção, dia nas seguintes. As telas de exceção continuam, com o mecanismo refeito para a arquitetura do projeto.
+  - **Q16:** contato provisório e não pessoal. O usuário troca os dados com a equipe interna antes do lançamento.
+  - **Q17:** as imagens do protótipo têm direito de uso, e nenhuma capa nova é gerada. As reais entram com os cursos.
+  - **Q19:** o trailer vai inteiro para a R2 e reaproveita o player da aula. Na R1, a página do curso mostra só a capa.
+- **O cabeçalho no protótipo (lido em `src/scripts/header.js`, `vite/html-partials.js` e nas 9 páginas):**
+  - na home, ele troca quando o hero sai da tela; nas outras páginas, depois de 80 px de rolagem;
+  - `assistir.html` e `perfil.html` usam a variante `static`, sempre noite;
+  - só `cursos.html` começa com uma seção clara. O bloco de respostas segue o protótipo, e o usuário confirma.
+- **Direção dada à S73 para o cabeçalho:**
+  - uma regra só de troca, o fim da primeira seção, no lugar das duas do protótipo;
+  - a variante (adaptável ou sempre noite) declarada pelo layout do grupo de rotas, sem lista de endereços;
+  - a primeira seção marcada por um componente, e não por um id;
+  - `IntersectionObserver` com `rootMargin` negativo. As consultas CSS `scroll-state` ficam de fora, porque faltam no Firefox e no Safari (caniuse, 15/12/2026) e a RNF-UX-02 pede os dois;
+  - a técnica C34 da W3C (consultiva) para soltar o cabeçalho só em janelas muito baixas, como no zoom de 400%.
+- **Feito:** `conteudo/dg-formacao-template-conteudo-v1.xlsx`, com a coluna Acesso e a lista dela, o Leia-me, o Guia dos campos, as notas dos cabeçalhos e o código com a sigla da equipe. A versão 0 fica como estava.
+- **Conferência:**
+  - a read-excel-file 9.3.27 abriu as 7 abas, com 28 colunas em Cursos e "Acesso" na última → ok;
+  - as abas Aulas e Materiais têm o mesmo XML da versão 0, e a fórmula da Situação não mudou → ok;
+  - não foi aberta no Excel, no LibreOffice nem no Google Sheets → falta, e é do usuário, antes de publicar para as equipes.
+- **Levar à spec da R2:** o trailer usa a mesma fachada e o mesmo `VideoPlayer` da aula, no lugar da capa, sem diálogo, sem um segundo player e sem progresso. As origens do YouTube entram na CSP com o player.
+- **Pendentes do usuário:** abrir e publicar o modelo v1; confirmar o tom da primeira seção do catálogo; as três decisões da S72; a #61 e a #78.
+- **Próximo:** a S73 recebe o bloco de respostas e segue para o passo 4 (mapa de histórias), que volta para esta sessão.
