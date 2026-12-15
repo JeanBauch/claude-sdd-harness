@@ -3341,3 +3341,28 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
 - **Ritmo, para o prazo:** 40 PRs `feat/` e `fix/` entraram no `main` entre 23/11 e 13/12, cerca de 2 por dia. Nesse ritmo, 27 tickets pedem umas duas semanas, fora F3 a F5, o PR de `docs/` e as festas.
 - **Sinal:** o ajuste 1 nasceu de uma resposta desta sessão, que recusou o seed no staging sem separar a taxonomia dos cursos fictícios. Uma ocorrência, sem custo: o mapa ainda não virou spec.
 - **Próximo:** o usuário cola o bloco na S73 e digita `/mattpocock-skills:to-spec` para a C.
+
+### 15/12/2026 · Sessão acompanhada · Revisão das specs da R1 (#135 e #136), publicadas pela S73
+
+- **Resultado da S73:** as duas specs publicadas, com `type:spec` e `needs-triage`: a C na #135 (13 tickets) e a D na #136 (102 critérios, 14 tickets). "Perguntas em aberto: Nenhuma" nas duas. Nada mudou no repositório do projeto.
+- **Conferência, com as duas lidas inteiras:**
+  - os 11 ajustes do passo 4 e os das suposições A27, A28 e A30 estão nos critérios → ok;
+  - 102 critérios na D, e as contas do teto diário (201 linhas por dia, 36.180 em 180 dias) → ok;
+  - os limites de texto da D7.4 contra o guia da planilha v1 → iguais;
+  - ordem dos tickets contra o teste de links internos → **três ajustes**, abaixo.
+- **Ajustes devolvidos, pendentes do usuário:**
+  1. #135, C3.8: o primeiro ticket do cabeçalho já liga Quem Somos e Nossa Fé, que só nascem nos tickets 6 e 8, e a lista de exceções só tem o catálogo. O teste falharia no ticket 5. A lista começa com as três páginas, e cada ticket apaga a sua;
+  2. #135, C3.8: o teste só reprova 404, mas curso e categoria inexistentes respondem 200. Ele passa a reprovar a página de não encontrado, seja qual for o status;
+  3. #136, D2.19: a lista de exceções fica vazia no ticket 4, e os cards levam à página do curso, que só nasce no 7. A exceção passa a ser a página do curso, até esse ticket;
+  4. #136, D4: os critérios de acesso e de não encontrado (D4.12 a D4.14 e D4.17) vão para o ticket que cria a página do curso, e não para o seguinte;
+  5. #136, D3.7: com a pausa de 300 ms na digitação, cada pedaço de palavra sem resultado viraria uma linha e gastaria o teto de 200 termos. Só conta o termo em que a pessoa parou;
+  6. #136, nota do F3: conferir o limite de 60 buscas por minuto por IP, porque cada pausa conta e a turma divide o Wi-Fi;
+  7. #135, nota do F3: o HSTS de 2 anos com `includeSubDomains` (RNF-SEG-11) vale para todos os subdomínios do endereço da produção. Conferir antes de a produção usar um domínio da igreja;
+  8. #79: o workflow de recriar o staging roda o seed, que só aceita o local e a CI. O passo sai do texto antes de alguém pegar o ticket.
+- **Recomendação para as 8 escolhas da S73:** aceitar todas. Os destinos das trilhas são provisórios e mudam na configuração.
+- **Modelo da planilha:** a D pede três textos novos e nenhuma coluna nova: texto acima do limite é recusado, as marcas de negrito, itálico e link valem em alguns campos, e WebP é aceito. Quem altera é a sessão acompanhada, depois do aceite do usuário e antes de o modelo ir para as equipes.
+- **Levar à spec da R2:** nenhum RF cita o "Sobre esta aula"; o contador genérico serve à escrita de progresso; o passo da popularidade entra no job diário e invalida a tag `popular`; as origens do YouTube e das URLs assinadas do R2 entram na CSP.
+- **Levar à spec da R4:** a data da primeira publicação nunca é apagada; os totais são calculados na aprovação; o nível entra na conferência do envio para a revisão; o bucket `public` e o subdomínio de mídia entram com o envio de imagens.
+- **Sem fatia:** os eventos de visualização da seção 8.4.
+- **Ordem daqui em diante:** ajustes nas duas issues → F3 da C (depois da virada da cota, 18/12) → G2 da C → PR de `docs/` com os desvios → F5 e tickets da C → F3 da D, com o código da C no `main`.
+- **Pendentes do usuário:** o aceite das 8 escolhas e do bloco; as contas (#61 e #78); as três decisões da S72; abrir o modelo v1 e as issues do grupo "Antes do lançamento".
