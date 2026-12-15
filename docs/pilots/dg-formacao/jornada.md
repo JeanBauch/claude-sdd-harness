@@ -199,7 +199,7 @@ Saiu da análise de registros, auditoria e cotas gratuitas que a sessão acompan
 - **"Não encontrado" decidido pela requisição (S25, A4.7):** com Cache Components, todo 404 de página da seção 4 decidido pela sessão ou pela posse (curso em rascunho, perfil de outra conta, curso de outro instrutor no backoffice) responde 200 com a página de não encontrado e o noindex. O teste segue o do #19: compara com um endereço inexistente e confere que nada do recurso aparece na resposta bruta, com o shell e o payload RSC. Route Handlers e Server Actions mantêm o status e o resultado da seção 4. Desde 01/12, vale também para o 403 de página decidido pelo papel (achado 24 do #24, decisão do usuário).
 - **Página de não encontrado em pt-BR (RF-INS-07):** hoje o "não encontrado" é o padrão do Next, em inglês ("404: This page could not be found."). Ela entra com a camada visual da R1, por decisão do usuário em 29/11; o E2E do #19 compara com o endereço inexistente e continua valendo.
 - **Navegação do backoffice (#24, item 4 de issuecomment-7314105390):** a tela do convite só abre pelo endereço, e a página inicial do backoffice tem só o título e "Sair". A navegação do backoffice entra com o design system da R1.
-- **Carga por CSV e template de conteúdo (sessão acompanhada de 09/12/2026):** a equipe de conteúdo já preenche o modelo, que está nesta pasta. Desde 15/12/2026 vale a versão 1, `conteudo/dg-formacao-template-conteudo-v1.xlsx`. Ela acrescenta a coluna "Acesso" ("Livre" ou "Só com liberação"), a última da aba Cursos, e a sigla da equipe no código do curso (CAS01). Quem já preenche a versão 0 pode continuar nela: sem a coluna, o curso entra como livre. A spec da R1 parte das abas do modelo para definir a carga e decide:
+- **Carga por CSV e template de conteúdo (sessão acompanhada de 09/12/2026):** a equipe de conteúdo já preenche o modelo, que está nesta pasta. Desde 15/12/2026 vale a versão 1, `conteudo/dg-formacao-template-conteudo-v1.xlsx`. Ela acrescenta a coluna "Acesso" ("Livre" ou "Só com liberação"), a última da aba Cursos, e a sigla da equipe no código do curso (CAS01). Quem já preenche a versão 0 pode continuar nela: sem a coluna, o curso entra como livre. A versão 2, `conteudo/dg-formacao-template-conteudo-v2.xlsx`, do mesmo dia, só muda orientações: as colunas são as da versão 1, e quem preenche a 1 também continua nela. A spec da R1 parte das abas do modelo para definir a carga e decide:
   - **Publicação dos cursos importados:** a R1 traz o catálogo, que só mostra cursos publicados, e o importador, que cria rascunhos (RF-ADM-08); a aprovação, os autores e o envio de capas e PDFs estão na R4 (seção 10.4). Ou a R1 usa cursos fictícios e os reais são publicados na R4 (preferência da sessão acompanhada), ou a R1 antecipa uma aprovação mínima, os autores e as capas.
   - **Dois textos sem coluna no modelo v3 (seção 9.5):** a chamada da seção "Sobre o curso" (RF-CUR-03) e o texto "Sobre esta aula" do protótipo, porque `lessons` só tem `summary`, usado no resumo curto do currículo (RF-CUR-04).
   - **Duração:** o template pede minutos inteiros, e o modelo guarda `videos.duration_seconds`.
@@ -210,7 +210,7 @@ Saiu da análise de registros, auditoria e cotas gratuitas que a sessão acompan
 ## Levar à R5
 
 - **Hobby ou Pro no lançamento (F3 da spec B, S40):** ao exceder um limite, a Vercel pode pausar o time Hobby inteiro, com `503 DEPLOYMENT_PAUSED` em todos os deploys e sem volta automática; a saída documentada é transferir os projetos para um time Pro (#59: B5.1, Segurança e Notas; fontes [F43] e [F44] de 05/12/2026). Isso muda o risco aceito na DP-25. Decidir no plano de lançamento, junto dos runbooks de upgrade da RNF-CAP-06: manter o Hobby com o risco escrito, ou ir para o Pro no lançamento.
-- **Visual dos e-mails (decisão do usuário, 15/12/2026), para uma issue no milestone "Antes do lançamento":** os quatro e-mails do R0 (confirmação, redefinição de senha, convite e aviso de bloqueio) são texto puro, e a interface `mailer` só aceita assunto e texto. O candidato é um modelo HTML único, com a marca, as cores do TOKENS.md e um botão, sem imagem nem script de terceiros, e com a versão em texto mantida. Vem depois da #83 (e-mail real) e da C1 (tokens), e vale também para os e-mails que as próximas fatias criarem. A issue ainda não existe.
+- **Visual dos e-mails (decisão do usuário, 15/12/2026), para uma issue no milestone "Antes do lançamento":** os quatro e-mails do R0 (confirmação, redefinição de senha, convite e aviso de bloqueio) são texto puro, e a interface `mailer` só aceita assunto e texto. O candidato é um modelo HTML único, com a marca, as cores do TOKENS.md e um botão, sem imagem nem script de terceiros, e com a versão em texto mantida. Vem depois da #83 (e-mail real) e da C1 (tokens), e vale também para os e-mails que as próximas fatias criarem. Issue: #137 (`needs-triage`).
 
 ## Atritos do harness
 
@@ -3376,3 +3376,17 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
   - nenhuma spec trata do visual dos e-mails.
 - **Decisão do usuário:** o visual dos e-mails fica para antes do lançamento, fora da R1. O item está em "Levar à R5".
 - **Pendentes do usuário:** colar na S73 os dois blocos de hoje (a revisão das specs e os estados da C6) e autorizar a issue dos e-mails.
+
+### 15/12/2026 · Sessão acompanhada · Modelo de conteúdo v2 e issue dos e-mails
+
+- **Issue #137, "Visual dos e-mails"**, criada com a autorização do usuário: `type:ticket`, `needs-triage`, milestone "Antes do lançamento". Depende da #83 e do ticket dos tokens da #135.
+- **Modelo v2 da planilha:** a v1 já foi para a equipe, então ela fica intocada, e os textos novos saem na v2. Mudam só orientações:
+  - texto acima do tamanho máximo é recusado, e não mais "encurte, se puder";
+  - as marcas de negrito, itálico e link em Descrição, Apresentação e "Vai aprender";
+  - WebP aceito em capa, miniatura e foto;
+  - "Tamanho ideal" vira "Tamanho máximo" no Guia dos campos, e a orientação a quem começou a versão 0 passa a citar a 1.
+- **Conferência da v2:**
+  - só dois arquivos internos diferem da v1, os textos e a altura de duas linhas da aba Leia-me; abas de preenchimento, fórmulas e listas são idênticas → ok;
+  - a read-excel-file 9.3.27 abre as 7 abas, e a Cursos tem as 28 colunas → ok;
+  - aberta no Excel → não conferido por aqui, fica com o usuário.
+- **Pendentes do usuário:** abrir a v2 no Excel e avisar a equipe; colar na S73 os ajustes das specs. As #135 e #136 não mudaram desde a publicação.
