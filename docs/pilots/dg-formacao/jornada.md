@@ -3434,3 +3434,10 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
   3. S76, F5 da C, em Opus: a S42 gastou 3 pontos;
   4. com o que sobrar, o primeiro ticket da C: de 2 a 8 pontos num ticket comum. O plano pode ficar antes da virada e a implementação depois, como na S58.
 - **Antes do passo 4:** o aceite do usuário para as três decisões da S72, porque o ticket 1 da C as põe no código.
+
+### 15/12/2026 · Sessão acompanhada · Decisões da S72 aceitas
+
+- **Decisão do usuário:** aceitas as três decisões que a S72 tomou além da proposta, como estão na `ui-design-system` e no TOKENS.md: o contorno do foco, o realce `bg-primary` nos itens de menu, select e command, e os elementos sobre foto em tom noturno.
+- **Efeito:** nada muda na skill nem nas specs, que já partem delas. O primeiro ticket da C fica sem decisão pendente.
+- **Pendentes do usuário:** as contas (#61 e #78), em paralelo; abrir a planilha v2 no Excel e avisar a equipe.
+- **Próximo:** S74, F3 da #135, com o prompt da entrada da S73.
