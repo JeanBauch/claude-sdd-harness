@@ -446,6 +446,7 @@ Uma linha por sessão, copiada do relatório.
 | S72 | Skill `ui-design-system` (PR #134) | Opus | não medido → 61% | 55% (fim da S71) → 62%, incluindo a sessão acompanhada (prompt e revisão da proposta) |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
+| S73 | F2 da R1, specs C e D (#135 e #136) | Opus | não medido | 62% (fim da S72) → 79%, incluindo a sessão acompanhada (revisão dos passos 3 e 4, das duas specs e os modelos v1 e v2 da planilha) |
 
 ## Métricas por spec
 
@@ -3402,11 +3403,11 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
 - **Escolhas da S73, recomendadas pela sessão acompanhada:** o link "Onde Estamos" só no ticket 7; as falhas gerais e o envio em andamento capturados só em "Entrar"; abrir um endereço que já traz o termo não conta como busca sem resultado.
 - **Ficou para as próximas sessões:** a #135 ainda não cita a #137 (entra na S74), e a #136 ainda fala da planilha v1 e não da v2 (entra no F3 da D). As colunas são as mesmas, então nenhum critério muda.
 - **A #59 fica como está:** a frase do seed na B3.5 dela é a origem, e o comentário na #79 diz que vale o corpo do ticket.
-- **Cota (S73):** não medida.
-- **Próximo:** S74, F3 da #135, depois da virada da cota (18/12). Prompt:
+- **Cota (S73):** semana em 79%, informada pelo usuário.
+- **Próximo:** S74, F3 da #135. Prompt:
 
 ```
-Antes de colar (no PC): espere a cota da semana virar (sexta, 18/12, 12:59). Escolha o Opus e digite /clear, ou abra uma sessão nova. Não precisa do Docker.
+Antes de colar (no PC): escolha o Opus e digite /clear, ou abra uma sessão nova. Não precisa do Docker.
 
 Sessão 74 · F3 Lacunas + G2 · Fatia R1 (Vitrine) · spec C, #135
 Objetivo: achar o que um agente teria de adivinhar ao implementar a #135, fechar cada ponto com o usuário e deixar a spec pronta para o G2.
@@ -3423,3 +3424,13 @@ Já decidido e vale aqui: a divisão da R1 em C e D e a ordem dos tickets da C, 
 Fora de escopo: código; a #136, cujo F3 roda com o código da C já na main; o PR de docs/ com os desvios, que é a próxima sessão; criar tickets.
 Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
 ```
+
+### 15/12/2026 · Sessão acompanhada · Uso dos 21% que restam da semana
+
+- **Decisão do usuário:** não esperar a virada de 18/12. Com o prazo no fim de fevereiro, a cota que sobra na semana é usada. Isso troca a ordem anterior, que deixava o F3 da C para depois da virada. O usuário cuida das contas (#61 e #78) em paralelo.
+- **Ordem até sexta, 18/12, às 12:59, com o custo das fases iguais da spec B:**
+  1. S74, F3 + G2 da #135, em Opus: a S40 gastou 4 pontos;
+  2. S75, PR de `docs/` com os desvios da C e da D, em Sonnet: de 1 a 5 pontos (S35, S41, S54 e S71);
+  3. S76, F5 da C, em Opus: a S42 gastou 3 pontos;
+  4. com o que sobrar, o primeiro ticket da C: de 2 a 8 pontos num ticket comum. O plano pode ficar antes da virada e a implementação depois, como na S58.
+- **Antes do passo 4:** o aceite do usuário para as três decisões da S72, porque o ticket 1 da C as põe no código.
