@@ -444,9 +444,9 @@ Uma linha por sessão, copiada do relatório.
 | S70 | F1, grilling da #2 (PR #132, só documentação) | Opus | não medido → 10% | 51% (fim da S69) → 54%, incluindo a sessão acompanhada (opiniões nas Q10 a Q13, com pesquisa) |
 | S71 | Sincronia `docs/` da v2.9 (PR #133) | Sonnet | não medido → 12% | 54% (fim da S70) → 55%, incluindo a sessão acompanhada (prompt e revisão da tabela) |
 | S72 | Skill `ui-design-system` (PR #134) | Opus | não medido → 61% | 55% (fim da S71) → 62%, incluindo a sessão acompanhada (prompt e revisão da proposta) |
+| S73 | F2 da R1, specs C e D (#135 e #136) | Opus | não medido | 62% (fim da S72) → 79%, incluindo a sessão acompanhada (revisão dos passos 3 e 4, das duas specs e os modelos v1 e v2 da planilha) |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
-| S73 | F2 da R1, specs C e D (#135 e #136) | Opus | não medido | 62% (fim da S72) → 79%, incluindo a sessão acompanhada (revisão dos passos 3 e 4, das duas specs e os modelos v1 e v2 da planilha) |
 
 ## Métricas por spec
 
