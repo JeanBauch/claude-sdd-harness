@@ -3299,3 +3299,15 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
 - **Levar à spec da R2:** o trailer usa a mesma fachada e o mesmo `VideoPlayer` da aula, no lugar da capa, sem diálogo, sem um segundo player e sem progresso. As origens do YouTube entram na CSP com o player.
 - **Pendentes do usuário:** abrir e publicar o modelo v1; confirmar o tom da primeira seção do catálogo; as três decisões da S72; a #61 e a #78.
 - **Próximo:** a S73 recebe o bloco de respostas e segue para o passo 4 (mapa de histórias), que volta para esta sessão.
+
+### 15/12/2026 · Sessão acompanhada · Correção da Q13: quais telas trocam a cor do cabeçalho
+
+- **Decisão do usuário:** a troca de cor não é a regra do sistema. Ela vale para as telas que abrem com um hero noturno e seguem em seções claras, como as do primeiro nível da navegação. As outras têm o cabeçalho de cor fixa. O catálogo começa claro e fica entre as de cor fixa, embora no protótipo ele troque depois de 80 px.
+- **Conferência no protótipo:** a tela toda noturna em que se assiste à aula é a `assistir.html`. A `curso.html` é a página do curso, com hero noturno e corpo claro (`#f8fafc`), e troca a cor.
+- **Direção dada à S73, no lugar da registrada na entrada anterior:**
+  - o padrão é o cabeçalho fixo em noite, e a página adota a troca ao usar o componente de hero noturno. Não há variante por grupo de rotas nem lista de telas;
+  - trocam: home, Quem Somos, Nossa Fé e página do curso;
+  - cor fixa na R1: catálogo e categorias, Termos, Privacidade, não encontrado, erro, manutenção, telas de autenticação, conta e backoffice. Depois, a aula (R2) e o perfil (R3);
+  - Termos, Privacidade e as páginas de erro voltam a ser claras, sem a faixa noturna que a entrada anterior pedia.
+- **A cor fixa é noite:** é a da variante `static` do protótipo e a do topo da `cursos.html`. É uma leitura da sessão acompanhada, porque o usuário não disse a cor do catálogo.
+- **Pendentes do usuário:** abrir e publicar o modelo v1; as três decisões da S72; a #61 e a #78. O tom do catálogo sai da lista.
