@@ -3311,3 +3311,33 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
   - Termos, Privacidade e as páginas de erro voltam a ser claras, sem a faixa noturna que a entrada anterior pedia.
 - **A cor fixa é noite:** é a da variante `static` do protótipo e a do topo da `cursos.html`. É uma leitura da sessão acompanhada, porque o usuário não disse a cor do catálogo.
 - **Pendentes do usuário:** abrir e publicar o modelo v1; as três decisões da S72; a #61 e a #78. O tom do catálogo sai da lista.
+
+### 15/12/2026 · Sessão acompanhada · Revisão do passo 4 da S73 (mapa de histórias)
+
+- **Mapa da S73:** 27 tickets, em duas specs: C, base visual e institucional (13), e D, catálogo (14).
+- **Recomendação da sessão acompanhada, pendente do usuário:**
+  - aceitar o corte. A C não usa tabela nova nem curso, e a D traz o banco, o catálogo e a importação;
+  - publicar as duas nesta sessão, uma por vez: a C, uma parada e a D. Um só PR de `docs/` cobre depois os desvios das duas;
+  - F3 da C depois da virada da cota (18/12), e F3 da D com o código da C já no `main`. Por isso a D1 não é adiantada.
+- **Conferência pela lista do passo 4:**
+  - a linha da R1 na 10.4, os itens da R1 em "Levar à spec B e à R1" e o bloco da S72 têm história → ok;
+  - cada seção do protótipo tem RF, suposição, desvio ou motivo para sair → ok;
+  - cada tela tem a linha de estados → ok, com dois ajustes (manutenção e categoria inexistente);
+  - Lighthouse preso à #78 → ok na D6; o Rich Results não aparece nas tabelas → ajuste;
+  - conferência visual por capturas em 320, 768 e 1280 px → não aparece no mapa nem nas tabelas → ajuste.
+- **Ajustes devolvidos:**
+  1. categorias e públicos entram por migration, e não pelo seed. O seed recusa staging e produção (resposta "Seed no staging: não", desta sessão), e sem eles a home e a importação não funcionam nesses ambientes;
+  2. buscadores fechados até o lançamento, por configuração. A produção fica no ar antes da R5, e a Standard Protection não cobre o domínio de produção (B1.10, #78);
+  3. um PR de `docs/` com os desvios antes do primeiro ticket da C. As skills do projeto ainda pedem 360 px, cabeçalho só em noite e 404 para filtro vazio, e o `protect-paths` barra a correção numa branch `feat/`;
+  4. categoria inexistente com a mesma resposta do curso (200 com `noindex`). Com Cache Components não há `dynamicParams`, e a documentação do Next diz que o 404 decidido na requisição só sai pelo Proxy (guia "Streaming", consultado em 15/12/2026);
+  5. Termos e Privacidade mostram a versão gravada no aceite do cadastro, lida da mesma constante;
+  6. a CSP aceita o endpoint do Sentry em `connect-src` (ADR-010), e entra logo depois do design system;
+  7. manutenção sem menu nem leitura da sessão;
+  8. troca de tom testada em Quem Somos, a primeira página com hero; a home e o curso levam os seus critérios na D;
+  9. teste de links internos, com o catálogo como única exceção até a D2;
+  10. limpeza do `search_misses` e do contador genérico no job diário;
+  11. cabeçalho, reflow e carrossel testados também em Firefox e WebKit, porque a RNF-UX-02 cobre os quatro navegadores e a CI só instala o Chromium.
+- **Suposições:** A29 aceita. A27 com ajuste: só negrito, itálico e link nos itens de "O que você vai aprender", quebra de linha simples mantida, e links só `https:` ou relativos (RNF-SEG-12). A28 com ajuste: confirmar com outro arquivo também volta à prévia. A30 com ajuste: a marca é o `published_at`, que a volta a rascunho não limpa.
+- **Ritmo, para o prazo:** 40 PRs `feat/` e `fix/` entraram no `main` entre 23/11 e 13/12, cerca de 2 por dia. Nesse ritmo, 27 tickets pedem umas duas semanas, fora F3 a F5, o PR de `docs/` e as festas.
+- **Sinal:** o ajuste 1 nasceu de uma resposta desta sessão, que recusou o seed no staging sem separar a taxonomia dos cursos fictícios. Uma ocorrência, sem custo: o mapa ainda não virou spec.
+- **Próximo:** o usuário cola o bloco na S73 e digita `/mattpocock-skills:to-spec` para a C.
