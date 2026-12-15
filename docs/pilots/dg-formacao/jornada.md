@@ -210,6 +210,7 @@ Saiu da análise de registros, auditoria e cotas gratuitas que a sessão acompan
 ## Levar à R5
 
 - **Hobby ou Pro no lançamento (F3 da spec B, S40):** ao exceder um limite, a Vercel pode pausar o time Hobby inteiro, com `503 DEPLOYMENT_PAUSED` em todos os deploys e sem volta automática; a saída documentada é transferir os projetos para um time Pro (#59: B5.1, Segurança e Notas; fontes [F43] e [F44] de 05/12/2026). Isso muda o risco aceito na DP-25. Decidir no plano de lançamento, junto dos runbooks de upgrade da RNF-CAP-06: manter o Hobby com o risco escrito, ou ir para o Pro no lançamento.
+- **Visual dos e-mails (decisão do usuário, 15/12/2026), para uma issue no milestone "Antes do lançamento":** os quatro e-mails do R0 (confirmação, redefinição de senha, convite e aviso de bloqueio) são texto puro, e a interface `mailer` só aceita assunto e texto. O candidato é um modelo HTML único, com a marca, as cores do TOKENS.md e um botão, sem imagem nem script de terceiros, e com a versão em texto mantida. Vem depois da #83 (e-mail real) e da C1 (tokens), e vale também para os e-mails que as próximas fatias criarem. A issue ainda não existe.
 
 ## Atritos do harness
 
@@ -3366,3 +3367,12 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
 - **Sem fatia:** os eventos de visualização da seção 8.4.
 - **Ordem daqui em diante:** ajustes nas duas issues → F3 da C (depois da virada da cota, 18/12) → G2 da C → PR de `docs/` com os desvios → F5 e tickets da C → F3 da D, com o código da C no `main`.
 - **Pendentes do usuário:** o aceite das 8 escolhas e do bloco; as contas (#61 e #78); as três decisões da S72; abrir o modelo v1 e as issues do grupo "Antes do lançamento".
+
+### 15/12/2026 · Sessão acompanhada · Telas do R0 sem protótipo e visual dos e-mails
+
+- **Pergunta do usuário:** se as fatias seguintes cobrem, com o design system, o que o R0 criou e o protótipo não tem.
+- **Conferência do código do R0 contra a #135:** as oito telas, o aceite, as páginas de erro e a recusa têm história (C4, C6 e C8) → ok. Faltavam dois pontos:
+  - a C6.7 não lista todos os estados das telas, e a C6.8 só pede a captura das oito telas e de "Entrar" com erro. O usuário não veria antes do merge, por exemplo, o link vencido e o pedido enviado. O ajuste foi devolvido num bloco para a S73;
+  - nenhuma spec trata do visual dos e-mails.
+- **Decisão do usuário:** o visual dos e-mails fica para antes do lançamento, fora da R1. O item está em "Levar à R5".
+- **Pendentes do usuário:** colar na S73 os dois blocos de hoje (a revisão das specs e os estados da C6) e autorizar a issue dos e-mails.
