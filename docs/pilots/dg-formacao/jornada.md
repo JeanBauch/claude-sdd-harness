@@ -365,6 +365,7 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A141 | As skills que vêm do template (`next-architecture` e `seo`) já têm conteúdo só do projeto: a `next-architecture` traz as camadas `infra/` e `jobs/`, o job diário (B4.12) e o heartbeat, da spec B. Duas consequências: o `apply-template --only <skill> --force` apagaria esse conteúdo, e o `skill-identifiers.mjs` pula essas skills, então as citações do projeto nelas não são conferidas. Na S71, a sessão acompanhada tirou a regra do curso restrito dessas skills pela razão certa (a sincronia sobrescreve), mas partiu de uma premissa que já era falsa, a de que elas só têm o texto do template | relatório da S71; diff do `origin/main` do projeto contra `templates/project/.claude/skills/` em 14/12 | Aberto, 1 ocorrência, sem custo ainda. Vale desde já: antes de um `--only --force` numa skill do template, a sessão acompanhada compara o arquivo do projeto com o do template e leva as linhas do projeto ao prompt. Candidato para a retro da spec B: o `skill-identifiers.mjs` confere as linhas de uma skill do template que não estão no template, e o `apply-template` recusa sobrescrever uma skill que tem linhas fora do template |
 | A142 | O servidor MCP do Playwright não conectou (tempo esgotado em 30 s), na S74 e também na sessão acompanhada de 17/12. A S74 mediu com o `@playwright/test` do projeto, sem perda | relatório da S74 | Aberto, sem custo até aqui. Os tickets de tela não dependem dele: o E2E e as capturas usam o `@playwright/test` |
 | A143 | O corpo da #135 diz quais labels ela tem, e a frase ficou velha no G2. A label já é a fonte, e a repetição no texto envelhece | "Notas" da #135 | Aberto. A S76 tira a frase da #135, e o F3 da D, a da #136. Nas próximas specs, o corpo não cita a própria label |
+| A144 | No modo automático, a S75 editou os documentos com um script Node de substituição exata, e não com Edit/Write, como manda o CLAUDE.md do projeto. O hook de formatação não disparou | relatório da S75 | Aberto, 1 ocorrência, sem custo: o `pnpm format:check` passou, e `.claude/` e `docs/requisitos/` ficam fora dele de propósito |
 
 ## Cota por fase
 
@@ -448,6 +449,7 @@ Uma linha por sessão, copiada do relatório.
 | S72 | Skill `ui-design-system` (PR #134) | Opus | não medido → 61% | 55% (fim da S71) → 62%, incluindo a sessão acompanhada (prompt e revisão da proposta) |
 | S73 | F2 da R1, specs C e D (#135 e #136) | Opus | não medido | 62% (fim da S72) → 79%, incluindo a sessão acompanhada (revisão dos passos 3 e 4, das duas specs e os modelos v1 e v2 da planilha) |
 | S74 | F3 + G2 da spec C (#135), com medição em app descartável | Opus | não medido → 45% | 79% (fim da S73) → 85%, incluindo a sessão acompanhada (respostas, mapa do protótipo e revisão do diff) |
+| S75 | Sincronia `docs/` dos desvios da R1 (PR #138) | Sonnet | 45% (fim da S74) → 60% | 85% (fim da S74) → 87%, incluindo a sessão acompanhada (revisão do PR e prompt da S76) |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -3560,3 +3562,12 @@ Já decidido e vale aqui: a ordem e a divisão em 14; entre os tickets 5 e 6, a 
 Fora de escopo: código; mudar critério da #135; tickets da #136.
 Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
 ```
+
+### 17/12/2026 · Sessão 75 · Sincronia `docs/` · R1 (specs C e D) · #135 e #136, PR #138
+
+- **Resumo:** os desvios das duas specs estão nos requisitos (v2.10), no glossário, nas ADR-0001 e 0010, no CLAUDE.md e em quatro skills, e o mapa do protótipo está na `ui-design-system`. Merge feito pelo usuário.
+- **Conferido aqui:** PR #138 com merge, no commit `7de983e`, com o acerto do meio do degradê → ok; comentários publicados na #59, #61 e #3 → ok.
+- **Erro que sobrou:** a C7.7 da #135 ainda chama #142035 de ponta do degradê. A S76 corrige a frase antes de copiar o critério para um ticket.
+- **Sinais:** A144 novo.
+- **Cota:** janela em 60%, semana em 87%. A S75 custou 2 pontos. Restam 13 até sexta, 18/12, às 12:59.
+- **Próximo:** S76, com o prompt da entrada anterior e o acréscimo da C7.7.
