@@ -31,7 +31,7 @@ The prototype is the base of the visual, the starting point of each screen: layo
 
 A correction, an improvement, or an adaptation to the architecture or to what R0 already does is a valid reason to differ. The prototype alone never stops a ticket.
 
-- **Inside the ticket's screen, easy to undo:** do it, and say in a PR comment the section, before, after and reason. The user approves it in the visual check. Once approved, it gets its row in Accepted changes, in the same PR.
+- **Inside the ticket's screen, easy to undo:** do it, and say in a PR comment that starts with "Mudança visual:" the section, before, after and reason. The user approves it in the visual check. Its row in Accepted changes comes later, in the retro or in a `docs/` PR: on a `feat/` or `fix/` branch this file is read-only. Until then the PR comment is the record.
 - **Beyond the ticket** (another screen, a new feature, a new order of the sections): build what the spec says and open an issue with `needs-triage` for the idea. The ticket goes on.
 - **The prototype would break** security, data or a behavior of R0: the existing behavior wins. Adapt the visual, as in the first case. Only a choice that is hard to reverse stops the ticket, with `NEEDS-DECISION`.
 

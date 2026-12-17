@@ -3478,3 +3478,37 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
   - tela já na `main` passa a ser a referência dela mesma, e a mudança aprovada fica registrada em "Accepted changes".
 - **Sem comparação automática com o protótipo no CI:** a conferência é do usuário, pelas capturas do PR.
 - **Próximo:** a S74 leva a regra para a #135. O F3 da #136 faz o mesmo na spec D, e a S75 leva o mapa, já com a regra, para a skill.
+
+### 17/12/2026 · Sessão acompanhada · Diff da #135 revisado (F3, S74)
+
+- **Resultado:** recomendado para publicar, com um acréscimo. Os 85 critérios continuam, agora em 14 tickets, sem pergunta em aberto, e as 10 notas têm destino.
+- **Medição do prefetch, no app descartável da S74:** `ensureStatic = 'shell'` no layout raiz zera o prefetch dinâmico, que era de 8 por página aberta, e baixa as leituras de sessão de 6 para 2. Com 24 cartões na página, o prefetch dinâmico cai de 9 para 0. A cobrança na Vercel segue inferida da documentação.
+- **Conferido aqui:**
+  - a base do diff é igual ao publicado → ok;
+  - nenhuma sobra da ordem antiga dos tickets, e a #136 não cita número de ticket da C → ok;
+  - o Next 16.5.1 deixa configurar o cache longo das fotos (`headers.md`, "Cache-Control") → ok;
+  - só `/conta` e `/backoffice` passam pelo Proxy, então tirar o prefetch desses dois links basta → ok.
+- **Escolhas da S74 recomendadas:** "Minha conta" e "Backoffice" sem prefetch; até duas leituras por página montada no servidor, como número registrado e sem teste; a permissão da C6.6 a partir do ticket 5.
+- **Acréscimo pedido:** a C5.8 confere também, no preview, o cache de 1 ano das fotos, porque o E2E só prova o servidor local.
+- **Correção no [PROTOTYPE.md](PROTOTYPE.md), apontada pela S74:** a linha de "Accepted changes" não pode entrar no PR do ticket, porque o `protect-paths` deixa `.claude/` só leitura nas branches `feat/` e `fix/`. Ela entra na retro ou num PR de `docs/`, e até lá vale o comentário do PR, que começa com "Mudança visual:".
+- **Para a S75:** três linhas de Desvios falam de algo que ainda não está no código (axe instalado, os três motores e a `SEARCH_INDEXING_ENABLED`), e a da `data-layer` é para depois do merge. Elas não podem entrar nas skills como fato.
+- **Pendente do usuário:** o G2 da #135.
+- **Próximo:** S75, o PR de `docs/`, depois do G2. Prompt:
+
+```
+Antes de colar: escolha o Sonnet e digite /clear, ou abra uma sessão nova. Não precisa do Docker.
+
+Sessão 75 · Sincronia docs/ · Fatia R1 (Vitrine) · desvios das specs C (#135) e D (#136)
+Objetivo: levar aos requisitos, ao glossário, às skills e ao CLAUDE.md o que as duas specs decidiram, e pôr o mapa do protótipo na skill ui-design-system, antes do primeiro ticket.
+Leia primeiro: a seção "Desvios dos requisitos" da #135 e a da #136 (gh issue view <n> --json body para um arquivo, e só o trecho da seção). Um critério citado numa linha, como C1.6, leia pelo número, e não a spec inteira.
+Passos:
+1. Rode git switch main, git pull --ff-only e git switch -c docs/r1-desvios: pronto quando a branch existir a partir do main atualizado.
+2. Aplique cada linha das duas tabelas "Documento | Hoje diz | Esta spec decide". Busque todas as ocorrências do que muda, e não só a seção citada. Nos requisitos, siga o padrão do documento para a versão nova. Pronto quando cada linha tiver o destino numa tabela: aplicada (arquivo e seção), adiada (motivo) ou comentário de issue (passo 5).
+3. Separe decisão de fato. O que ainda não está no código entra como decidido para a R1, e nunca como instalado ou testado: axe, Firefox e WebKit, SEARCH_INDEXING_ENABLED, ensureStatic, @theme static, o JSON-LD. A linha "Unverified e Course access" da data-layer fica adiada para depois do merge da D. Pronto quando nenhuma frase nova afirmar algo que o código do main não tem.
+4. Copie F:\Projetos\IA\docs\pilots\dg-formacao\PROTOTYPE.md para .claude/skills/ui-design-system/PROTOTYPE.md e acrescente no SKILL.md um link com a hora de usar: ao construir ou mudar uma tela que existe no protótipo. Não mude as linhas do mapa. Pronto quando os links do arquivo abrirem e a leitura de uma seção pelo mapa, com offset e limit, trouxer a seção certa.
+5. As linhas que citam issues (#59, #61 e a NF-1 da #3) não são arquivo: escreva o texto de um comentário curto para cada issue e pare para o sim do usuário antes de publicar.
+6. Rode pnpm format:check e pnpm lint, faça o commit e abra o PR, com a tabela do passo 2 no corpo. Pronto quando o CI estiver verde. Pare: o usuário leva o PR à sessão acompanhada antes do merge.
+Já decidido e vale aqui: as decisões das duas specs; o protótipo é a base do visual, e não um limite; a precedência é spec e ADRs, ui-design-system e TOKENS.md, tela já na main, código do protótipo. Se uma linha contradisser o código do main, aponte em vez de escolher.
+Fora de escopo: código; mudar o corpo da #135 ou da #136; criar tickets, que é a próxima sessão.
+Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
+```
