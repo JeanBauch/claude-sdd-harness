@@ -363,6 +363,8 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A139 | O `/relatorio-sessao` digitado pelo usuário chegou à S70 como texto e não abriu a skill. A sessão seguiu o `SKILL.md` direto, a pedido do usuário. É diferente do A9, do A15 e do A43, em que o modelo tentava abrir uma skill que só o usuário abre: aqui foi o próprio usuário. A causa não foi confirmada. A suspeita é o comando ter sido enviado pelo Remote Control | relatório da S70 | Aberto, 1 ocorrência, sem custo: o relatório saiu completo. Se acontecer de novo, anotar de onde o comando foi enviado (PC ou celular) |
 | A140 | O prompt de abertura da S70 pedia uma pergunta por vez, e a `mattpocock-skills:grilling` (1.3.1) pede todas as perguntas já desbloqueadas numa rodada, cada uma com a resposta recomendada. A sessão seguiu o prompt. O mesmo grilling, em rodadas, gastaria menos turnos | relatório da S70; `grilling/SKILL.md` da 1.3.1 | Aberto, 1 ocorrência, custo de turnos a mais em 13 perguntas. Vale desde já: um prompt que usa uma skill não contradiz o método dela |
 | A141 | As skills que vêm do template (`next-architecture` e `seo`) já têm conteúdo só do projeto: a `next-architecture` traz as camadas `infra/` e `jobs/`, o job diário (B4.12) e o heartbeat, da spec B. Duas consequências: o `apply-template --only <skill> --force` apagaria esse conteúdo, e o `skill-identifiers.mjs` pula essas skills, então as citações do projeto nelas não são conferidas. Na S71, a sessão acompanhada tirou a regra do curso restrito dessas skills pela razão certa (a sincronia sobrescreve), mas partiu de uma premissa que já era falsa, a de que elas só têm o texto do template | relatório da S71; diff do `origin/main` do projeto contra `templates/project/.claude/skills/` em 14/12 | Aberto, 1 ocorrência, sem custo ainda. Vale desde já: antes de um `--only --force` numa skill do template, a sessão acompanhada compara o arquivo do projeto com o do template e leva as linhas do projeto ao prompt. Candidato para a retro da spec B: o `skill-identifiers.mjs` confere as linhas de uma skill do template que não estão no template, e o `apply-template` recusa sobrescrever uma skill que tem linhas fora do template |
+| A142 | O servidor MCP do Playwright não conectou (tempo esgotado em 30 s), na S74 e também na sessão acompanhada de 17/12. A S74 mediu com o `@playwright/test` do projeto, sem perda | relatório da S74 | Aberto, sem custo até aqui. Os tickets de tela não dependem dele: o E2E e as capturas usam o `@playwright/test` |
+| A143 | O corpo da #135 diz quais labels ela tem, e a frase ficou velha no G2. A label já é a fonte, e a repetição no texto envelhece | "Notas" da #135 | Aberto. A S76 tira a frase da #135, e o F3 da D, a da #136. Nas próximas specs, o corpo não cita a própria label |
 
 ## Cota por fase
 
@@ -445,6 +447,7 @@ Uma linha por sessão, copiada do relatório.
 | S71 | Sincronia `docs/` da v2.9 (PR #133) | Sonnet | não medido → 12% | 54% (fim da S70) → 55%, incluindo a sessão acompanhada (prompt e revisão da tabela) |
 | S72 | Skill `ui-design-system` (PR #134) | Opus | não medido → 61% | 55% (fim da S71) → 62%, incluindo a sessão acompanhada (prompt e revisão da proposta) |
 | S73 | F2 da R1, specs C e D (#135 e #136) | Opus | não medido | 62% (fim da S72) → 79%, incluindo a sessão acompanhada (revisão dos passos 3 e 4, das duas specs e os modelos v1 e v2 da planilha) |
+| S74 | F3 + G2 da spec C (#135), com medição em app descartável | Opus | não medido → 45% | 79% (fim da S73) → 85%, incluindo a sessão acompanhada (respostas, mapa do protótipo e revisão do diff) |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -3512,3 +3515,13 @@ Já decidido e vale aqui: as decisões das duas specs; o protótipo é a base do
 Fora de escopo: código; mudar o corpo da #135 ou da #136; criar tickets, que é a próxima sessão.
 Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
 ```
+
+### 17/12/2026 · Sessão 74 · F3 + G2 · R1 (spec C) · #135
+
+- **Resumo:** 7 perguntas e 11 acertos fechados, as 10 notas com destino, e o corpo novo publicado. Nenhum commit no projeto (`main` em `ed7f91f`).
+- **G2:** aberto. O usuário aprovou a spec C, e a #135 está com `ready-for-agent`.
+- **Conferido aqui:** o publicado é igual ao arquivo revisado mais o acréscimo da C5.8 e o começo "Mudança visual:" → ok; 85 critérios, "Perguntas em aberto" com "Nenhuma" → ok; labels `ready-for-agent` e `type:spec` → ok.
+- **Sinais:** A142 e A143 novos.
+- **Cota:** janela em 45%, semana em 85%. Restam 15 pontos até sexta, 18/12, às 12:59.
+- **Plano para os 15 pontos, com o custo das fases iguais da spec B:** S75, `docs/` em Sonnet (1 a 5); S76, F5 da C em Opus (3 a 4); com o que sobrar, 6 pontos ou mais, o ticket 1 da C (2 a 8 num ticket comum).
+- **Próximo:** S75, com o prompt da entrada anterior.
