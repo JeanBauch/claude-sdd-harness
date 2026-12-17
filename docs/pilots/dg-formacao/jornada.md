@@ -3453,3 +3453,16 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
   - **A1 (tokens):** as variáveis de cor continuam em `@theme inline`, como a `ui-design-system` exige. O `static` vale só para texto, sombra e largura.
 - **Para o F3 da #136:** o catálogo mostra até 24 cartões com link por página, então o custo do prefetch se repete lá e depende do resultado desta medição.
 - **Próximo:** o usuário cola as respostas na S74, e o diff do corpo novo volta para revisão antes de publicar.
+
+### 17/12/2026 · Sessão acompanhada · Código do protótipo como fonte, com mapa de leitura
+
+- **Pedido do usuário:** a referência visual é o código-fonte do protótipo (HTML, CSS e JS), reescrito na arquitetura do projeto, com leitura indexada para economizar tokens. O protótipo não muda mais.
+- **Feito:** [PROTOTYPE.md](PROTOTYPE.md), um mapa de 74 trechos por nome e descrição, com as linhas de cada um no commit `515a7ca`. Traz também a ordem de leitura, o que o protótipo decide e o que não decide, e como reescrever cada padrão dele. Um script conferiu o início de cada trecho contra o código: 74 de 74.
+- **Medido, em KB lidos:**
+  - mapa: 11; as nove páginas HTML: 350;
+  - busca e filtros do Catálogo, com um card: 17 de 55; home sem os itens repetidos: 18 de 52;
+  - Quem Somos sem os itens repetidos: 23 de 38, o menor ganho, porque quase tudo ali é texto único.
+- **Achados que o mapa avisa:** "Cursos recomendados" da `index.html` está comentada, então não existe na tela; 20 das 98 entradas de tema têm valor diferente conforme a página.
+- **Sem servidor de busca semântica (embeddings):** são nove páginas congeladas, e o mapa já responde por significado. Os ganhos anunciados por essas ferramentas comparam com a leitura de arquivos inteiros, e não com a busca por trecho. Reavaliar se o mapa falhar em achar um trecho em mais de um ticket.
+- **Regra para specs e tickets:** citar o protótipo por página e seção ("Nossa Fé › Doutrinas"), nunca por linha.
+- **Próximo:** a S74 usa o mapa a partir daqui; a S75 o leva para a skill `ui-design-system` do projeto, com o link no SKILL.md. O usuário libera a pasta do protótipo no `settings.local.json` do projeto.
