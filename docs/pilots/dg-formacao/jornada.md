@@ -3441,3 +3441,15 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
 - **Efeito:** nada muda na skill nem nas specs, que já partem delas. O primeiro ticket da C fica sem decisão pendente.
 - **Pendentes do usuário:** as contas (#61 e #78), em paralelo; abrir a planilha v2 no Excel e avisar a equipe.
 - **Próximo:** S74, F3 da #135, com o prompt da entrada da S73.
+
+### 17/12/2026 · Sessão acompanhada · Revisão das perguntas da S74 (F3 da #135)
+
+- **Recebido:** 7 perguntas (P1 a P7), 11 ajustes (A1 a A11) e o destino das 10 notas da spec C. A S74 está parada à espera das respostas.
+- **Recomendação ao usuário:** aceitar tudo, com cinco mudanças:
+  - **P2 e P6 (sessão no prefetch):** a S74 propôs `prefetch={false}` e até duas leituras de sessão. A documentação do Next 16.5.1 instalada traz o mesmo caso, um carrinho lido do cookie no layout, resolvido com `ensureStatic = 'shell'` (`guides/keeping-pages-static.md`). Assim o link continua com prefetch, só que de um shell estático. A S74 mede isso no app descartável antes de escrever os critérios, e a proposta original fica como reserva;
+  - **P4 (véu de 70%):** o mínimo vale atrás do texto. No resto da foto fica o degradê do protótipo;
+  - **P1 (protótipo como fonte):** com o commit `515a7ca` fixado;
+  - **P7 (ordem dos tickets):** o ticket 5 ficou grande e se divide em dois, estrutura e sessão. A spec C passa de 13 para 14 tickets;
+  - **A1 (tokens):** as variáveis de cor continuam em `@theme inline`, como a `ui-design-system` exige. O `static` vale só para texto, sombra e largura.
+- **Para o F3 da #136:** o catálogo mostra até 24 cartões com link por página, então o custo do prefetch se repete lá e depende do resultado desta medição.
+- **Próximo:** o usuário cola as respostas na S74, e o diff do corpo novo volta para revisão antes de publicar.
