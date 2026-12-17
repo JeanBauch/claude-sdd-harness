@@ -2,7 +2,7 @@
 
 Index of the prototype's source code, to find a section by what it is and read only its lines. The source is the private repository `ibav-sorocaba`, frozen at commit `515a7ca`: it never changes, so these line numbers stay valid. Every range was checked against that commit.
 
-Contents: How to read it · What it decides · How to rewrite it · Traps · Sections, one table per page (header, home, catálogo, curso, sala de aula, Quem Somos, Nossa Fé, entrar, criar conta, perfil) · Styles.
+Contents: How to read it · What it decides · Changing it · How to rewrite it · Traps · Sections, one table per page (header, home, catálogo, curso, sala de aula, Quem Somos, Nossa Fé, entrar, criar conta, perfil) · Styles.
 
 ## How to read it
 
@@ -19,12 +19,28 @@ Issues, specs and tickets cite a section by page and name ("protótipo, Nossa F�
 
 ## What it decides
 
-The source is the truth for what the prototype shows: layout, proportions, order of the sections, texts, states and interactions. It does not decide architecture, accessibility or final values. When two sources differ, the first of this list wins:
+The prototype is the base of the visual, the starting point of each screen: layout, proportions, order of the sections, texts, states and interactions. It does not decide architecture, accessibility or final values, and it is not a limit: see Changing it. When two sources differ, the first of this list wins:
 
-1. The spec, with its Desvios and Mudanças visíveis, and the ADRs.
+1. The spec, with its Desvios and Mudanças visíveis, the ADRs, and Accepted changes below.
 2. [SKILL.md](SKILL.md) and [TOKENS.md](TOKENS.md).
-3. The prototype's source.
-4. The captures and `docs/DESIGN.md`.
+3. The screen already merged, for a section that is built.
+4. The prototype's source, for a section not built yet.
+5. The captures and `docs/DESIGN.md`.
+
+## Changing it
+
+A correction, an improvement, or an adaptation to the architecture or to what R0 already does is a valid reason to differ. The prototype alone never stops a ticket.
+
+- **Inside the ticket's screen, easy to undo:** do it, and say in a PR comment the section, before, after and reason. The user approves it in the visual check. Once approved, it gets its row in Accepted changes, in the same PR.
+- **Beyond the ticket** (another screen, a new feature, a new order of the sections): build what the spec says and open an issue with `needs-triage` for the idea. The ticket goes on.
+- **The prototype would break** security, data or a behavior of R0: the existing behavior wins. Adapt the visual, as in the first case. Only a choice that is hard to reverse stops the ticket, with `NEEDS-DECISION`.
+
+In a review, a refactor or a retro, a difference from the prototype is a finding only when it has no record. Never bring a merged screen back to the prototype on this file's account.
+
+### Accepted changes
+
+| Section | Change | Reason | PR |
+| --- | --- | --- | --- |
 
 ## How to rewrite it
 

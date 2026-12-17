@@ -3466,3 +3466,15 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
 - **Sem servidor de busca semântica (embeddings):** são nove páginas congeladas, e o mapa já responde por significado. Os ganhos anunciados por essas ferramentas comparam com a leitura de arquivos inteiros, e não com a busca por trecho. Reavaliar se o mapa falhar em achar um trecho em mais de um ticket.
 - **Regra para specs e tickets:** citar o protótipo por página e seção ("Nossa Fé › Doutrinas"), nunca por linha.
 - **Próximo:** a S74 usa o mapa a partir daqui; a S75 o leva para a skill `ui-design-system` do projeto, com o link no SKILL.md. O usuário libera a pasta do protótipo no `settings.local.json` do projeto.
+
+### 17/12/2026 · Sessão acompanhada · Protótipo é a base do visual, e não um limite
+
+- **Decisão do usuário:** o protótipo é o fundamento do visual, mas a referência não pode bloquear correções, melhorias nem adaptações à arquitetura e ao R0 achadas em qualquer fase do ciclo.
+- **Lacuna achada:** a "Regra geral de layout" da #135 só prevê mudança visível pedida por uma diretriz. Melhoria e adaptação ao R0 não tinham caminho.
+- **Regra nova, no [PROTOTYPE.md](PROTOTYPE.md):**
+  - mudança na tela do ticket, fácil de desfazer: faz, e registra no PR o antes, o depois e o motivo; o usuário aprova na conferência visual;
+  - mudança maior que o ticket: vira issue com `needs-triage`, e o ticket segue;
+  - conflito com segurança, dados ou comportamento do R0: vale o que já existe, e o visual se adapta;
+  - tela já na `main` passa a ser a referência dela mesma, e a mudança aprovada fica registrada em "Accepted changes".
+- **Sem comparação automática com o protótipo no CI:** a conferência é do usuário, pelas capturas do PR.
+- **Próximo:** a S74 leva a regra para a #135. O F3 da #136 faz o mesmo na spec D, e a S75 leva o mapa, já com a regra, para a skill.
