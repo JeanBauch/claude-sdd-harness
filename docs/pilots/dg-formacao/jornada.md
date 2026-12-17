@@ -3525,3 +3525,38 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
 - **Cota:** janela em 45%, semana em 85%. Restam 15 pontos até sexta, 18/12, às 12:59.
 - **Plano para os 15 pontos, com o custo das fases iguais da spec B:** S75, `docs/` em Sonnet (1 a 5); S76, F5 da C em Opus (3 a 4); com o que sobrar, 6 pontos ou mais, o ticket 1 da C (2 a 8 num ticket comum).
 - **Próximo:** S75, com o prompt da entrada anterior.
+
+### 17/12/2026 · Sessão acompanhada · PR #138 (S75) revisado
+
+- **Resultado:** merge recomendado, com um acerto de rótulo antes. CI verde, só documentação, 12 arquivos. Das 38 linhas de Desvios: 36 aplicadas, a NF-1 da #3 só por comentário, e a da `data-layer` ("Unverified e Course access") adiada para depois do merge da spec D. A dos buckets foi aplicada e também pede comentário.
+- **Conferido aqui:**
+  - o `PROTOTYPE.md` do projeto é igual ao do piloto → ok;
+  - os contrastes N16 a N21 e G6 do TOKENS.md, recalculados → ok;
+  - nenhuma regra futura aparece como fato: as do CLAUDE.md e das skills dizem "not in the code yet", e a seção 1.12 dos requisitos diz "a implementar" → ok;
+  - "único registro que guarda o IP": a sessão grava o IP como nulo (`src/data/auth/auth.ts:127`) → ok.
+- **Acerto pedido:** N17, N19 e N21 chamam #142035 de fim do degradê, e ele é o meio: o protótipo vai de #0E1726 a #142035 e volta a #0E1726. Os valores não mudam.
+- **Comentários na #59, #61 e #3:** recomendado publicar. Os textos estão corretos.
+- **Para o RIPD e o F3 da D:** o IP na chave do contador da busca vale por um minuto, mas a linha só sai no job diário, então o IP fica guardado por até cerca de um dia. A #136 diz só "por um minuto", e o F3 dela corrige a frase.
+- **Próximo:** S76, F5 + G4 da spec C, depois do merge do #138. Prompt:
+
+```
+Antes de colar: faça o merge do PR #138, escolha o Opus e digite /clear, ou abra uma sessão nova. Não precisa do Docker.
+
+Sessão 76 · F5 Tickets + G4 · Fatia R1 (Vitrine) · spec C, #135
+Objetivo: quebrar a #135 em tickets autocontidos, na ordem que a spec já fixa, e publicá-los depois do sim do usuário no G4.
+Leia primeiro: a #135 inteira (gh issue view 135 --json body para um arquivo); docs/agents/issue-tracker.md; um ticket da spec B como modelo de formato (gh issue view 63 --json body). Não leia o protótipo nem o código, salvo para tirar uma dúvida de dependência.
+Passos:
+1. Rode git switch main e git pull --ff-only: pronto quando o merge do #138 estiver no main local.
+2. Pare e peça ao usuário para digitar /mattpocock-skills:to-tickets 135 (a skill só abre pelo comando dele). Siga o método dela, com as regras abaixo.
+3. Parta da tabela "Ordem dos 14 tickets" da #135. Só mude a divisão se achar erro de dependência ou um ticket grande demais para uma sessão, e diga o motivo. Cada critério, cada NF e cada conferência das "Notas" tem um único dono; um critério dividido diz qual parte é de cada ticket. C5.8 e C9.10 são da #78, e não de um ticket desta spec. Pronto quando um script de conferência não achar item sem dono nem com dois donos.
+4. Mostre uma tabela para o G4: ordem, título, critérios, bloqueado por, labels, e o motivo de cada model:opus. Pare para o sim do usuário, que leva a tabela à sessão acompanhada.
+5. Com o sim, publique como sub-issues da #135, com type:ticket e ready-for-agent, na ordem de execução, e com as arestas blocked-by nativas. Use um script Node que lê os corpos de arquivos, publica e para no primeiro erro: ele conta como um comando só. Pronto quando a conferência do publicado contra a tabela aprovada passar: quantidade, labels, arestas e corpo igual ao arquivo.
+6. Tire da seção "Notas" da #135 a frase "Labels: type:spec e needs-triage. O ready-for-agent entra só no G2, depois do F3.", que ficou velha. Nada mais muda no corpo dela.
+Regras dos tickets:
+- corpo autocontido, com o texto literal dos critérios e os trechos da spec de que o ticket precisa; sem caminho de arquivo nem código da implementação;
+- nos tickets de tela, leve a "Regra geral de layout" com a parte das mudanças por outro motivo, e cite o protótipo por página e seção, com os nomes do PROTOTYPE.md da skill ui-design-system;
+- model:opus só onde há sessão, cache, concorrência ou permissões. O ticket da sessão no cabeçalho é candidato.
+Já decidido e vale aqui: a ordem e a divisão em 14; entre os tickets 5 e 6, a pessoa logada vê "Entrar"; a spec não espera a #78; os valores provisórios.
+Fora de escopo: código; mudar critério da #135; tickets da #136.
+Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
+```
