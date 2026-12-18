@@ -366,6 +366,7 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A142 | O servidor MCP do Playwright não conectou (tempo esgotado em 30 s), na S74 e também na sessão acompanhada de 17/12. A S74 mediu com o `@playwright/test` do projeto, sem perda | relatório da S74 | Aberto, sem custo até aqui. Os tickets de tela não dependem dele: o E2E e as capturas usam o `@playwright/test` |
 | A143 | O corpo da #135 diz quais labels ela tem, e a frase ficou velha no G2. A label já é a fonte, e a repetição no texto envelhece | "Notas" da #135 | Aberto. A S76 tira a frase da #135, e o F3 da D, a da #136. Nas próximas specs, o corpo não cita a própria label |
 | A144 | No modo automático, a S75 editou os documentos com um script Node de substituição exata, e não com Edit/Write, como manda o CLAUDE.md do projeto. O hook de formatação não disparou | relatório da S75 | Aberto, 1 ocorrência, sem custo: o `pnpm format:check` passou, e `.claude/` e `docs/requisitos/` ficam fora dele de propósito |
+| A145 | A seção Blocking do `docs/agents/issue-tracker.md` do projeto ensina só o `gh api .../dependencies/blocked_by`, com o id do banco. O `gh` 2.104 já aceita `gh issue create --parent <n> --blocked-by <n>,<n>`, que a S76 usou | relatório da S76 | Aberto, 1 ocorrência, sem custo. Candidato: a seção passa a mostrar as duas formas, com a do `gh` primeiro, conferida na versão instalada. Liga com o A97 |
 
 ## Cota por fase
 
@@ -450,6 +451,7 @@ Uma linha por sessão, copiada do relatório.
 | S73 | F2 da R1, specs C e D (#135 e #136) | Opus | não medido | 62% (fim da S72) → 79%, incluindo a sessão acompanhada (revisão dos passos 3 e 4, das duas specs e os modelos v1 e v2 da planilha) |
 | S74 | F3 + G2 da spec C (#135), com medição em app descartável | Opus | não medido → 45% | 79% (fim da S73) → 85%, incluindo a sessão acompanhada (respostas, mapa do protótipo e revisão do diff) |
 | S75 | Sincronia `docs/` dos desvios da R1 (PR #138) | Sonnet | 45% (fim da S74) → 60% | 85% (fim da S74) → 87%, incluindo a sessão acompanhada (revisão do PR e prompt da S76) |
+| S76 | F5 + G4 da spec C (#139 a #152) | Opus | 60% (fim da S75) → virou → 5% | 87% (fim da S75) → 89%, incluindo a sessão acompanhada (revisão da tabela do G4) |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -3571,3 +3573,29 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
 - **Sinais:** A144 novo.
 - **Cota:** janela em 60%, semana em 87%. A S75 custou 2 pontos. Restam 13 até sexta, 18/12, às 12:59.
 - **Próximo:** S76, com o prompt da entrada anterior e o acréscimo da C7.7.
+
+### 18/12/2026 · Sessão 76 · F5 Tickets + G4 · R1 (spec C) · #135, tickets #139 a #152
+
+- **Resumo:** a #135 virou 14 tickets, publicados como sub-issues dela, na ordem da spec: #139 a #152, todos `type:ticket` e `ready-for-agent`, e só a #144 com `model:opus`. A #135 foi corrigida na C7.7 e nas Notas, numa edição só. Nenhum commit no projeto (`main` em `5511ccf`).
+- **Portão:** G4 aprovado pelo usuário, com a aresta 5 ← 4 e o comentário na #78.
+- **Conferido aqui, pelo `gh api graphql`:** 14 sub-issues na ordem, com as labels e as arestas da tabela aprovada, incluindo #143 ← #142 → ok; comentário na #78 com C5.8, C9.10 e a Nota 6 → ok; o corpo da #139 é autocontido, com os critérios literais → ok.
+- **Pares sem aresta, que podem andar em paralelo:** #142 e #143 não, pela aresta nova; #146 e #147, #148 e #149 sim. A `/ship-ticket` segue a ordem dos números.
+- **Sinais:** A145 novo.
+- **Cota:** semana em 89%. Restam 11 pontos até as 12:59 de hoje, e a janela virou, em 5%.
+- **Próximo:** S77, ticket 1, #139. Prompt:
+
+```
+Antes de colar (no PC): abra o Docker Desktop, escolha o Sonnet e digite /clear, ou abra uma sessão nova.
+
+Sessão 77 · F6 + F7 · Fatia R1 (Vitrine) · ticket #139 (spec C, ticket 1 de 14)
+Objetivo: trocar o tema de exemplo pelo design system do TOKENS.md, com as fontes, as quatro primitivas, os ícones e o favicon, sem mudar o que o R0 faz.
+Leia primeiro: a #139 inteira (gh issue view 139 --json body); a skill ui-design-system, com o TOKENS.md e a parte Unverified, que é o roteiro deste ticket. O PROTOTYPE.md só para o símbolo da marca, pela linha "Cabeçalho (desktop)".
+Passos:
+1. Rode git switch main e git pull --ff-only, depois pnpm db:up: pronto quando o main local estiver em 5511ccf ou depois, e o Postgres no ar.
+2. Mostre o plano e pare: os arquivos que nascem e os que mudam; os comandos do shadcn e do pnpm, com as versões; como o teste da C1.1 lê os valores escritos do TOKENS.md nos dois tons; o que acontece com cada teste do R0 que o tema pode tocar; e os nomes públicos novos (funções, arquivos, constantes), cada um com o termo do GLOSSARY.md. Pronto quando o plano estiver na tela. O usuário o leva à sessão acompanhada e volta com o sim.
+3. Com o sim, o usuário digita /ship-ticket 139. Siga a skill até o PR aberto, com o CI verde.
+4. No PR, marque os passos do usuário: o favicon na aba do navegador (C1.8). Pronto quando o PR disser onde olhar.
+Já decidido e vale aqui: os valores do TOKENS.md, que vencem o DESIGN.md; as cores em @theme inline e o @theme static só para texto, sombra e largura; o shadcn com -b radix e o estilo radix-nova; só o botão, o campo, o rótulo e o painel do menu; as caixas de seleção nativas; a home de exemplo fica até o ticket 5, só sem a fonte, a descrição e as imagens de exemplo; o símbolo é o SVG ativo do cabeçalho do protótipo, e não o comentado.
+Fora de escopo: o axe, o reflow, os três motores e as capturas, que são o ticket 2 (#140); o cabeçalho e o rodapé; qualquer tela nova.
+Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
+```
