@@ -50,7 +50,7 @@ Done when all four, and the ticket's own commands, exit 0. Their output is the P
 
 ## 6. Review
 
-Run the Skill tool with `code-review` (args `xhigh main`), then with `mattpocock-skills:code-review` (args `main`). Give `mattpocock-skills:code-review` three things in its prompt: the sources of standards (`CODING_STANDARDS.md`, `CLAUDE.md` and the pattern skills the implementer loads); the plan the human approved, when the session has one; and what the PR body will record (the verification output and the red runs), so the Spec axis does not flag as missing what only the PR holds.
+Run the Skill tool with `code-review` (args `xhigh main..HEAD`: the target must be a range, since a bare branch name reviews that branch, and `main` has no diff of its own), then with `mattpocock-skills:code-review` (args `main`). Give `mattpocock-skills:code-review` three things in its prompt: the sources of standards (`CODING_STANDARDS.md`, `CLAUDE.md` and the pattern skills the implementer loads); the plan the human approved, when the session has one; and what the PR body will record (the verification output and the red runs), so the Spec axis does not flag as missing what only the PR holds.
 
 Give every finding a verdict:
 
