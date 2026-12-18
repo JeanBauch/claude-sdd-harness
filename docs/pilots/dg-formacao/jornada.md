@@ -3635,3 +3635,7 @@ Já decidido e vale aqui: as tags do axe (wcag2a, wcag2aa, wcag21a, wcag21aa); o
 Fora de escopo: o cabeçalho, o rodapé e qualquer tela nova; a CSP, que é o ticket 3 (#141).
 Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
 ```
+
+### 18/12/2026 · Sessão acompanhada · Sincronia da `ship-ticket` adiada
+
+- **Troca no prompt da S78:** sincronizar a `ship-ticket` pede uma branch `docs/` e um PR só para uma linha, e a `protect-paths` bloqueia `.claude/` na branch do ticket. A sincronia fica para o próximo PR de `docs/` do projeto. Até lá, cada prompt de ticket diz para rodar o `code-review` com `xhigh main..HEAD` (A146).
