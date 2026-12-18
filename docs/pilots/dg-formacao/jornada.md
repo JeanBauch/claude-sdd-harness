@@ -367,6 +367,8 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A143 | O corpo da #135 diz quais labels ela tem, e a frase ficou velha no G2. A label já é a fonte, e a repetição no texto envelhece | "Notas" da #135 | Aberto. A S76 tira a frase da #135, e o F3 da D, a da #136. Nas próximas specs, o corpo não cita a própria label |
 | A144 | No modo automático, a S75 editou os documentos com um script Node de substituição exata, e não com Edit/Write, como manda o CLAUDE.md do projeto. O hook de formatação não disparou | relatório da S75 | Aberto, 1 ocorrência, sem custo: o `pnpm format:check` passou, e `.claude/` e `docs/requisitos/` ficam fora dele de propósito |
 | A145 | A seção Blocking do `docs/agents/issue-tracker.md` do projeto ensina só o `gh api .../dependencies/blocked_by`, com o id do banco. O `gh` 2.104 já aceita `gh issue create --parent <n> --blocked-by <n>,<n>`, que a S76 usou | relatório da S76 | Aberto, 1 ocorrência, sem custo. Candidato: a seção passa a mostrar as duas formas, com a do `gh` primeiro, conferida na versão instalada. Liga com o A97 |
+| A146 | A `/ship-ticket` mandava rodar o `code-review` com `xhigh main`. Com um nome de branch, ele revisa a própria `main`, que não tem diff, e não revisou nada; só `main..HEAD` funcionou | relatório da S77; `templates/project/.claude/skills/ship-ticket/SKILL.md:53` | Corrigido no template (`cf53e39`): o alvo é `main..HEAD`, como a linha 67 já fazia com a correção. O usuário sincroniza o arquivo no projeto |
+| A147 | O `shadcn init -b radix -y` ainda abre a escolha de preset, e os arquivos gerados importam o `cn` do pacote `cn` (do próprio shadcn, `shadcn-ui/cn`), e não o `clsx` com o `tailwind-merge` que a `ui-design-system` descreve | relatório da S77; PROPOSTA na #139 | Aberto. Vai à sincronia da skill, com as versões novas (radix-ui 1.9 e lucide-react 1.94) e as regras que o #153 tirou de "Unverified" |
 
 ## Cota por fase
 
@@ -452,6 +454,7 @@ Uma linha por sessão, copiada do relatório.
 | S74 | F3 + G2 da spec C (#135), com medição em app descartável | Opus | não medido → 45% | 79% (fim da S73) → 85%, incluindo a sessão acompanhada (respostas, mapa do protótipo e revisão do diff) |
 | S75 | Sincronia `docs/` dos desvios da R1 (PR #138) | Sonnet | 45% (fim da S74) → 60% | 85% (fim da S74) → 87%, incluindo a sessão acompanhada (revisão do PR e prompt da S76) |
 | S76 | F5 + G4 da spec C (#139 a #152) | Opus | 60% (fim da S75) → virou → 5% | 87% (fim da S75) → 89%, incluindo a sessão acompanhada (revisão da tabela do G4) |
+| S77 | Ticket 1 da C (#139, PR #153) | Sonnet → Opus | 5% (fim da S76) → 48% | 89% (fim da S76) → virou na sexta, 18/12, às 13:00 → 2%. O custo antes da virada não foi medido |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -3597,5 +3600,38 @@ Passos:
 4. No PR, marque os passos do usuário: o favicon na aba do navegador (C1.8). Pronto quando o PR disser onde olhar.
 Já decidido e vale aqui: os valores do TOKENS.md, que vencem o DESIGN.md; as cores em @theme inline e o @theme static só para texto, sombra e largura; o shadcn com -b radix e o estilo radix-nova; só o botão, o campo, o rótulo e o painel do menu; as caixas de seleção nativas; a home de exemplo fica até o ticket 5, só sem a fonte, a descrição e as imagens de exemplo; o símbolo é o SVG ativo do cabeçalho do protótipo, e não o comentado.
 Fora de escopo: o axe, o reflow, os três motores e as capturas, que são o ticket 2 (#140); o cabeçalho e o rodapé; qualquer tela nova.
+Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
+```
+
+### 18/12/2026 · Sessão 77 · F6 + F7 · R1 (spec C) · ticket #139, PR #153
+
+- **Resumo:** o tema de exemplo deu lugar ao design system: as cores dos dois tons e os tokens de texto, sombra e largura do TOKENS.md, a Epilogue e a Plus Jakarta Sans pelo next/font, o botão, o campo, o rótulo e o popover do shadcn, o lucide e o favicon com o símbolo da IBAV. Três commits (`0a01602` feat, `2d78ddf` e `2def8d3` fix). Escalada para o Opus nas correções da revisão.
+- **Portão:** o merge do PR #153 é do usuário, depois de conferir o favicon na aba (C1.8). Recomendado.
+- **Conferência:**
+  - as cores de `:root` e `.dark` do `globals.css` são as do TOKENS.md, linha a linha → ok;
+  - a ordem do `globals.css` é a da skill, com as cores em `@theme inline` e o `@theme static` só para texto, sombra e largura → ok;
+  - o pacote novo `cn` é do próprio shadcn (`shadcn-ui/cn`), e entra pelo CLI → ok;
+  - CI verde nos 5 checks; 1.220 testes de unidade e 90 do E2E; 27 findings com veredito (11 fix, 15 accept, 1 reject) → ok;
+  - os testes de checagem de arquivos estão em `repository-files.test.ts`, como pedido → ok;
+  - o popover com `modal` está no ASSUMPTION. A prova de que ele prende o foco fica com a C3.9, no ticket 5 → ok.
+- **Bugs que a revisão pegou:** o `COPY /app/public` do `Dockerfile` quebraria o job `docker` sem a pasta `public/`, que agora tem um `.gitkeep`; o `cn` descartava a cor do texto ao lado de um token de texto; o diálogo do popover não tinha nome.
+- **Sinais:** A146, corrigido no template, e A147, novos. A S77 também relatou o `pnpm test` indo para segundo plano depois de 180 s e um classificador sem veredito numa leitura, sem custo.
+- **Cota:** a semana virou na sexta, às 13:00, e está em 2%. A janela está em 48%.
+- **Pendentes do usuário:** o favicon na aba e o merge do #153; sincronizar a `ship-ticket` no projeto.
+- **Próximo:** S78, ticket 2, #140. Prompt:
+
+```
+Antes de colar (no PC): faça o merge do PR #153; rode node scripts/apply-template.mjs F:\Projetos\dg-formacao --only .claude/skills/ship-ticket --force na pasta do harness (F:\Projetos\IA) e faça o commit dele num PR docs/ do projeto, ou peça à sessão; abra o Docker Desktop, escolha o Sonnet e digite /clear, ou abra uma sessão nova.
+
+Sessão 78 · F6 + F7 · Fatia R1 (Vitrine) · ticket #140 (spec C, ticket 2 de 14)
+Objetivo: pôr no E2E o axe, o reflow a 320 px, os três motores e as capturas que as telas seguintes usam.
+Leia primeiro: a #140 inteira (gh issue view 140 --json body); a skill ui-design-system, partes Accessibility e Verify; o workflow de CI e a configuração do Playwright.
+Passos:
+1. Rode git switch main e git pull --ff-only, depois pnpm db:up: pronto quando o main local tiver o merge do #153 e o Postgres estiver no ar.
+2. Mostre o plano e pare: os auxiliares novos e onde ficam; como um teste se marca para os três motores; o que muda no CI (navegadores instalados, tempo do job hoje e o previsto, artefato das capturas com 7 dias); os testes do R0 que ganham axe e reflow nesta etapa, e os que só ganham no ticket da tela; os nomes públicos novos, cada um com o termo do GLOSSARY.md. Pronto quando o plano estiver na tela. O usuário o leva à sessão acompanhada e volta com o sim.
+3. Com o sim, o usuário digita /ship-ticket 140. Siga a skill até o PR aberto, com o CI verde.
+4. No PR, traga o tempo do job do CI antes e depois, para a Nota 5 (se passar de 15 minutos, o E2E vai para um job separado), e o link do artefato das capturas.
+Já decidido e vale aqui: as tags do axe (wcag2a, wcag2aa, wcag21a, wcag21aa); o reflow pela largura do html; Firefox e WebKit só nos testes marcados; nenhuma comparação de captura pixel a pixel; o primeiro conjunto de capturas é o da tela Entrar.
+Fora de escopo: o cabeçalho, o rodapé e qualquer tela nova; a CSP, que é o ticket 3 (#141).
 Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
 ```
