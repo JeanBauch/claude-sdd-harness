@@ -3639,3 +3639,16 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
 ### 18/12/2026 · Sessão acompanhada · Sincronia da `ship-ticket` adiada
 
 - **Troca no prompt da S78:** sincronizar a `ship-ticket` pede uma branch `docs/` e um PR só para uma linha, e a `protect-paths` bloqueia `.claude/` na branch do ticket. A sincronia fica para o próximo PR de `docs/` do projeto. Até lá, cada prompt de ticket diz para rodar o `code-review` com `xhigh main..HEAD` (A146).
+
+### 18/12/2026 · Sessão acompanhada · Plano do #140 (S78) conferido
+
+- **Veredito:** aprovado com seis ajustes, antes da `/ship-ticket 140`.
+- **Conferido aqui:** o C1.5, o C1.6, o C1.7, o C1.10 e a Nota 5 do corpo da #140 têm passo no plano → ok; o `@axe-core/playwright` 4.14.1 existe no npm, MPL-2.0, com peer `playwright-core >= 1.0.0` → ok; a lista de nomes públicos com o termo do `GLOSSARY.md` (A79) → ok, sem termo novo.
+- **Ajustes pedidos:**
+  1. A troca na `ui-design-system` e no `CLAUDE.md` vira `PROPOSTA:` na #140, porque a `protect-paths` deixa os arquivos de regra só para leitura na `feat/*`. Vai ao próximo PR `docs/`, com a sincronia da `ship-ticket` e o A147.
+  2. O teste de Entrar se divide em dois: o do reflow, marcado para os três motores, e o do axe com as capturas, só no Chromium. Senão a marcação contradiz o "axe e capturas só no Chromium".
+  3. Os projetos `firefox` e `webkit` também ignoram os testes que rodam por último (`testIgnore: testsThatRunLast`), além do `grep`.
+  4. Marcar a prova do auxiliar não pede `ASSUMPTION`: o C1.7 marca "os do reflow (C1.6)", e a prova é do C1.6.
+  5. Uma violação do axe que venha do tema ou das primitivas do #139 se corrige aqui, porque toca toda tela. Só a que vem do layout do R0, que o #151 refaz, pode sair do teste com `ASSUMPTION`.
+  6. O PR marca o passo do usuário do seam 10: conferir as capturas antes do merge.
+- **Também:** o `AGENTS.md` que o `next dev` reescreve fica fora do commit.
