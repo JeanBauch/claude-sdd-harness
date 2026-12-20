@@ -3713,3 +3713,10 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
 - **Efeito:** baixo. São só tipos, mas o CI e o Docker rodam em Node 24, e o `typecheck` aceitaria uma API que só existe no 25.
 - **Reversão:** PR #157, aberto com a autorização do usuário. A árvore dele é igual à do `801b992`. O merge é do usuário, com o CI verde, antes da S79.
 - **Próximo PR `docs/`:** uma regra no `.github/dependabot.yml` que ignora as versões major do `@types/node` enquanto o projeto estiver no Node 24 (A151).
+
+### 20/12/2026 · Sessão acompanhada · Capturas só nos PRs de ticket
+
+- **Decisão do usuário:** o CI sobe o artefato `playwright-captures` só nos PRs de ticket. A `main`, o Dependabot e os PRs de `docs/` deixam de subir. O prazo de 7 dias fica.
+- **Motivo:** as capturas existem para a conferência do seam 10, antes do merge, e o usuário a faz também pelo celular. Das 7 execuções com artefato até hoje (155 KB), só a do #154 serviu a uma conferência. O custo não pesou: o GitHub mede o armazenamento só em repositório privado (documentação de cobrança do Actions, lida hoje), e o projeto é público.
+- **Como:** a condição do passo no `ci.yml` passa a exigir uma branch `feat/` (`startsWith(github.head_ref, 'feat/')`), com o teste do `workflows.test.ts` mudado antes, e o C1.10 da #135 ganha a frase.
+- **Lista do PR antes do #143:** as `PROPOSTA:` da #139, da #140 e da #141, se houver; a `ship-ticket` (A146); o A147; o `AGENTS.md` (A148); a regra do `dependabot.yml` (A151); as capturas só em `feat/`.
