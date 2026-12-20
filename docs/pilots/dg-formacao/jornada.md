@@ -372,6 +372,7 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A148 | O preflight da `/ship-ticket` pede a árvore limpa, e o `next dev` acrescenta ao `AGENTS.md` um bloco novo (`nextjs-agent-upgrade`), que fica fora dos commits e volta a sujar a árvore a cada ticket | relatório da S78; `git diff` do projeto em 20/12 | Aberto. O bloco entra no próximo PR `docs/`, como o anterior, já na versão que o Next 16.5.3 escrever. Até lá, o prompt do ticket diz que ele não impede o preflight |
 | A149 | O Next 16.5.2 (15/12) corrigiu 8 falhas de segurança, 5 altas, e o projeto, na 16.5.1, não recebeu alerta do Dependabot nem falha do `pnpm audit`. Os alertas estão ligados, mas a base global do GitHub ainda não lista essas falhas para o `next`. A correção só apareceu no PR semanal (#155), sem destaque | notas da 16.5.2; API de alertas e de advisories em 20/12 | Aberto, 1 ocorrência, sem exposição: não há produção no ar. Quando a base for atualizada, o `pnpm audit --audit-level high` deve barrar todo PR que ainda estiver na 16.5.1. Vale desde já: num PR do Dependabot com o Next, a sessão acompanhada lê as notas da versão. Candidato à #91 (revisões periódicas) |
 | A150 | Com a máquina carregada, o `boundaries.test.ts` voltou a estourar os 30 s uma vez, depois da correção da #125 (A121), e dois E2E completos falharam por espera, em testes diferentes | relatório da S78 | Aberto, 1 ocorrência. O CI passou sem repetir teste. Se voltar, anotar os testes do E2E e o que mais rodava na máquina |
+| A151 | O Dependabot propõe de novo uma versão major do `@types/node` acima do Node do projeto (a 26 no #123, a 25 no #156). O comentário `ignore this major version` fechou o #123, mas não teve efeito no #156, que acabou mergeado por engano e revertido no #157 | PRs #123, #156 e #157 | Aberto, 2 ocorrências. Correção: uma regra `ignore` para as versões major do `@types/node` no `.github/dependabot.yml`, no próximo PR `docs/`. Sai quando o projeto mudar de Node |
 
 ## Cota por fase
 
@@ -3705,3 +3706,10 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
 - **Merges do usuário:** #154 (`9616ac4`) e #155 (`801b992`). A `main` está no Next 16.5.3, e a S79 pode começar.
 - **Conflito do #155:** veio do `@axe-core/playwright`, que o #154 pôs na linha vizinha à do `@playwright/test`. O `@dependabot rebase`, autorizado pelo usuário, resolveu em minutos, com o mesmo número de PR. O CI do commit refeito (`baf22fe`) passou, já com os três motores no Playwright 1.66. O `@sentry/nextjs` foi para a 11.28.0.
 - **#156:** `@dependabot ignore this major version` comentado, com a autorização do usuário. O Dependabot ainda não o fechou.
+
+### 20/12/2026 · Sessão acompanhada · #156 mergeado por engano e reversão (PR #157)
+
+- **O que houve:** o `@dependabot ignore this major version` não fechou o #156 em mais de 30 minutos. O usuário foi fechá-lo à mão, e o PR saiu mergeado (`b2e52f5`), com o `@types/node` 25 na `main`. A conferência do estado no GitHub pegou a diferença.
+- **Efeito:** baixo. São só tipos, mas o CI e o Docker rodam em Node 24, e o `typecheck` aceitaria uma API que só existe no 25.
+- **Reversão:** PR #157, aberto com a autorização do usuário. A árvore dele é igual à do `801b992`. O merge é do usuário, com o CI verde, antes da S79.
+- **Próximo PR `docs/`:** uma regra no `.github/dependabot.yml` que ignora as versões major do `@types/node` enquanto o projeto estiver no Node 24 (A151).
