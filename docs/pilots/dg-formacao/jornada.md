@@ -3699,3 +3699,9 @@ Já decidido e vale aqui: a CSP sem nonce, nos cabeçalhos da configuração do 
 Fora de escopo: a variável da indexação, que é do #150; a C5.8, que é da #78; as origens do YouTube, do R2 e da mídia; qualquer tela nova.
 Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
 ```
+
+### 20/12/2026 · Sessão acompanhada · Merges do #154 e do #155
+
+- **Merges do usuário:** #154 (`9616ac4`) e #155 (`801b992`). A `main` está no Next 16.5.3, e a S79 pode começar.
+- **Conflito do #155:** veio do `@axe-core/playwright`, que o #154 pôs na linha vizinha à do `@playwright/test`. O `@dependabot rebase`, autorizado pelo usuário, resolveu em minutos, com o mesmo número de PR. O CI do commit refeito (`baf22fe`) passou, já com os três motores no Playwright 1.66. O `@sentry/nextjs` foi para a 11.28.0.
+- **#156:** `@dependabot ignore this major version` comentado, com a autorização do usuário. O Dependabot ainda não o fechou.
