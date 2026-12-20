@@ -369,6 +369,9 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A145 | A seção Blocking do `docs/agents/issue-tracker.md` do projeto ensina só o `gh api .../dependencies/blocked_by`, com o id do banco. O `gh` 2.104 já aceita `gh issue create --parent <n> --blocked-by <n>,<n>`, que a S76 usou | relatório da S76 | Aberto, 1 ocorrência, sem custo. Candidato: a seção passa a mostrar as duas formas, com a do `gh` primeiro, conferida na versão instalada. Liga com o A97 |
 | A146 | A `/ship-ticket` mandava rodar o `code-review` com `xhigh main`. Com um nome de branch, ele revisa a própria `main`, que não tem diff, e não revisou nada; só `main..HEAD` funcionou | relatório da S77; `templates/project/.claude/skills/ship-ticket/SKILL.md:53` | Corrigido no template (`cf53e39`): o alvo é `main..HEAD`, como a linha 67 já fazia com a correção. O usuário sincroniza o arquivo no projeto |
 | A147 | O `shadcn init -b radix -y` ainda abre a escolha de preset, e os arquivos gerados importam o `cn` do pacote `cn` (do próprio shadcn, `shadcn-ui/cn`), e não o `clsx` com o `tailwind-merge` que a `ui-design-system` descreve | relatório da S77; PROPOSTA na #139 | Aberto. Vai à sincronia da skill, com as versões novas (radix-ui 1.9 e lucide-react 1.94) e as regras que o #153 tirou de "Unverified" |
+| A148 | O preflight da `/ship-ticket` pede a árvore limpa, e o `next dev` acrescenta ao `AGENTS.md` um bloco novo (`nextjs-agent-upgrade`), que fica fora dos commits e volta a sujar a árvore a cada ticket | relatório da S78; `git diff` do projeto em 20/12 | Aberto. O bloco entra no próximo PR `docs/`, como o anterior, já na versão que o Next 16.5.3 escrever. Até lá, o prompt do ticket diz que ele não impede o preflight |
+| A149 | O Next 16.5.2 (15/12) corrigiu 8 falhas de segurança, 5 altas, e o projeto, na 16.5.1, não recebeu alerta do Dependabot nem falha do `pnpm audit`. Os alertas estão ligados, mas a base global do GitHub ainda não lista essas falhas para o `next`. A correção só apareceu no PR semanal (#155), sem destaque | notas da 16.5.2; API de alertas e de advisories em 20/12 | Aberto, 1 ocorrência, sem exposição: não há produção no ar. Quando a base for atualizada, o `pnpm audit --audit-level high` deve barrar todo PR que ainda estiver na 16.5.1. Vale desde já: num PR do Dependabot com o Next, a sessão acompanhada lê as notas da versão. Candidato à #91 (revisões periódicas) |
+| A150 | Com a máquina carregada, o `boundaries.test.ts` voltou a estourar os 30 s uma vez, depois da correção da #125 (A121), e dois E2E completos falharam por espera, em testes diferentes | relatório da S78 | Aberto, 1 ocorrência. O CI passou sem repetir teste. Se voltar, anotar os testes do E2E e o que mais rodava na máquina |
 
 ## Cota por fase
 
@@ -455,6 +458,7 @@ Uma linha por sessão, copiada do relatório.
 | S75 | Sincronia `docs/` dos desvios da R1 (PR #138) | Sonnet | 45% (fim da S74) → 60% | 85% (fim da S74) → 87%, incluindo a sessão acompanhada (revisão do PR e prompt da S76) |
 | S76 | F5 + G4 da spec C (#139 a #152) | Opus | 60% (fim da S75) → virou → 5% | 87% (fim da S75) → 89%, incluindo a sessão acompanhada (revisão da tabela do G4) |
 | S77 | Ticket 1 da C (#139, PR #153) | Sonnet → Opus | 5% (fim da S76) → 48% | 89% (fim da S76) → virou na sexta, 18/12, às 13:00 → 2%. O custo antes da virada não foi medido |
+| S78 | Ticket 2 da C (#140, PR #154) | Sonnet → Opus (bug de correção no review) | 48% (fim da S77) → virou → 23% | 2% (fim da S77) → 6%, incluindo a sessão acompanhada (conferência do plano) |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -3652,3 +3656,46 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
   5. Uma violação do axe que venha do tema ou das primitivas do #139 se corrige aqui, porque toca toda tela. Só a que vem do layout do R0, que o #151 refaz, pode sair do teste com `ASSUMPTION`.
   6. O PR marca o passo do usuário do seam 10: conferir as capturas antes do merge.
 - **Também:** o `AGENTS.md` que o `next dev` reescreve fica fora do commit.
+
+### 20/12/2026 · Sessão 78 · F6 + F7 · R1 (spec C) · ticket #140, PR #154
+
+- **Resumo:** o E2E ganhou os auxiliares do axe, do reflow a 320 px e das capturas, e o CI passou a instalar e rodar os três motores, com as capturas como artefato por 7 dias. Dois commits (`4278397` feat, `4968a73` fix). Escalada para o Opus na correção da revisão. A sessão foi em 18/12; a conferência, em 20/12.
+- **Portão:** o merge do PR #154 é do usuário. Recomendado.
+- **Conferência (Definition of Done):**
+  - C1.5, C1.6, C1.7 e C1.10 no diff, cada um com o vermelho ou a mutação no PR → ok;
+  - os seis ajustes do plano: `PROPOSTA:` na #140, teste de Entrar dividido, `testIgnore` nos dois motores novos, seam 10 marcado no PR → ok; o `ASSUMPTION` da prova do auxiliar e a violação herdada do #139 → não se aplicaram;
+  - CI verde nos checks do `4968a73`; "103 passed (46.7s)" no log, sem teste repetido → ok;
+  - 18 findings com veredito (8 fix, 7 accept, 3 reject) → ok;
+  - Nota 5: o job `ci` ficou em 328 s, longe dos 15 minutos. O E2E não precisa de job separado → ok;
+  - as capturas de Entrar, abertas aqui: 1280 e 320 px, fontes do tema nos títulos e no texto, sem corte → ok. O layout ainda é o do R0, que o #151 refaz. A conferência do seam 10 continua do usuário.
+- **Bug que a revisão pegou:** o axe rodava antes das capturas, e uma violação deixaria a execução sem artefato, contra o C1.10.
+- **Sinais:** A148, A149 e A150, novos. A escalada do Sonnet para o Opus na correção da revisão se repetiu (S77 e S78).
+- **Dependabot (abertos em 20/12, CI verde nos dois):**
+  - #155 (13 pacotes, minor e patch): leva o Next de 16.5.1 para 16.5.3. A 16.5.2 corrige 8 falhas de segurança, 5 delas altas (notas da versão no GitHub, 15/12). Recomendado logo depois do #154, com o rebase e o CI verde nos três motores;
+  - #156 (`@types/node` 25, major): recomendado fechar com `@dependabot ignore this major version`, como o #123. O CI e o Docker usam Node 24.
+- **Cota:** janela em 23% e semana em 6%, no fim da S78.
+- **Pendentes do usuário:** conferir as capturas e fazer o merge do #154; o merge do #155; o destino do #156.
+- **Próximo:** S79, ticket 3, #141. Depois dela, um PR `docs/` antes do #143, o primeiro ticket de tela: as `PROPOSTA:` da #139 e da #140, a `ship-ticket` (A146), o A147 e o `AGENTS.md` (A148). Prompt:
+
+```
+Antes de colar (no PC): faça o merge do PR #154 e depois o do #155, quando o Dependabot refizer o rebase e o CI ficar verde; abra o Docker Desktop, escolha o Sonnet e digite /clear, ou abra uma sessão nova.
+
+Sessão 79 · F6 + F7 · Fatia R1 (Vitrine) · ticket #141 (spec C, ticket 3 de 14)
+Objetivo: pôr a CSP e os cabeçalhos de segurança em todas as respostas, com o E2E falhando em qualquer violação.
+Leia primeiro: a #141 inteira (gh issue view 141 --json body,comments); a ADR-0010; o next.config.ts e o next-config.test.ts; e2e/support/test.ts e e2e/error-reporting.spec.ts; o guia de CSP do Next na versão instalada.
+Passos:
+1. Rode git switch main e git pull --ff-only, depois pnpm install --frozen-lockfile, pnpm exec playwright install chromium firefox webkit e pnpm db:up: pronto quando o git log tiver os merges do #154 e do #155, o Next instalado for o 16.5.3 e o Postgres estiver no ar. Se um dos merges faltar, pare e avise o usuário.
+2. Mostre o plano e pare. Ele responde:
+   a. de onde o teste da C5.3 tira a lista das páginas que o build gerou, e como uma rota com parâmetro ganha o exemplo;
+   b. como o teste comum escuta as violações também nas páginas que um teste abre fora da fixture page (context.newPage, browser.newPage e browser.newContext), e quais ficam de fora, com o motivo;
+   c. a busca de todos os arquivos do E2E que importam o test do @playwright/test direto, e o que muda em cada um (C5.6);
+   d. como só os dois testes do script de outro site, no error-reporting.spec.ts, desligam a política (C5.4), e como o da C5.5 declara a exceção;
+   e. como o next.config.ts valida o DSN sem exigir as outras variáveis, com o typecheck do CI e o build do Docker passando sem DSN;
+   f. se o expectNoAxeViolations segue funcionando na tela Entrar com a política ligada;
+   g. os nomes públicos novos (funções, arquivos e constantes), cada um com o termo do GLOSSARY.md.
+   Pronto quando o plano estiver na tela. O usuário o leva à sessão acompanhada e volta com o sim.
+3. Com o sim, o usuário digita /ship-ticket 141. Siga a skill até o PR aberto, com o CI verde. O code-review da skill roda com xhigh main..HEAD.
+Já decidido e vale aqui: a CSP sem nonce, nos cabeçalhos da configuração do Next (ADR-0010); a política exata é a da C5.1; mudança na skill ui-design-system, em outra skill ou no CLAUDE.md vira comentário PROPOSTA: na #141, porque a feat/* não os edita; o AGENTS.md que o next dev reescreve não impede o preflight e fica fora dos commits.
+Fora de escopo: a variável da indexação, que é do #150; a C5.8, que é da #78; as origens do YouTube, do R2 e da mídia; qualquer tela nova.
+Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
+```
