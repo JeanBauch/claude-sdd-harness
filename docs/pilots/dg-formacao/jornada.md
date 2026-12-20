@@ -373,6 +373,7 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A149 | O Next 16.5.2 (15/12) corrigiu 8 falhas de segurança, 5 altas, e o projeto, na 16.5.1, não recebeu alerta do Dependabot nem falha do `pnpm audit`. Os alertas estão ligados, mas a base global do GitHub ainda não lista essas falhas para o `next`. A correção só apareceu no PR semanal (#155), sem destaque | notas da 16.5.2; API de alertas e de advisories em 20/12 | Aberto, 1 ocorrência, sem exposição: não há produção no ar. Quando a base for atualizada, o `pnpm audit --audit-level high` deve barrar todo PR que ainda estiver na 16.5.1. Vale desde já: num PR do Dependabot com o Next, a sessão acompanhada lê as notas da versão. Candidato à #91 (revisões periódicas) |
 | A150 | Com a máquina carregada, o `boundaries.test.ts` voltou a estourar os 30 s uma vez, depois da correção da #125 (A121), e dois E2E completos falharam por espera, em testes diferentes | relatório da S78 | Aberto, 1 ocorrência. O CI passou sem repetir teste. Se voltar, anotar os testes do E2E e o que mais rodava na máquina |
 | A151 | O Dependabot propõe de novo uma versão major do `@types/node` acima do Node do projeto (a 26 no #123, a 25 no #156). O comentário `ignore this major version` fechou o #123, mas não teve efeito no #156, que acabou mergeado por engano e revertido no #157 | PRs #123, #156 e #157 | Aberto, 2 ocorrências. Correção: uma regra `ignore` para as versões major do `@types/node` no `.github/dependabot.yml`, no próximo PR `docs/`. Sai quando o projeto mudar de Node |
+| A152 | O `pnpm install --frozen-lockfile` falhou duas vezes no Windows ao renomear a pasta do `next@16.5.3` ("concurrent package import did not settle"). A terceira passou sem mudança | plano da S79 | Aberto, 1 ocorrência, sem custo. A causa não foi investigada. Se voltar, anotar se havia um `next dev` ou o editor com a pasta aberta |
 
 ## Cota por fase
 
@@ -3720,3 +3721,17 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
 - **Motivo:** as capturas existem para a conferência do seam 10, antes do merge, e o usuário a faz também pelo celular. Das 7 execuções com artefato até hoje (155 KB), só a do #154 serviu a uma conferência. O custo não pesou: o GitHub mede o armazenamento só em repositório privado (documentação de cobrança do Actions, lida hoje), e o projeto é público.
 - **Como:** a condição do passo no `ci.yml` passa a exigir uma branch `feat/` (`startsWith(github.head_ref, 'feat/')`), com o teste do `workflows.test.ts` mudado antes, e o C1.10 da #135 ganha a frase.
 - **Lista do PR antes do #143:** as `PROPOSTA:` da #139, da #140 e da #141, se houver; a `ship-ticket` (A146); o A147; o `AGENTS.md` (A148); a regra do `dependabot.yml` (A151); as capturas só em `feat/`.
+
+### 20/12/2026 · Sessão acompanhada · Plano do #141 (S79) conferido
+
+- **Veredito:** aprovado com sete ajustes, antes da `/ship-ticket 141`. O merge do #157 (`b971524`) foi feito pelo usuário; o plano partiu do `801b992`, com o mesmo código.
+- **Conferido aqui, com uma página descartável sob a política exata da C5.1, no Playwright 1.66 do projeto:** nos três motores, o axe roda com a política ligada, o ouvinte com `addInitScript` e `exposeBinding` recebe a violação, e o script de outro site não roda. O Chromium, o Firefox e o WebKit relatam o mesmo par, `script-src-elem` e o endereço completo. O WebKit abre neste PC, apesar do aviso da `libcurl.dll`.
+- **Ajustes pedidos:**
+  1. O teste dos cabeçalhos HTTP, o da C5.5 e o do axe ficam só no Chromium. O "cabeçalho" dos três motores na C1.7 é o do site (C3), e o resto segue no Chromium.
+  2. Nenhum termo novo no `GLOSSARY.md`, que é o vocabulário do domínio. CSP é nome de padrão. Os nomes levam `csp`, e não `policy`, que se confundiria com a Política de Privacidade do #149.
+  3. Sem trocar o `browser.newContext` na instância: os dois usos de hoje não abrem tela sob a política que outro teste já não cubra. A checagem dos imports também recusa usos novos.
+  4. A verificação fica no fim do `context` do teste comum, e não num fixture automático, que terminaria depois de o contexto fechar.
+  5. Uma prova de que o teste comum falha com uma violação não declarada, com a diretiva e o endereço.
+  6. As páginas privadas entram também com sessão, e toda requisição da lista usa `maxRedirects: 0`.
+  7. `hstsMaxAgeSeconds` não é exportada, e os testes escrevem os valores esperados por extenso.
+- **Sinal:** A152, novo.
