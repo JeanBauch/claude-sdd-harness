@@ -374,6 +374,8 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A150 | Com a máquina carregada, o `boundaries.test.ts` voltou a estourar os 30 s uma vez, depois da correção da #125 (A121), e dois E2E completos falharam por espera, em testes diferentes | relatório da S78 | Aberto, 1 ocorrência. O CI passou sem repetir teste. Se voltar, anotar os testes do E2E e o que mais rodava na máquina |
 | A151 | O Dependabot propõe de novo uma versão major do `@types/node` acima do Node do projeto (a 26 no #123, a 25 no #156). O comentário `ignore this major version` fechou o #123, mas não teve efeito no #156, que acabou mergeado por engano e revertido no #157 | PRs #123, #156 e #157 | Aberto, 2 ocorrências. Correção: uma regra `ignore` para as versões major do `@types/node` no `.github/dependabot.yml`, no próximo PR `docs/`. Sai quando o projeto mudar de Node |
 | A152 | O `pnpm install --frozen-lockfile` falhou duas vezes no Windows ao renomear a pasta do `next@16.5.3` ("concurrent package import did not settle"). A terceira passou sem mudança | plano da S79 | Aberto, 1 ocorrência, sem custo. A causa não foi investigada. Se voltar, anotar se havia um `next dev` ou o editor com a pasta aberta |
+| A153 | O zod 4 testa se pode usar `eval` com `new Function` no primeiro schema, e o navegador relata a tentativa como violação da CSP da C5.1. A correção (`src/domain/zod-jitless.ts`, `z.config({ jitless: true })`) é global ao processo e depende de ordem: um módulo com schema que o navegador carrega precisa importar o arquivo antes. A guarda é o E2E da C5.6, que falha a tela | relatório da S79; ASSUMPTION 1 da #141; PR #158 | Aberto. Vai ao próximo PR `docs/` como regra nos Gotchas do `CLAUDE.md` do projeto, com a `PROPOSTA:` da #141. Antes, pesquisar se um ponto de entrada único do cliente (por exemplo, o `instrumentation-client.ts`) roda antes do primeiro schema e dispensa os imports |
+| A154 | O implementer da `/ship-ticket` foi interrompido uma vez por uma sessão travada e retomou do estado da árvore, sem commit perdido | relatório da S79 | Aberto, 1 ocorrência, sem custo. Conta como sinal se repetir |
 
 ## Cota por fase
 
@@ -461,6 +463,7 @@ Uma linha por sessão, copiada do relatório.
 | S76 | F5 + G4 da spec C (#139 a #152) | Opus | 60% (fim da S75) → virou → 5% | 87% (fim da S75) → 89%, incluindo a sessão acompanhada (revisão da tabela do G4) |
 | S77 | Ticket 1 da C (#139, PR #153) | Sonnet → Opus | 5% (fim da S76) → 48% | 89% (fim da S76) → virou na sexta, 18/12, às 13:00 → 2%. O custo antes da virada não foi medido |
 | S78 | Ticket 2 da C (#140, PR #154) | Sonnet → Opus (bug de correção no review) | 48% (fim da S77) → virou → 23% | 2% (fim da S77) → 6%, incluindo a sessão acompanhada (conferência do plano) |
+| S79 | Ticket 3 da C (#141, PR #158) | Sonnet | 23% (fim da S78) → virou → 5% | 6% (fim da S78) → 13%, incluindo a sessão acompanhada (conferência do plano com a página descartável nos três motores) |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -3735,3 +3738,48 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
   6. As páginas privadas entram também com sessão, e toda requisição da lista usa `maxRedirects: 0`.
   7. `hstsMaxAgeSeconds` não é exportada, e os testes escrevem os valores esperados por extenso.
 - **Sinal:** A152, novo.
+
+### 22/12/2026 · Sessão 79 · F6 + F7 · R1 (spec C) · ticket #141, PR #158
+
+- **Resumo:** toda resposta do app sai com a CSP da ADR-0010 e com os cabeçalhos da RNF-SEG-11. O teste comum do E2E escuta as violações e falha o teste em qualquer uma não declarada. Três commits (`3ab33ad` feat, `58f461a` e `34fc1dd` fix). O Sonnet foi até o fim, sem escalada. A sessão foi em 20/12; a conferência, em 22/12.
+- **Portão:** o merge do PR #158 é do usuário. Recomendado.
+- **Conferência (Definition of Done):**
+  - C5.1 a C5.7 no diff, cada um com o vermelho ou a mutação no PR. A C5.4 não tem par vermelho e verde, porque os testes já existiam e passam sob a política → ok;
+  - os sete ajustes do plano: só os testes com a tag dos três motores rodam no Firefox e no WebKit; nenhum termo novo no `GLOSSARY.md`; sem troca no `browser.newContext`; a verificação no fim do `context`; a prova da violação não declarada em `content-security-policy.spec.ts`; `maxRedirects: 0` em toda requisição e as páginas também com sessão de titular e de equipe; o `max-age=63072000` por extenso, sem `hstsMaxAgeSeconds` → ok;
+  - CI verde no `34fc1dd`: ci, docker, CodeQL e os dois Analyze; `mergeStateStatus` CLEAN → ok;
+  - evidência com comando e saída: "1274 passed | 44 expected fail", "141 passed (28.9s)" nos três motores, e o build com e sem DSN → ok;
+  - 25 findings com veredito (15 fix, 9 accept, 1 reject), nenhum bug de correção → ok;
+  - 3 `ASSUMPTION` e 1 `PROPOSTA:` na #141, mais o comentário de métricas → ok.
+- **O que o plano não previa:** o zod 4 testa o `eval` com `new Function`, e a C5.6 pegou a violação no setup do titular. A correção ficou no recurso (`zod-jitless.ts`), sem afrouxar a política (A153). O `configuration.ts` saiu do `env.ts` para tirar um ciclo de imports.
+- **Sinais:**
+  - A153 e A154, novos;
+  - A146 de novo: o `code-review` com alvo `main` voltou `[]`, e o `main..HEAD` do prompt revisou o diff. É a segunda sessão, e a sincronia da `ship-ticket` segue no próximo PR `docs/`;
+  - A148 de novo (o `AGENTS.md`) e A152 de novo (o `pnpm install` no Windows, na mesma sessão do plano);
+  - sem escalada do Sonnet para o Opus, depois da S77 e da S78. Nenhum fix era bug de correção.
+- **Cota:** janela em 5% e semana em 13%, no fim da S79.
+- **Lista do PR `docs/` antes do #143:** a mesma de 20/12, mais a `PROPOSTA:` da #141 (o `SEO-TESTS.md` e a regra do teste comum nos Gotchas) e a regra do `zod-jitless` (A153).
+- **Pendente do usuário:** o merge do #158.
+- **Próximo:** S80, ticket 4, #142, que não é ticket de tela. Depois dela, o PR `docs/`, antes do #143. Prompt:
+
+```
+Antes de colar (no PC): faça o merge do PR #158; abra o Docker Desktop, escolha o Sonnet e digite /clear, ou abra uma sessão nova.
+
+Sessão 80 · F6 + F7 · Fatia R1 (Vitrine) · ticket #142 (spec C, ticket 4 de 14)
+Objetivo: pôr as nove fotos do protótipo no projeto, com as variantes AVIF e WebP, o carregador próprio e o componente de imagem, sem nenhuma página que as use.
+Leia primeiro: a #142 inteira (gh issue view 142 --json body,comments); o PROTOTYPE.md da skill ui-design-system, nas seções que o ticket cita; o next.config.ts e src/domain/config/security-headers.ts; e2e/security-headers.spec.ts; a referência do componente de imagem do Next na versão instalada (node_modules/next/dist/docs/app/api-reference/components/image.md, seções loaderFile, deviceSizes, imageSizes, placeholder e getImageProps).
+Passos:
+1. Rode git switch main e git pull --ff-only, depois pnpm install --frozen-lockfile e pnpm db:up: pronto quando o git log tiver o merge do #158 e o Postgres estiver no ar. Se o merge faltar, pare e avise o usuário.
+2. Mostre o plano e pare. Ele responde:
+   a. de onde vem cada uma das nove fotos (a linha do protótipo), como se pede a versão maior que o endereço do Google oferece, e a largura e a altura de cada original;
+   b. onde ficam os originais e as variantes, como o hash entra no nome, o que o carregador lê para achar o arquivo de uma largura, e como o script prova que funciona com sharp: false em allowBuilds (C2.2);
+   c. como o srcset fica só nas larguras que existem (480, 960 e 1376, ou a do original), já que o deviceSizes e o imageSizes do Next valem para toda imagem; como o elemento oferece a AVIF e a WebP ao navegador; e como a moldura fica sem endereço data:, sabendo que o placeholder blur do Next usa um (C2.4);
+   d. como o Cache-Control de 1 ano, imutável, vale só para as variantes, sem tirar delas nenhum cabeçalho do #141, e se o teste da C5.3 passa a percorrê-las;
+   e. onde nasce a configuração do site, só com a URL base do carregador (C2.3), e o que muda nela na R4;
+   f. o que o teste do seam 7 confere em cada variante (C2.1, C2.2 e NF-C3) e o que o E2E do cabeçalho de cache confere;
+   g. os nomes públicos novos (funções, arquivos e constantes), cada um com o termo do GLOSSARY.md.
+   Pronto quando o plano estiver na tela. O usuário o leva à sessão acompanhada e volta com o sim.
+3. Com o sim, o usuário digita /ship-ticket 142. Siga a skill até o PR aberto, com o CI verde. O code-review da skill roda com xhigh main..HEAD, e não com xhigh main, que compara a main com ela mesma (A146).
+Já decidido e vale aqui: as fotos do protótipo têm direito de uso, confirmado pelo usuário (Q17 do F3); as larguras e o limite de 300 KB são os provisórios da #135; a CSP do #141 não muda, e a img-src continua só no próprio app; um módulo com schema do zod que o navegador carrega importa src/domain/zod-jitless.ts antes do schema (A153); mudança numa skill ou no CLAUDE.md vira comentário PROPOSTA: na #142, porque a feat/* não os edita; o AGENTS.md que o next dev reescreve não impede o preflight e fica fora dos commits.
+Fora de escopo: qualquer página com foto e a prova no navegador da variante a 320 e a 1280 px, que são do ticket 7 (#145); as capas da spec D; o subdomínio de mídia da R4; os itens do próximo PR docs/.
+Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
+```
