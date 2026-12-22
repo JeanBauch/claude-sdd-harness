@@ -3906,3 +3906,18 @@ Já decidido e vale aqui: o cabeçalho em noite fixa, com a troca de tom só nas
 Fora de escopo: o estado da sessão no cabeçalho e o prefetch, que são do #144; a troca de tom e Quem Somos, do #145; as páginas de erro, recusa e manutenção, do #148; Termos e Privacidade, do #149.
 Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
 ```
+
+### 22/12/2026 · Sessão acompanhada · E2E só no que precisa do navegador
+
+- **Orientação do usuário:** os E2E dos tickets devem ser escolhidos com cuidado. Volume não é qualidade nem cobertura. O E2E cobre as funcionalidades, os scripts e as implementações centrais que precisam dele, para evitar testes instáveis e um CI pesado.
+- **Medido no CI do `main` no `6a25f0e`, antes do #142:** o E2E levou 48 s, a instalação dos três motores 29 s e o `pnpm test` 160 s, num job de cerca de 5 min. O E2E ainda não pesa. O risco é a tendência: cada ticket de tela multiplica motores, larguras, páginas e sessões. O #141 já percorre todas as rotas do build em três sessões, e o #142, as 52 variantes. O tempo que estourou o job (A157) foi o do apt, e não o dos testes.
+- **No template:** quatro regras na seção Tests do `CODING_STANDARDS.md`. O E2E prova só o que precisa do navegador e do servidor. Texto, links e atributos vão ao teste de componente. Cada E2E nomeia o critério que prova, e a matriz não é mais larga que o critério pede. A espera é por algo que a página mostra, nunca por tempo. O projeto recebe as regras no próximo PR `docs/`.
+- **Nos planos de ticket:** a lista dos E2E novos, cada um com o critério que prova, o motivo de não bastar um seam mais baixo, os motores e as larguras. Quando a spec diz seam 5 e um seam mais baixo basta, a troca é um desvio que o usuário aprova, como o da C2.
+- **Para o F3 da spec D (#136):** a coluna Prova de cada critério passa pelo mesmo filtro.
+- **Prompt da S82, que substitui o da entrada anterior:** igual, com um item novo no plano, o "l", e uma linha a mais em "Já decidido":
+
+```
+   l. a lista dos testes E2E novos: o critério que cada um prova, por que um teste de componente ou de unidade não basta, os motores e as larguras. Onde a #143 pede seam 5 e um seam mais baixo prova o mesmo (por exemplo, o texto e os links do rodapé na C3.5), proponha a troca como desvio para o usuário aprovar.
+```
+
+Linha a mais em "Já decidido": o E2E prova só o que precisa do navegador e do servidor; volume não é cobertura, e cada E2E custa tempo de CI e uma chance de falhar sem motivo.
