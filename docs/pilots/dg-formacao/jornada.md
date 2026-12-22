@@ -376,6 +376,8 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A152 | O `pnpm install --frozen-lockfile` falhou duas vezes no Windows ao renomear a pasta do `next@16.5.3` ("concurrent package import did not settle"). A terceira passou sem mudança | plano da S79 | Aberto, 1 ocorrência, sem custo. A causa não foi investigada. Se voltar, anotar se havia um `next dev` ou o editor com a pasta aberta |
 | A153 | O zod 4 testa se pode usar `eval` com `new Function` no primeiro schema, e o navegador relata a tentativa como violação da CSP da C5.1. A correção (`src/domain/zod-jitless.ts`, `z.config({ jitless: true })`) é global ao processo e depende de ordem: um módulo com schema que o navegador carrega precisa importar o arquivo antes. A guarda é o E2E da C5.6, que falha a tela | relatório da S79; ASSUMPTION 1 da #141; PR #158 | Aberto. Vai ao próximo PR `docs/` como regra nos Gotchas do `CLAUDE.md` do projeto, com a `PROPOSTA:` da #141. Antes, pesquisar se um ponto de entrada único do cliente (por exemplo, o `instrumentation-client.ts`) roda antes do primeiro schema e dispensa os imports |
 | A154 | O implementer da `/ship-ticket` foi interrompido uma vez por uma sessão travada e retomou do estado da árvore, sem commit perdido | relatório da S79 | Aberto, 1 ocorrência, sem custo. Conta como sinal se repetir |
+| A155 | A `/ship-ticket` passa ao implementer só `Ticket #<n>, spec #<spec>`. O plano aprovado e os ajustes do usuário não estavam na #142 e chegaram ao implementer por um arquivo no scratchpad, que some com a sessão | relatório da S80; `templates/project/.claude/skills/ship-ticket/SKILL.md`, passo 4 | Corrigido no template: o prompt do implementer leva o plano depois de `Approved plan:`, com os ajustes, e o implementer o segue. O passo 7 repete o passo 4, então a escalada também o leva. O usuário sincroniza a skill e o agente no próximo PR `docs/` |
+| A156 | O WebKit não abriu no PC na S80 (`browserType.launch: Target page, context or browser has been closed`, também num `webkit.launch()` solto), e na conferência do plano da S79 ele tinha aberto. Os 3 testes dos três motores e os 7 do `password-reset`, que dependem do WebKit, só se confirmaram no CI, que passou com 197 | relatório da S80; log do CI do `76c99f2` | Aberto, 1 ocorrência, sem custo: o CI cobre. Se repetir, investigar a `libcurl.dll` que o `playwright install` diz faltar (A152) |
 
 ## Cota por fase
 
@@ -464,6 +466,7 @@ Uma linha por sessão, copiada do relatório.
 | S77 | Ticket 1 da C (#139, PR #153) | Sonnet → Opus | 5% (fim da S76) → 48% | 89% (fim da S76) → virou na sexta, 18/12, às 13:00 → 2%. O custo antes da virada não foi medido |
 | S78 | Ticket 2 da C (#140, PR #154) | Sonnet → Opus (bug de correção no review) | 48% (fim da S77) → virou → 23% | 2% (fim da S77) → 6%, incluindo a sessão acompanhada (conferência do plano) |
 | S79 | Ticket 3 da C (#141, PR #158) | Sonnet | 23% (fim da S78) → virou → 5% | 6% (fim da S78) → 13%, incluindo a sessão acompanhada (conferência do plano com a página descartável nos três motores) |
+| S80 | Ticket 4 da C (#142, PR #159) | Sonnet | 5% (fim da S79) → 18% | não medido: o `/usage` colado veio sem a semana |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -3803,3 +3806,50 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
   5. O componente não usa o nome `priority`. Ele recebe o `loading` e o `fetchPriority` do HTML.
 - **Para a conferência hospedada (#85, depois da #78):** o `Cache-Control` das fotos na CDN da Vercel, que o E2E não cobre.
 - **Lista do PR `docs/` antes do #143:** ganha a correção do texto da C2 na #135.
+
+### 22/12/2026 · Sessão 80 · F6 + F7 · R1 (spec C) · ticket #142, PR #159
+
+- **Resumo:** as nove fotos do protótipo estão em `assets/photos/`, com 52 variantes AVIF e WebP em `public/photos/`, o manifesto, o carregador próprio, o componente `Photo` e o cache de 1 ano só nos nomes com hash. Dois commits (`1968852` feat, `76c99f2` fix). O Sonnet foi até o fim, sem escalada.
+- **Portão:** o merge do PR #159 é do usuário. Recomendado.
+- **Conferência (Definition of Done):**
+  - C2.1, C2.2 (arquivos e cache), C2.3, NF-C3 e a parte da C2.4 no diff, cada um com o vermelho ou a mutação no PR → ok. O 404 fora do padrão não tem vermelho possível, porque o Next responde todo 404 com `private, no-cache, no-store`. Ficou como guarda;
+  - os cinco ajustes do plano: o comentário DESVIO na #142; o `GLOSSARY.md` fora do diff; o `source` restrito ao nome com hash; a base como caminho, sem ramo da R4; o `loading` e o `fetchPriority`, sem `priority` → ok;
+  - CI verde no `76c99f2` nos cinco checks, com "197 passed (1.2m)" no log do E2E, inclusive o WebKit e o `password-reset` → ok;
+  - evidência local com comando e saída. O E2E local teve 3 falhas, todas de WebKit, que não abriu no PC (A156). O CI cobre → ok;
+  - 24 findings com veredito (10 fix, 11 accept, 3 reject), nenhum bug de correção → ok;
+  - 7 `ASSUMPTION`, 1 `PROPOSTA:` e o comentário de métricas na #142 → ok.
+- **Nota para a R4:** o comentário do `site.ts` diz que na R4 "só esse valor muda", e o plano mostrou que a `img-src` e a regra de cache também mudam. A frase vem da C2.3 da #135. Fica para o F2 da R4.
+- **Sinais:**
+  - A155 e A156, novos. O A155 foi corrigido no template (`f6c7329`);
+  - sem escalada pela segunda vez seguida (S79 e S80);
+  - o A148 de novo (o `AGENTS.md`).
+- **Cota:** janela em 18%; a semana não foi medida.
+- **Pendente do usuário:** o merge do #159.
+- **Próximo:** S81, o PR `docs/` antes do #143, que é o primeiro ticket de tela. O implementer do projeto tem a lista própria de skills, então a linha do A155 entra à mão, e não pelo `apply-template`. A `ship-ticket` difere do template só nos dois acertos (A146 e A155) e pode ser sincronizada pelo script. A pesquisa do A153 (um ponto de entrada único para o `z.config`) fica fora: se der certo, é mudança de código. Prompt:
+
+```
+Antes de colar (no PC): faça o merge do PR #159; abra o Docker Desktop, escolha o Sonnet e digite /clear, ou abra uma sessão nova.
+
+Sessão 81 · Sincronia docs/ · Fatia R1 (Vitrine) · regras dos tickets 1 a 4 da spec C (#139 a #142)
+Objetivo: levar às skills, ao CLAUDE.md, ao AGENTS.md, ao dependabot.yml e ao ci.yml o que os quatro primeiros tickets da #135 deixaram como PROPOSTA ou atrito, antes do #143.
+Leia primeiro: os cinco comentários PROPOSTA abaixo, cada um inteiro; o CLAUDE.md; .github/dependabot.yml, .github/workflows/ci.yml e os testes que os leem (src/domain/config/repository-files.test.ts e o workflows.test.ts).
+- https://github.com/JeanBauch/dg-formacao/issues/139#issuecomment-7844706582
+- https://github.com/JeanBauch/dg-formacao/issues/139#issuecomment-7846384611
+- https://github.com/JeanBauch/dg-formacao/issues/140#issuecomment-7855854293
+- https://github.com/JeanBauch/dg-formacao/issues/141#issuecomment-7894139199
+- https://github.com/JeanBauch/dg-formacao/issues/142#issuecomment-7955139100
+Passos:
+1. Rode git switch main, git pull --ff-only e git switch -c docs/r1-c-regras: pronto quando a branch partir do main com o merge do #159.
+2. Pare e peça ao usuário (no PC): node F:/Projetos/IA/scripts/apply-template.mjs F:/Projetos/dg-formacao --only .claude/skills/ship-ticket/SKILL.md --force. Pronto quando o git diff da skill mostrar só duas mudanças: o code-review com xhigh main..HEAD, no passo 5, e o "Approved plan:" no prompt do implementer, no passo 4.
+3. Em .claude/agents/implementer.md, na lista de "Load context", acrescente à mão, depois do item do ticket, a linha: - the `Approved plan:` in your prompt, when there is one: the human approved it, adjustments included, so follow it; where it departs from the ticket, it records a deviation the human accepted. Não use o apply-template aqui, porque o arquivo do projeto tem a lista própria de skills. Pronto quando o diff do arquivo for só essa linha.
+4. Trate todos os itens de cada um dos cinco comentários PROPOSTA, inclusive o fim do texto. Confira cada fato contra o main: versões no package.json e no lockfile, que o Dependabot pode ter mudado, e testes que existem. Pronto quando cada item tiver o destino numa tabela: aplicado (arquivo e seção), ajustado (o que mudou e por quê) ou recusado (motivo). Nenhuma frase nova afirma algo que o código do main não tem.
+5. No CLAUDE.md, em Gotchas, acrescente: um módulo com schema do zod que o navegador carrega importa "@/domain/zod-jitless" antes de criar o schema, porque o zod 4 testa o eval com new Function, a CSP bloqueia, e o E2E falha a tela. Pronto quando a regra estiver lá e a busca por zod-jitless no src bater com os módulos que ela descreve.
+6. Faça o commit do bloco que o next dev escreve no AGENTS.md (A148). Pronto quando git status não mostrar o AGENTS.md depois do commit e de um pnpm dev aberto e fechado.
+7. No .github/dependabot.yml, ignore as versões major do @types/node enquanto o projeto estiver no Node 24 (A151), com um comentário dizendo isso. Antes, um teste no repository-files.test.ts que falha sem a regra. Pronto quando o teste passar de vermelho a verde.
+8. No ci.yml, o passo que sobe o artefato playwright-captures passa a exigir startsWith(github.head_ref, 'feat/'), com os 7 dias mantidos. Antes, o teste do workflows.test.ts que falha sem a condição. Pronto quando o teste passar de vermelho a verde.
+9. Escreva o texto de duas mudanças no corpo da #135 e pare para o sim do usuário antes de editar: (a) na C1.10, a frase de que as capturas sobem só nos PRs de ticket (branch feat/); (b) na decisão "Fotos" da C2, que o srcset sai do carregador próprio, nas larguras de cada foto, sem o getImageProps, com o link do comentário DESVIO da #142. Pronto quando o usuário aprovar e o corpo publicado tiver as duas frases, e mais nada mudado.
+10. Rode pnpm format:check, pnpm typecheck, pnpm lint e pnpm test, cada um separado, e faça o commit. Rode o /code-review com xhigh main..HEAD e o /mattpocock-skills:code-review com main, e dê um veredito a cada achado. Abra o PR com a tabela do passo 4, a lista dos passos 2, 3 e 5 a 8, e os vermelhos dos passos 7 e 8. Pronto quando o CI estiver verde. Pare: o usuário leva o PR à sessão acompanhada antes do merge.
+Já decidido e vale aqui: as PROPOSTA entram agora, e não no /retro; as capturas sobem só nos PRs de ticket, com 7 dias; o @types/node fica no major do Node do projeto; o bloco do AGENTS.md entra como o Next 16.5.3 o escreve; o desvio da C2 foi aprovado pelo usuário na S80. Se um item contradisser o código do main, aponte em vez de escolher.
+Fora de escopo: código do app, inclusive mover o z.config para um ponto de entrada único (A153); os itens "Unverified" que nenhum dos cinco comentários cita; a frase da R4 na C2.3; criar tickets.
+Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
+```
