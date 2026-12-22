@@ -32,7 +32,7 @@ Note the `model:` line the script prints: `opus` means the ticket has the `model
 
 ## 4. Implement
 
-Call the Agent tool with `subagent_type: "implementer"`. Pass `model: "opus"` when the ticket has `model:opus`; otherwise leave `model` out so the agent's Sonnet default applies. Prompt: `Ticket #<n>, spec #<spec>. Branch feat/<n>-<slug> is checked out.`
+Call the Agent tool with `subagent_type: "implementer"`. Pass `model: "opus"` when the ticket has `model:opus`; otherwise leave `model` out so the agent's Sonnet default applies. Prompt: `Ticket #<n>, spec #<spec>. Branch feat/<n>-<slug> is checked out.` When the session has a plan the human approved, append it after `Approved plan:`, verbatim with every adjustment the human made: the implementer sees neither this conversation nor a file you wrote elsewhere.
 
 Read the report's `Status`:
 
