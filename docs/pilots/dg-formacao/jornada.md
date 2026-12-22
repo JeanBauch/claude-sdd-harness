@@ -3783,3 +3783,23 @@ Já decidido e vale aqui: as fotos do protótipo têm direito de uso, confirmado
 Fora de escopo: qualquer página com foto e a prova no navegador da variante a 320 e a 1280 px, que são do ticket 7 (#145); as capas da spec D; o subdomínio de mídia da R4; os itens do próximo PR docs/.
 Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
 ```
+
+### 22/12/2026 · Sessão acompanhada · Plano do #142 (S80) conferido
+
+- **Veredito:** aprovado com cinco ajustes, antes da `/ship-ticket 142`. O preflight partiu do merge do #158 (`6a25f0e`), feito pelo usuário.
+- **Conferido aqui, no Next 16.5.3 instalado:**
+  - o `getImageProps` tira as larguras do `deviceSizes` e do `imageSizes`, que são globais (`image.md`, seção `sizes`);
+  - o `?dpl=` só entra com `unoptimized` e um id de deploy (`get-img-props.js`, `generateImgAttrs`). Com o carregador próprio, ele não se aplica e não serve de motivo;
+  - a referência de `headers()` proíbe o `Cache-Control` só nos arquivos imutáveis do próprio Next, e a da pasta `public` dá `max-age=0`. A regra nova é permitida, e o E2E a prova no `next start`;
+  - o `priority` está obsoleto desde o Next 16 (`image.md`, seção `priority`);
+  - o glossário já usa "variantes" para o escopo do catálogo, e o Arquivo de mídia é "guardado no storage, referenciado por chave";
+  - o Dockerfile copia para a imagem final só `public`, `.next/standalone` e `.next/static`.
+- **Desvio da #135 (decisão do usuário):** o componente monta o `srcset` pelo carregador, nas larguras do manifesto, sem o `getImageProps` que o texto da C2 cita. Recomendado o sim: com as larguras globais, a foto de 720 px levaria descritores falsos, e o carregador segue sendo a única fonte do endereço (C2.3).
+- **Ajustes pedidos:**
+  1. Com o sim, um comentário na #142 registra o desvio e o motivo. O texto da #135 é corrigido no próximo PR `docs/`.
+  2. Nenhum termo novo no `GLOSSARY.md`, como no #141: os nomes são de implementação, e "Variante da foto" encostaria nas variantes do catálogo.
+  3. A regra de cache casa só com o padrão do nome com hash, desde já. O E2E confere que um 404 fora do padrão não sai imutável. O 404 de um nome dentro do padrão vira `ASSUMPTION`.
+  4. Sem o ramo da R4 na regra: a base é um caminho, o teste exige isso, e a R4 decide o resto.
+  5. O componente não usa o nome `priority`. Ele recebe o `loading` e o `fetchPriority` do HTML.
+- **Para a conferência hospedada (#85, depois da #78):** o `Cache-Control` das fotos na CDN da Vercel, que o E2E não cobre.
+- **Lista do PR `docs/` antes do #143:** ganha a correção do texto da C2 na #135.
