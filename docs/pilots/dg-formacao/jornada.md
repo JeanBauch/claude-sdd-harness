@@ -378,6 +378,8 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A154 | O implementer da `/ship-ticket` foi interrompido uma vez por uma sessão travada e retomou do estado da árvore, sem commit perdido | relatório da S79 | Aberto, 1 ocorrência, sem custo. Conta como sinal se repetir |
 | A155 | A `/ship-ticket` passa ao implementer só `Ticket #<n>, spec #<spec>`. O plano aprovado e os ajustes do usuário não estavam na #142 e chegaram ao implementer por um arquivo no scratchpad, que some com a sessão | relatório da S80; `templates/project/.claude/skills/ship-ticket/SKILL.md`, passo 4 | Corrigido no template: o prompt do implementer leva o plano depois de `Approved plan:`, com os ajustes, e o implementer o segue. O passo 7 repete o passo 4, então a escalada também o leva. O usuário sincroniza a skill e o agente no próximo PR `docs/` |
 | A156 | O WebKit não abriu no PC na S80 (`browserType.launch: Target page, context or browser has been closed`, também num `webkit.launch()` solto), e na conferência do plano da S79 ele tinha aberto. Os 3 testes dos três motores e os 7 do `password-reset`, que dependem do WebKit, só se confirmaram no CI, que passou com 197 | relatório da S80; log do CI do `76c99f2` | Aberto, 1 ocorrência, sem custo: o CI cobre. Se repetir, investigar a `libcurl.dll` que o `playwright install` diz faltar (A152) |
+| A157 | O job `ci` estourou os 20 min duas vezes em 22/12: no `main` depois do merge do #159 (run 51171470588, cancelado) e na primeira tentativa do PR #160 (run 51176676583). Nos dois, o apt do `playwright install --with-deps` levou cerca de 15 min. Rodar de novo só o job que falhou passou | relatório da S81 | Aberto, 2 ocorrências no mesmo dia. A documentação do Playwright (docs/ci, lida em 22/12) não recomenda cache dos navegadores, porque as dependências do sistema não entram em cache, e mostra o job num contêiner `mcr.microsoft.com/playwright:v<versão>-noble`. Se repetir, vira ticket: o contêiner, na versão do Playwright do lockfile |
+| A158 | O bloco `nextjs-agent-upgrade` que o `next dev` escreve no `AGENTS.md`, importado pelo `CLAUDE.md`, manda o agente seguir os lembretes de upgrade do Next. A política padrão é `security` (`agentUpgrade.md` do Next 16.5.3), e um lembrete para o `next dev` ou o `next build` do agente com instruções para relatar o upgrade. Num ticket, o agente poderia atualizar o Next fora do escopo | revisão do PR #160 | Aberto. Recomendado manter a política `security`, que é o canal que avisaria o que o Dependabot não avisou (A149), e pôr nos Gotchas do `CLAUDE.md` que um lembrete vira nota no relatório e PR próprio, nunca upgrade no ticket. Até o próximo PR `docs/`, o prompt de cada ticket diz isso |
 
 ## Cota por fase
 
@@ -467,6 +469,7 @@ Uma linha por sessão, copiada do relatório.
 | S78 | Ticket 2 da C (#140, PR #154) | Sonnet → Opus (bug de correção no review) | 48% (fim da S77) → virou → 23% | 2% (fim da S77) → 6%, incluindo a sessão acompanhada (conferência do plano) |
 | S79 | Ticket 3 da C (#141, PR #158) | Sonnet | 23% (fim da S78) → virou → 5% | 6% (fim da S78) → 13%, incluindo a sessão acompanhada (conferência do plano com a página descartável nos três motores) |
 | S80 | Ticket 4 da C (#142, PR #159) | Sonnet | 5% (fim da S79) → 18% | não medido: o `/usage` colado veio sem a semana |
+| S81 | Sincronia `docs/` dos tickets 1 a 4 da C (PR #160) | Sonnet | não medido → 10% | não medido: o `/usage` colado veio sem a semana |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -3851,5 +3854,55 @@ Passos:
 10. Rode pnpm format:check, pnpm typecheck, pnpm lint e pnpm test, cada um separado, e faça o commit. Rode o /code-review com xhigh main..HEAD e o /mattpocock-skills:code-review com main, e dê um veredito a cada achado. Abra o PR com a tabela do passo 4, a lista dos passos 2, 3 e 5 a 8, e os vermelhos dos passos 7 e 8. Pronto quando o CI estiver verde. Pare: o usuário leva o PR à sessão acompanhada antes do merge.
 Já decidido e vale aqui: as PROPOSTA entram agora, e não no /retro; as capturas sobem só nos PRs de ticket, com 7 dias; o @types/node fica no major do Node do projeto; o bloco do AGENTS.md entra como o Next 16.5.3 o escreve; o desvio da C2 foi aprovado pelo usuário na S80. Se um item contradisser o código do main, aponte em vez de escolher.
 Fora de escopo: código do app, inclusive mover o z.config para um ponto de entrada único (A153); os itens "Unverified" que nenhum dos cinco comentários cita; a frase da R4 na C2.3; criar tickets.
+Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
+```
+
+### 22/12/2026 · Sessão 81 · Sincronia `docs/` · R1 (spec C) · regras dos tickets #139 a #142, PR #160
+
+- **Resumo:** as `PROPOSTA:` da #139 (duas), da #140, da #141 e da #142 estão nas skills `ui-design-system` e `seo` e no `CLAUDE.md`. A `ship-ticket` foi sincronizada com o template (A146 e A155), e o implementer ganhou a linha do `Approved plan:`. O `AGENTS.md` ganhou o bloco do Next (A148), o `dependabot.yml` ignora o major do `@types/node` (A151) e o CI sobe as capturas só de `feat/`. A #135 teve duas frases editadas, com o sim do usuário. Cinco commits, Sonnet, sem escalada.
+- **Portão:** o merge do PR #160 é do usuário. Recomendado.
+- **Conferência:**
+  - a `ship-ticket` difere do `main` só nas duas linhas do template, e o implementer só na linha à mão → ok;
+  - os itens dos cinco comentários têm destino na tabela do PR: nenhum recusado e quatro ajustados ao `main` → ok;
+  - o Gotcha do `zod-jitless` cita a lista do teste que o prova, e os Gotchas do teste comum citam a lista `apartFromTheCommonTest` → ok;
+  - os passos 7 e 8 têm vermelho e verde ("1 failed", depois "41 passed"; "1 failed | 60 passed", depois "61 passed") → ok;
+  - o `dependabot.yml` ignora só o `semver-major` do `@types/node`, e a condição do `ci.yml` acrescenta `startsWith(github.head_ref, 'feat/')` sem mudar o resto → ok;
+  - o corpo da #135 tem as duas frases, a da C1.10 e a das Fotos, com o link do DESVIO → ok;
+  - CI verde no `06a58ae` nos cinco checks, `mergeStateStatus` CLEAN → ok;
+  - 17 findings com veredito, nenhum bug de correção → ok.
+- **Erro do prompt da S81:** o passo 2 chamou de "passo 5" a revisão da `ship-ticket`, que é a seção 6. É o tipo do A33: um fato do arquivo citado sem conferir.
+- **Sinais:**
+  - A157 e A158, novos;
+  - o CI do `main` no `97d114a`, o merge do #159, ficou cancelado. O `main` volta a ter CI verde com o merge do #160;
+  - o `pnpm test` precisa do Postgres no ar, e a sessão o subiu. O prompt pediu o Docker, mas não o `pnpm db:up`;
+  - o "Unverified" e o cabeçalho do `TOKENS.md` ainda dizem que nenhum código cobre o que o R1 já testou. Fica para o `/retro` da C.
+- **Cota:** janela em 10%; a semana não foi medida.
+- **Pendentes do usuário:** o merge do #160 e a regra do A158.
+- **Próximo:** S82, ticket 5, #143, o primeiro de tela. Prompt:
+
+```
+Antes de colar (no PC): faça o merge do PR #160; abra o Docker Desktop, escolha o Sonnet e digite /clear, ou abra uma sessão nova.
+
+Sessão 82 · F6 + F7 · Fatia R1 (Vitrine) · ticket #143 (spec C, ticket 5 de 14)
+Objetivo: dar a toda página o cabeçalho e o rodapé únicos, a home provisória e a página de não encontrado, com o teste que percorre os links internos.
+Leia primeiro: a #143 inteira (gh issue view 143 --json body,comments); a skill ui-design-system, com o PROTOTYPE.md nas seções que o ticket cita; src/domain/config/site.ts e o next.config.ts; e2e/support/test.ts e e2e/support/csp-violations.ts; o layout raiz e os layouts das telas de autenticação, da conta e do backoffice; o teste do R0 que compara o não encontrado do backoffice com o de um endereço qualquer.
+Passos:
+1. Rode git switch main e git pull --ff-only, depois pnpm install --frozen-lockfile, pnpm exec playwright install chromium firefox webkit e pnpm db:up: pronto quando o git log tiver o merge do #160 e o Postgres estiver no ar. Se o merge faltar, pare e avise o usuário.
+2. Mostre o plano e pare. Ele responde:
+   a. quais layouts ganham o cabeçalho e o rodapé, e como ficam de fora a manutenção, o erro global e o rodapé das telas de dois painéis, com o não encontrado do backoffice igual ao de um endereço qualquer (C4.2);
+   b. o que é Server Component e o que é Client Component no cabeçalho, e como a página atual ganha o aria-current sem tirar o cabeçalho do shell estático;
+   c. de onde vem o menu abaixo de 768 px (componente do shadcn ou próprio) e como ele cumpre o foco preso, o Esc e o link que fecha (C3.9), nos três motores, com o que a Nota 3 pede se o Tab do WebKit não alcançar os links;
+   d. como o cabeçalho fixo deixa o alvo do foco e da âncora à vista, e como ele passa a rolar com a página abaixo de 320 px de altura (C3.11);
+   e. como a validação do contato (C3.6) convive com o site.ts sem imports, que o next.config.ts carrega pelo caminho, e se algum schema chega ao navegador (Gotcha do zod-jitless);
+   f. como o teste comum se comporta num contexto com o JavaScript desligado (C3.12), em que o addInitScript e o exposeBinding da escuta da CSP não rodam;
+   g. como o teste da C3.8 percorre os links, reconhece o não encontrado pelo conteúdo, confere as âncoras e guarda a lista de exceções;
+   h. a lista dos testes do R0 cujo ponto de partida muda com o cabeçalho, e o motivo de cada um (C6.6);
+   i. de onde vem o símbolo da IBAV e em que formato, sob a img-src do #141;
+   j. as capturas da C3.19 e da C4.10: páginas, larguras e o menu aberto;
+   k. os nomes públicos novos (funções, arquivos e constantes), cada um com o termo do GLOSSARY.md.
+   Pronto quando o plano estiver na tela. O usuário o leva à sessão acompanhada e volta com o sim.
+3. Com o sim, o usuário digita /ship-ticket 143. A skill leva o plano aprovado ao implementer depois de "Approved plan:". Siga a skill até o PR aberto, com o CI verde.
+Já decidido e vale aqui: o cabeçalho em noite fixa, com a troca de tom só nas páginas com hero noturno, que é do #145; 320 px como largura mínima; os textos, o contato e o endereço provisórios, com o contato num domínio reservado; a CSP do #141 não muda; um lembrete de upgrade do Next na saída do next dev ou do next build vira nota no relatório, e nunca upgrade neste ticket (A158); mudança numa skill ou no CLAUDE.md vira comentário PROPOSTA: na #143.
+Fora de escopo: o estado da sessão no cabeçalho e o prefetch, que são do #144; a troca de tom e Quem Somos, do #145; as páginas de erro, recusa e manutenção, do #148; Termos e Privacidade, do #149.
 Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
 ```
