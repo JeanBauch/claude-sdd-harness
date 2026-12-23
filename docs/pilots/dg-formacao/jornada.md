@@ -3921,3 +3921,21 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
 ```
 
 Linha a mais em "Já decidido": o E2E prova só o que precisa do navegador e do servidor; volume não é cobertura, e cada E2E custa tempo de CI e uma chance de falhar sem motivo.
+
+### 23/12/2026 · Sessão acompanhada · Plano do #143 (S82) conferido
+
+- **Merges do usuário antes da S82:** #160 (`f8b2c81`), com o CI do `main` verde. O #161 e o #162 (Dependabot, só versões de correção, CI verde) seguem abertos, com o merge recomendado. O `@types/node` do #161 ficou no 24, então a regra do A151 funciona.
+- **Veredito:** aprovado com oito ajustes. Os quatro desvios para teste de componente (C3.5, C3.1, C3.6 e C3.7) são decisão do usuário, com o sim recomendado.
+- **Conferido aqui, no projeto:**
+  - o `usePathname` resolve no prerender em rota estática e suspende em parâmetro desconhecido, então o `Suspense` do plano é o que a referência pede (`use-pathname.md`, seção sobre `cacheComponents`);
+  - o `GLOSSARY.md` não está entre os arquivos de regra do `protect-paths`, então a branch `feat/` pode editá-lo.
+- **Ajustes pedidos:**
+  1. O `SkipLink` entra no `SiteHeader`, e não só no layout `(site)`. Assim o não encontrado, que fica fora do grupo, também o tem (C3.10).
+  2. O E2E 1, o HTML do servidor por `request.get`, roda só no Chromium, porque a requisição não passa pelo motor. Os três motores ficam para o foco, o menu, o cabeçalho fixo e o reflow.
+  3. A troca de 767 para 768 px é uma media query e fica no Chromium. Os três motores rodam o menu a 320 px.
+  4. O E2E 6 (C3.14) e o 7 (C3.5) viram um teste só, com uma página por layout: a home, a `/conta`, o `/backoffice` com sessão de equipe, o não encontrado e uma tela de dois painéis. Em cada uma, ele confere o rodapé e o cabeçalho noturno depois de rolar. O plano deixava de fora o backoffice com rodapé, e o "`/backoffice` como titular" era o não encontrado repetido.
+  5. O reflow roda só a 320 px, nos três motores. As larguras de 768 e 1280 px são das capturas, no Chromium.
+  6. O teste sem JavaScript não ganha o ouvinte de console. Sem JavaScript nada roda, e as mesmas páginas passam pela escuta nos testes com JavaScript. O comentário basta.
+  7. A sonda `keyToReachLinks` roda uma vez por motor, num fixture de worker, e não a cada teste.
+  8. No `GLOSSARY.md`, entra só o "Contato do site", que a spec D reusa e que tem regra própria (um só, e-mail ou `https:`). Cabeçalho, Rodapé e Página não encontrada são palavras comuns, sem sentido próprio no projeto. Ficam fora, como no #141 e no #142.
+- **Sinal:** a Nota 3 se confirmou no WebKit local, onde o Tab não alcança links. Falta ver como se comporta o WebKit do Linux, no CI.
