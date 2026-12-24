@@ -4026,6 +4026,6 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
   2. O plano registra que nenhum `<Link>` de `src/` usa `prefetch={true}`, porque com `'shell'` ele ainda renderiza no servidor. A revisão confere isso no diff.
 - **E2E:** 12 testes novos.
   - Só três rodam nos três motores: entrar e sair (o `Set-Cookie`, Nota 4), o "Entrar" que não aparece durante a carga (o `scripting` de cada motor) e o menu com a sessão (a C3.9 pede os três motores).
-  - Os outros rodam no Chromium, e quatro são só requisição, sem navegador.
+  - Os outros rodam no Chromium, e dois são só requisição, sem navegador.
   - O instrutor, a equipe com mais de 12 h, a falha do "Sair" e o menu de equipe descem para o seam 2 ou para o teste de componente. A lista segue a regra de 22/12.
 - **Nota 4:** a sessão conferiu num servidor HTTP em `localhost` que os três motores guardam o cookie sem `Secure`, no Windows. O teste de entrar e sair nos três motores confirma o mesmo no Linux do CI.
