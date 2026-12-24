@@ -4012,3 +4012,20 @@ Já decidido e vale aqui: o cabeçalho como o #143 o deixou, com os ASSUMPTION d
 Fora de escopo: a troca de tom e Quem Somos, que são do #145; as páginas de erro, recusa e manutenção, do #148; Termos e Privacidade, do #149.
 Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
 ```
+
+### 24/12/2026 · Sessão acompanhada · Plano do #144 (S83) conferido
+
+- **Merges do usuário antes da S83:** #163 (`01716f9`), #162 e #161. O #161 entrou em conflito no lockfile depois do #162. Com o sim do usuário, a sessão acompanhada comentou `@dependabot rebase`, e o CI voltou verde. O erro foi meu: na entrada da S82 escrevi que a ordem era livre, olhando só o #163. O #161 e o #162 mexem os dois no lockfile.
+- **Veredito:** aprovado com dois ajustes. Os cinco desvios e as capturas de equipe são decisão do usuário, com o sim recomendado.
+- **Conferido aqui, no projeto:**
+  - o `ensureStatic` existe no Next 16.5.3 e aceita `'shell'` (`route-segment-config/ensureStatic.md`). O "Good to know" dele diz que um `<Link prefetch={true}>` ainda pode renderizar no servidor com `'shell'`;
+  - passar a promessa sem `await` e lê-la atrás do `Suspense` é o padrão do `optimizing-the-static-shell.md`. O plano lê a promessa num Server Component com `use()`, para o teste de componente continuar funcionando. O plano B cobre o caso de o build recusar;
+  - o `networkidle` está marcado **DISCOURAGED** nos tipos do Playwright 1.66.1 (`playwright-core/types/types.d.ts`). Ele é uma espera por tempo, de 500 ms sem rede.
+- **Ajustes pedidos:**
+  1. O teste do prefetch (NF-C5) não usa o `networkidle`. O sinal de pronto é a chegada da resposta de prefetch de cada link da página que mantém o prefetch padrão. Essa lista fica escrita no teste, para cada conta.
+  2. O plano registra que nenhum `<Link>` de `src/` usa `prefetch={true}`, porque com `'shell'` ele ainda renderiza no servidor. A revisão confere isso no diff.
+- **E2E:** 12 testes novos.
+  - Só três rodam nos três motores: entrar e sair (o `Set-Cookie`, Nota 4), o "Entrar" que não aparece durante a carga (o `scripting` de cada motor) e o menu com a sessão (a C3.9 pede os três motores).
+  - Os outros rodam no Chromium, e quatro são só requisição, sem navegador.
+  - O instrutor, a equipe com mais de 12 h, a falha do "Sair" e o menu de equipe descem para o seam 2 ou para o teste de componente. A lista segue a regra de 22/12.
+- **Nota 4:** a sessão conferiu num servidor HTTP em `localhost` que os três motores guardam o cookie sem `Secure`, no Windows. O teste de entrar e sair nos três motores confirma o mesmo no Linux do CI.
