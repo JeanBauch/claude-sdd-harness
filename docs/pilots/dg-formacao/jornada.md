@@ -380,6 +380,9 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A156 | O WebKit não abriu no PC na S80 (`browserType.launch: Target page, context or browser has been closed`, também num `webkit.launch()` solto), e na conferência do plano da S79 ele tinha aberto. Os 3 testes dos três motores e os 7 do `password-reset`, que dependem do WebKit, só se confirmaram no CI, que passou com 197 | relatório da S80; log do CI do `76c99f2` | Aberto, 1 ocorrência, sem custo: o CI cobre. Se repetir, investigar a `libcurl.dll` que o `playwright install` diz faltar (A152) |
 | A157 | O job `ci` estourou os 20 min duas vezes em 22/12: no `main` depois do merge do #159 (run 51171470588, cancelado) e na primeira tentativa do PR #160 (run 51176676583). Nos dois, o apt do `playwright install --with-deps` levou cerca de 15 min. Rodar de novo só o job que falhou passou | relatório da S81 | Aberto, 2 ocorrências no mesmo dia. A documentação do Playwright (docs/ci, lida em 22/12) não recomenda cache dos navegadores, porque as dependências do sistema não entram em cache, e mostra o job num contêiner `mcr.microsoft.com/playwright:v<versão>-noble`. Se repetir, vira ticket: o contêiner, na versão do Playwright do lockfile |
 | A158 | O bloco `nextjs-agent-upgrade` que o `next dev` escreve no `AGENTS.md`, importado pelo `CLAUDE.md`, manda o agente seguir os lembretes de upgrade do Next. A política padrão é `security` (`agentUpgrade.md` do Next 16.5.3), e um lembrete para o `next dev` ou o `next build` do agente com instruções para relatar o upgrade. Num ticket, o agente poderia atualizar o Next fora do escopo | revisão do PR #160 | Aberto. Recomendado manter a política `security`, que é o canal que avisaria o que o Dependabot não avisou (A149), e pôr nos Gotchas do `CLAUDE.md` que um lembrete vira nota no relatório e PR próprio, nunca upgrade no ticket. Até o próximo PR `docs/`, o prompt de cada ticket diz isso |
+| A159 | Na S82, o `/code-review` do passo 6 da `ship-ticket` não conhecia o plano aprovado e apontou de novo um desvio que o usuário tinha aprovado: o "Fale Conosco" no teste de componente, e não no E2E. A sessão deu o reject à mão. O `mattpocock-skills:code-review` recebe o plano no prompt, mas o built-in recebe só o alvo | relatório da S82 | Corrigido no template (`a6a9495`). Antes do implementer, a skill comenta no ticket cada desvio do plano aprovado (`Desvio aprovado: ...`), e um achado que pede o que esse comentário mudou recebe reject. O comentário também guarda o desvio no ticket, como o DESVIO do #142. Vai ao projeto no próximo PR `docs/`; até lá, o prompt de cada ticket pede os comentários |
+| A160 | Um teste do WebKit que a correção não tocou (C3.11, o cabeçalho fixo) falhou 3 vezes em cerca de 200 no implementer, no PC. O CI não mediu. É o WebKit local do Windows, o mesmo do A156 | relatório da S82 | Aberto. Se falhar no CI, vira uma issue `flaky:`, pela regra da seção 9 da `ship-ticket` |
+| A161 | No passo 1 da S82, a sessão encadeou o `pnpm install` e o `playwright install` com `tail`, o que esconde o código de saída e contraria o Gotcha do `CLAUDE.md`. O prompt pedia os comandos numa frase só | relatório da S82 | Aberto. O prompt da S83 pede cada comando na sua chamada, sem pipe. Se repetir assim mesmo, o Gotcha passa a citar o passo de preparação |
 
 ## Cota por fase
 
@@ -470,6 +473,7 @@ Uma linha por sessão, copiada do relatório.
 | S79 | Ticket 3 da C (#141, PR #158) | Sonnet | 23% (fim da S78) → virou → 5% | 6% (fim da S78) → 13%, incluindo a sessão acompanhada (conferência do plano com a página descartável nos três motores) |
 | S80 | Ticket 4 da C (#142, PR #159) | Sonnet | 5% (fim da S79) → 18% | não medido: o `/usage` colado veio sem a semana |
 | S81 | Sincronia `docs/` dos tickets 1 a 4 da C (PR #160) | Sonnet | não medido → 10% | não medido: o `/usage` colado veio sem a semana |
+| S82 | Ticket 5 da C (#143, PR #163) | Sonnet → Opus (dois bugs de correção na revisão) | não medido → 28% | não medido: o `/usage` colado veio sem a semana |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -3939,3 +3943,72 @@ Linha a mais em "Já decidido": o E2E prova só o que precisa do navegador e do 
   7. A sonda `keyToReachLinks` roda uma vez por motor, num fixture de worker, e não a cada teste.
   8. No `GLOSSARY.md`, entra só o "Contato do site", que a spec D reusa e que tem regra própria (um só, e-mail ou `https:`). Cabeçalho, Rodapé e Página não encontrada são palavras comuns, sem sentido próprio no projeto. Ficam fora, como no #141 e no #142.
 - **Sinal:** a Nota 3 se confirmou no WebKit local, onde o Tab não alcança links. Falta ver como se comporta o WebKit do Linux, no CI.
+
+### 23/12/2026 · Sessão 82 · F6 + F7 · R1 (spec C) · ticket #143, PR #163
+
+- **Resumo:** o cabeçalho, o menu, o rodapé, a home provisória e o não encontrado, em dois commits: a implementação e as correções da revisão. Sonnet → Opus: a revisão achou dois bugs de correção. O painel do menu não rolava a 320 × 256, e sem JavaScript, a 320 px, o "Entrar" ficava fora do alcance (C3.12). São 27 findings (8 fix, 11 accept, 8 reject), 8 ASSUMPTION e uma PROPOSTA com quatro itens. O CI passou de primeira.
+- **Portão:** o merge do #163 é do usuário, depois de ver as capturas da C3.19 e da C4.10 e os quatro comentários "Mudança visual:". Recomendado.
+- **Conferência:**
+  - os oito ajustes estão no código → ok:
+    - o `SkipLink` é renderizado pelo `SiteHeader`;
+    - o HTML do servidor e a troca de 767 para 768 px rodam só no Chromium;
+    - o rodapé e o cabeçalho noturno são um teste só, que inclui o backoffice com sessão de equipe;
+    - o reflow roda nos três motores só a 320 px. O cabeçalho fixo roda a 1280 e a 320 px, porque são dois cabeçalhos;
+    - o teste sem JavaScript tem só o comentário;
+    - a sonda da tecla é um fixture de worker;
+    - o glossário ganhou só o "Contato do site";
+  - um desvio pequeno do ajuste 4: as telas de dois painéis são cinco endereços num teste só, no Chromium, e não uma tela. Custa cinco navegações e nenhum motor a mais → aceito, sem mudança;
+  - o passo 5 tem a saída de cada comando: o `pnpm test` deu 1447 passed e 44 expected fail, e o `pnpm test:e2e` deu 248 passed em 44,4 s → ok;
+  - o CI está verde no `0543fde` nos cinco checks, com `mergeStateStatus` CLEAN → ok;
+  - a escalada seguiu a seção 7 da skill e está comentada na #143 → ok;
+  - a linha de métricas está na #143 → ok.
+- **E2E:** o total passou de 197 (S80) para 248.
+  - O aumento vem dos critérios que pedem os três motores: o foco (C3.10), o menu (C3.9) e o cabeçalho fixo (C3.11).
+  - As duas correções da revisão trouxeram um teste cada (320 × 256 e o "Entrar" sem JavaScript), e cada uma cobre um bug real.
+  - O job `ci` levou 6 min 47 s, contra cerca de 5 min no `6a25f0e`. Continua longe do limite de 20 min.
+- **Sinais:**
+  - A159, A160 e A161, novos;
+  - a correção do A155 funcionou: o implementer recebeu o plano depois do "Approved plan:" e seguiu os oito ajustes;
+  - a #143 não tem comentário de desvio: os quatro desvios aprovados estão só no plano, e o registro deles fica no corpo do PR e nesta entrada. O A159 corrige isso dos próximos tickets em diante;
+  - a Nota 3 se confirmou no WebKit do Windows, onde nenhuma tecla leva o foco a links. O teste põe o foco nas pontas por script e prova o laço da armadilha de foco com Tab e Shift+Tab. No CI, que roda em Linux, ele passou;
+  - o "dois hoje" do `CLAUDE.md` já são três (item 1 da PROPOSTA);
+  - a semana do `/usage` não veio pela terceira sessão seguida.
+- **Cota:** janela em 28%; a semana não foi medida.
+- **Pendentes do usuário:**
+  - o merge do #163;
+  - os merges do #161 e do #162. O #163 não toca o lockfile, então a ordem é livre;
+  - a regra do A158;
+  - a ordem da S83.
+- **Próximo:** S83, ticket 6, #144, o primeiro ticket com `model:opus`. A sincronia `docs/` vem depois dele, com:
+  - a PROPOSTA da #143 e a da #144;
+  - o A158 e o A159;
+  - as regras de E2E do `CODING_STANDARDS.md`.
+
+  Até lá, o prompt faz à mão o que o A159 pôs no template. Prompt:
+
+```
+Antes de colar (no PC): faça o merge do PR #163, e o do #161 e do #162 se ainda não fez; abra o Docker Desktop, escolha o Opus e digite /clear, ou abra uma sessão nova. O Opus é porque a #144 tem model:opus: sessão, cache e prefetch, e o plano é onde o erro começa.
+
+Sessão 83 · F6 + F7 · Fatia R1 (Vitrine) · ticket #144 (spec C, ticket 6 de 14)
+Objetivo: pôr o estado da sessão no cabeçalho e no menu sem tirar o cabeçalho do shell estático, com o prefetch só do shell.
+Leia primeiro: a #144 inteira (gh issue view 144 --json body,comments); os comentários da #143 (os dois ASSUMPTION e a PROPOSTA, que descrevem o cabeçalho como ficou e o não encontrado montado no layout mais próximo); as skills auth-identity, next-architecture e ui-design-system; src/ui/site/; src/ui/auth/sign-out-button.tsx e use-sign-out.ts; e2e/support/staff.ts, e2e/support/test.ts e o projeto database do playwright.config.ts, que é o servidor com o banco fora.
+Passos:
+1. Rode, cada um na sua chamada e sem pipe (Gotcha do CLAUDE.md): git switch main, git pull --ff-only, pnpm install --frozen-lockfile, pnpm exec playwright install chromium firefox webkit e pnpm db:up. Pronto quando o git log tiver o merge do #163 e o Postgres estiver no ar. Se o merge faltar, pare e avise o usuário.
+2. Mostre o plano e pare. Ele responde:
+   a. onde a sessão é lida para o cabeçalho, com o Suspense e o fallback que reserva o lugar (C3.3), e como o resto do cabeçalho fica no shell estático;
+   b. como o visitante sem cookie não chega ao banco (NF-C1), e como o cabeçalho e o conteúdo da mesma renderização fazem uma leitura só da sessão (NF-C2, como a NF-1 da #3);
+   c. o que acontece com o banco fora e um cookie de sessão (C3.4): a resposta 200, o estado de visitante e o registro do erro, com o teste de cada parte;
+   d. como o "Sair" do cabeçalho e do menu reusa o do R0 com a mesma mensagem de falha (C3.2), e o estado da sessão dentro do menu, como pessoa logada e como equipe (C3.9);
+   e. como o "Entrar" sem JavaScript fica no espaço reservado e aparece só com o JavaScript desligado (C3.12), junto do ASSUMPTION da #143 sobre o "Entrar" abaixo de 768 px;
+   f. como o teste do prefetch (NF-C5) vê as respostas de prefetch, o no-store e as páginas privadas, como visitante e como pessoa logada, com a lista de exceções da C3.8 fora da conta;
+   g. a conferência da Nota 4: se o WebKit aceita o cookie sem Secure em http://localhost, e o que fica só no Chromium se não aceitar;
+   h. a lista dos testes E2E novos: o critério que cada um prova, por que um teste de componente ou de unidade não basta, os motores, as larguras e as contas do seed. A matriz de contas e motores não é mais larga que o critério pede. Onde a #144 pede seam 5 e um seam mais baixo prova o mesmo, proponha a troca como desvio para o usuário aprovar;
+   i. as capturas da C3.19 como pessoa logada;
+   j. os nomes públicos novos (funções, arquivos e constantes), cada um com o termo do GLOSSARY.md.
+   Pronto quando o plano estiver na tela. O usuário o leva à sessão acompanhada e volta com o sim.
+3. Com o sim, comente na #144 cada ponto em que o plano aprovado se afasta do ticket, um comentário por ponto: "Desvio aprovado: <o que muda e por quê>". Na revisão do passo 6 da ship-ticket, um achado que pede o que um desses comentários mudou é reject, citando o comentário. Pronto quando os comentários estiverem na #144.
+4. O usuário digita /ship-ticket 144. A skill leva o plano aprovado ao implementer depois de "Approved plan:". Siga a skill até o PR aberto, com o CI verde.
+Já decidido e vale aqui: o cabeçalho como o #143 o deixou, com os ASSUMPTION da #143 (fixo, 5rem, menu com o sheet do shadcn); o perfil ativo e "Meu perfil" são da R3, e "Meus cursos", da R2; a CSP do #141 não muda; o E2E prova só o que precisa do navegador e do servidor, porque volume não é cobertura e cada E2E custa tempo de CI e uma chance de falhar sem motivo; um lembrete de upgrade do Next na saída do next dev ou do next build vira nota no relatório, e nunca upgrade neste ticket (A158); mudança numa skill ou no CLAUDE.md vira comentário PROPOSTA: na #144.
+Fora de escopo: a troca de tom e Quem Somos, que são do #145; as páginas de erro, recusa e manutenção, do #148; Termos e Privacidade, do #149.
+Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
+```
