@@ -383,6 +383,8 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A159 | Na S82, o `/code-review` do passo 6 da `ship-ticket` não conhecia o plano aprovado e apontou de novo um desvio que o usuário tinha aprovado: o "Fale Conosco" no teste de componente, e não no E2E. A sessão deu o reject à mão. O `mattpocock-skills:code-review` recebe o plano no prompt, mas o built-in recebe só o alvo | relatório da S82 | Corrigido no template (`a6a9495`). Antes do implementer, a skill comenta no ticket cada desvio do plano aprovado (`Desvio aprovado: ...`), e um achado que pede o que esse comentário mudou recebe reject. O comentário também guarda o desvio no ticket, como o DESVIO do #142. Vai ao projeto no próximo PR `docs/`; até lá, o prompt de cada ticket pede os comentários |
 | A160 | Um teste do WebKit que a correção não tocou (C3.11, o cabeçalho fixo) falhou 3 vezes em cerca de 200 no implementer, no PC. O CI não mediu. É o WebKit local do Windows, o mesmo do A156 | relatório da S82 | Aberto. Se falhar no CI, vira uma issue `flaky:`, pela regra da seção 9 da `ship-ticket` |
 | A161 | No passo 1 da S82, a sessão encadeou o `pnpm install` e o `playwright install` com `tail`, o que esconde o código de saída e contraria o Gotcha do `CLAUDE.md`. O prompt pedia os comandos numa frase só | relatório da S82 | Aberto. O prompt da S83 pede cada comando na sua chamada, sem pipe. Se repetir assim mesmo, o Gotcha passa a citar o passo de preparação |
+| A162 | Na conferência do plano do #143, a sessão acompanhada (ajuste 5) deixou o reflow só a 320 px, e as larguras de 768 e 1280 px só nas capturas. A 768 px, a linha do cabeçalho passava 35 px da janela desde o #143. Nem o teste nem a conferência visual das capturas viram o problema, e o #144 o achou ao medir | ASSUMPTION da #144; conferência do plano do #143 | Corrigido no template (`395af31`): uma checagem de layout roda na largura mais estreita de cada layout, a borda de baixo de cada breakpoint. Vai ao projeto na S84 e está na memória da sessão acompanhada |
+| A163 | O `pnpm build` passou a imprimir o aviso "default secret" do Better Auth. O cabeçalho carrega o módulo de auth no prerender, e o build não tem o segredo. Em execução, com `NODE_ENV=production`, o Better Auth se recusa a assinar sem o segredo (comentário do Dockerfile), então o aviso no build é esperado | relatório da S83 | Aberto. A S84 põe nos Gotchas do `CLAUDE.md` que o aviso é esperado no build, para nenhuma sessão ir atrás dele |
 
 ## Cota por fase
 
@@ -474,6 +476,7 @@ Uma linha por sessão, copiada do relatório.
 | S80 | Ticket 4 da C (#142, PR #159) | Sonnet | 5% (fim da S79) → 18% | não medido: o `/usage` colado veio sem a semana |
 | S81 | Sincronia `docs/` dos tickets 1 a 4 da C (PR #160) | Sonnet | não medido → 10% | não medido: o `/usage` colado veio sem a semana |
 | S82 | Ticket 5 da C (#143, PR #163) | Sonnet → Opus (dois bugs de correção na revisão) | não medido → 28% | não medido: o `/usage` colado veio sem a semana |
+| S83 | Ticket 6 da C (#144, PR #164) | Opus (`model:opus`) | 28% (fim da S82) → virou → 0% | não medido (fim da S82) → 28% |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -4029,3 +4032,65 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
   - Os outros rodam no Chromium, e dois são só requisição, sem navegador.
   - O instrutor, a equipe com mais de 12 h, a falha do "Sair" e o menu de equipe descem para o seam 2 ou para o teste de componente. A lista segue a regra de 22/12.
 - **Nota 4:** a sessão conferiu num servidor HTTP em `localhost` que os três motores guardam o cookie sem `Secure`, no Windows. O teste de entrar e sair nos três motores confirma o mesmo no Linux do CI.
+
+### 24/12/2026 · Sessão 83 · F6 + F7 · R1 (spec C) · ticket #144, PR #164
+
+- **Resumo:** o estado da sessão no cabeçalho e no menu, com o `ensureStatic = "shell"` no layout raiz e sem prefetch nas páginas privadas. O PR tem três commits: a implementação e duas rodadas de correção. Opus do começo ao fim, porque o ticket tem `model:opus`.
+  - A revisão achou quatro bugs de correção:
+    - o cabeçalho com uma sessão já recusada, depois de um redirect na navegação no cliente, deixava o "Backoffice" à vista da equipe com mais de 12 h;
+    - o redirect do proxy com o caminho de volta não atualizava o cabeçalho;
+    - o link para a `/conta` na confirmação de e-mail tinha prefetch;
+    - o Ctrl+clique e o clique do meio fechavam o menu.
+  - São 13 findings (9 fix, 3 accept, 1 reject), 3 ASSUMPTION, 2 PROPOSTA e 5 "Desvio aprovado:". O CI passou de primeira.
+- **Portão:** o merge do #164 é do usuário, depois de ver as capturas da C3.19 e os quatro comentários "Mudança visual:". Recomendado.
+- **Conferência:**
+  - os cinco desvios estão comentados na #144 antes do implementer, como o prompt pedia → ok. O único reject (S7, o `unstable_rethrow`) cita o plano aprovado, porque não é um desvio do ticket;
+  - os dois ajustes estão no código → ok:
+    - o teste do prefetch espera as respostas dos links com o prefetch padrão, sem o `networkidle`;
+    - o `git grep "prefetch={true}" -- src` acha só um comentário e uma string de teste;
+  - o passo 5 tem a saída de cada comando: o `pnpm test` deu 1485 passed e 44 expected fail, e o `pnpm test:e2e` deu 276 passed → ok;
+  - o CI está verde no `221c1a3` nos cinco checks, com `mergeStateStatus` CLEAN → ok;
+  - a linha de métricas está na #144 → ok.
+- **Um furo que é meu (A162):** a 768 px, a linha do cabeçalho passava 35 px da janela desde o #143. O ajuste 5 da conferência do #143 deixou o reflow só a 320 px, e as larguras de 768 e 1280 px só nas capturas. Nem o teste nem a conferência visual viram o problema. O #144 o achou ao medir o espaço reservado da equipe e o corrigiu como ASSUMPTION: menos espaço e sem os ícones decorativos entre 768 e 1023 px, e o "Minha conta" só com o avatar abaixo de 1280 px. Agora o teste 7 confere a rolagem horizontal a 768 px. A regra de E2E enxuto continua, mas cortar larguras precisa manter a mais estreita de cada layout.
+- **Sinais:**
+  - A162 e A163, novos;
+  - a correção do A159, feita à mão pelo prompt, funcionou: nenhum achado repetiu um desvio aprovado;
+  - o `TOKENS.md` fica em `.claude/` e não pode ser editado na branch do ticket, então as linhas de contraste do avatar viraram PROPOSTA. É o `protect-paths` funcionando como foi feito, e não um atrito;
+  - a semana do `/usage` veio, pela primeira vez desde a S79.
+- **Cota:** janela em 0% (virou); semana em 28%.
+- **Pendentes do usuário:**
+  - o merge do #164;
+  - a regra do A158, que entra na S84 se o usuário disser sim.
+- **Próximo:** S84, sincronia `docs/`. Ela leva ao projeto:
+  - as PROPOSTA da #143 e da #144;
+  - o A158, o A159 e o A163;
+  - as regras de E2E do `CODING_STANDARDS.md`, com a do A162.
+
+  O ticket 7, o #145, vem depois. Prompt:
+
+```
+Antes de colar (no PC): faça o merge do PR #164; abra o Docker Desktop, escolha o Sonnet e digite /clear, ou abra uma sessão nova.
+
+Sessão 84 · Sincronia docs/ · Fatia R1 (Vitrine) · regras dos tickets 5 e 6 da spec C (#143 e #144)
+Objetivo: levar às skills, ao TOKENS.md, ao CLAUDE.md, ao CODING_STANDARDS.md e à ship-ticket o que o #143 e o #144 deixaram como PROPOSTA ou atrito, antes do #145.
+Leia primeiro: os três comentários PROPOSTA abaixo, cada um inteiro; o CLAUDE.md; o CODING_STANDARDS.md.
+- https://github.com/JeanBauch/dg-formacao/issues/143#issuecomment-8013099155
+- https://github.com/JeanBauch/dg-formacao/issues/144#issuecomment-8040526315
+- https://github.com/JeanBauch/dg-formacao/issues/144#issuecomment-8041606132
+Passos:
+1. Rode git switch main, git pull --ff-only e git switch -c docs/r1-c-regras-2, cada um na sua chamada. Pronto quando a branch partir do main com o merge do #164.
+2. Pare e peça ao usuário (no PC): node F:/Projetos/IA/scripts/apply-template.mjs F:/Projetos/dg-formacao --only .claude/skills/ship-ticket/SKILL.md --force. Pronto quando o git diff da skill mostrar só duas mudanças: no passo 4, o comentário "Desvio aprovado:" no ticket antes do implementer; no passo 6, o reject de um achado que pede o que um desses comentários mudou.
+3. No CODING_STANDARDS.md, na seção Tests, acrescente à mão, depois de "A bug fix starts with a failing regression test.", as três linhas abaixo. Não use o apply-template, porque o arquivo do projeto tem seções próprias. Pronto quando o diff do arquivo for só essas linhas.
+   - An E2E test proves only what needs a real browser and server: navigation, focus and keyboard, layout, response headers and status, a real request. What a component or unit test can see, such as text, links and attributes, is tested there. More E2E tests are not more coverage: each one adds CI time and a chance to flake.
+   - Each E2E test names the criterion it proves. A matrix of engines, widths, pages or sessions is only as wide as that criterion asks. A layout check, such as no horizontal scroll, still runs at the narrowest width of each layout (the lower edge of each breakpoint): that is where a layout breaks first.
+   - An E2E test waits for something the page shows (a role, a URL, a response), never for a fixed time.
+4. Trate todos os itens de cada um dos três comentários PROPOSTA, até o fim do texto. Isso inclui o "dois hoje" do CLAUDE.md, que já são três, e as linhas N22 a N24 do TOKENS.md. Confira cada fato contra o main: os nomes, os testes e os valores que o comentário cita. Pronto quando cada item tiver o destino numa tabela: aplicado (arquivo e seção), ajustado (o que mudou e por quê) ou recusado (motivo). Nenhuma frase nova afirma algo que o código do main não tem.
+5. No CLAUDE.md, em Gotchas, acrescente duas linhas:
+   (a) A Next.js upgrade reminder in the output of next dev or next build becomes a note in the session report and a PR of its own, never an upgrade inside a ticket.
+   (b) pnpm build without BETTER_AUTH_SECRET prints Better Auth's default-secret warning, because the header loads the auth module during the prerender. It is expected in the build. At runtime, under NODE_ENV=production, Better Auth refuses to sign without the secret (see the Dockerfile).
+   Antes de escrever o (b), confira no main que o aviso sai num pnpm build sem o segredo e que o comentário do Dockerfile diz isso. Se um dos dois não bater, aponte em vez de escrever. Pronto quando as duas linhas estiverem lá.
+6. Rode pnpm format:check, pnpm typecheck, pnpm lint e pnpm test, cada um na sua chamada, e faça o commit. Rode o /code-review com xhigh main..HEAD e o /mattpocock-skills:code-review com main, e dê um veredito a cada achado. Abra o PR com a tabela do passo 4 e a lista dos passos 2, 3 e 5. Pronto quando o CI estiver verde. Pare: o usuário leva o PR à sessão acompanhada antes do merge.
+Já decidido e vale aqui: as PROPOSTA entram agora, e não no /retro; o ícone do avatar fica branco no hover, como o ASSUMPTION da #144 diz; a linha N23, que não passa, fica na tabela porque explica essa escolha; o bloco do Next no AGENTS.md fica como o Next o escreve, com a política security. Se um item contradisser o código do main, aponte em vez de escolher.
+Fora de escopo: código do app; o "Unverified" e o cabeçalho do TOKENS.md, que são do /retro da C; a frase da R4 na C2.3; criar tickets; editar o corpo da #135.
+Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
+```
