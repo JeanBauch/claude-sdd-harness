@@ -4188,3 +4188,19 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
 
   Ela muda só testes, roda no Sonnet e fica fora dos 14 tickets do G4.
 - **Ordem:** S85 com o #145, depois o #166, depois o ticket 8. O véu do menu com menos movimento vai ao plano do #145.
+
+### 26/12/2026 · Sessão acompanhada · Plano do #145 (S85) conferido
+
+- **Merge do usuário antes da S85:** #165.
+- **Veredito:** aprovado com quatro ajustes. Ficam com o usuário, com o sim recomendado: os desvios da C2.5 e da C7.1, um terceiro desvio (os pares da C3.18) e o avatar sem círculo no tom dia.
+- **Conferido aqui, no projeto:**
+  - o `cacheComponents.md` do Next instalado diz que, na navegação, a rota que sai fica `"hidden"` num `<Activity>`, com os efeitos limpos e recriados na volta, como o item b do plano;
+  - a altura do cabeçalho é a variável `--site-header-height` (5rem) do CSS global, que a rolagem também usa;
+  - a sessão confirmou o achado do véu do menu: o `animate-in` vence o `motion-reduce:animate-none`, e o véu não tem classe nenhuma para menos movimento. A correção vai na primitiva do painel.
+- **Ajustes pedidos:**
+  1. O E2E 3 (C3.16) e o 4 (C3.17 e C3.18) rodam só no Chromium. CSS calculado e axe não mudam com o motor, e a prova dessas linhas não pede os três. Os três motores ficam no 1 e no 2, onde a #145 os pede.
+  2. O reflow (E2E 9) roda nos três motores só a 320 px. As larguras de 768, 1024 e 1280 px rodam no Chromium. O 1280 entra porque é a largura mais estreita do layout em que "Minha conta" mostra o texto (regra do A162).
+  3. A primeira leitura do tom é feita antes de pintar, num efeito de layout que compara a base do hero com a altura do cabeçalho. O observador cuida só das mudanças. Assim, a volta pelo navegador não pinta um quadro em noite antes do dia (C3.15). O `rootMargin` sai da altura medida do cabeçalho (`--site-header-height`), mais 1 px, e não de um número escrito no código.
+  4. Os pares fora da lista da C3.18 (D8 no "Criar conta", D14 e N10 no erro do "Sair") viram um terceiro desvio. A linha da C3.18 lista só D1, D3 e D12 em dia e N1 e N3 em noite. Os botões vieram depois, com o #143 e o #144, e usam pares conferidos.
+- **O avatar em dia:** recomendo tirar o círculo, o que dá o D12. Fica dentro da C3.18 e não depende de uma linha nova no `TOKENS.md`, que a branch do ticket não pode editar. Vai num comentário "Mudança visual:".
+- **E2E:** com os ajustes, os três motores rodam em três testes: a troca de tom, a volta pelo navegador e o reflow a 320 px. Os outros rodam no Chromium, e o da NF-C4 é só requisição.
