@@ -385,6 +385,8 @@ Retro da spec A (S36, 04/12): as decisões estão no comentário `RETRO:` da #3 
 | A161 | No passo 1 da S82, a sessão encadeou o `pnpm install` e o `playwright install` com `tail`, o que esconde o código de saída e contraria o Gotcha do `CLAUDE.md`. O prompt pedia os comandos numa frase só | relatório da S82 | Aberto. O prompt da S83 pede cada comando na sua chamada, sem pipe. Se repetir assim mesmo, o Gotcha passa a citar o passo de preparação |
 | A162 | Na conferência do plano do #143, a sessão acompanhada (ajuste 5) deixou o reflow só a 320 px, e as larguras de 768 e 1280 px só nas capturas. A 768 px, a linha do cabeçalho passava 35 px da janela desde o #143. Nem o teste nem a conferência visual das capturas viram o problema, e o #144 o achou ao medir | ASSUMPTION da #144; conferência do plano do #143 | Corrigido no template (`395af31`): uma checagem de layout roda na largura mais estreita de cada layout, a borda de baixo de cada breakpoint. Vai ao projeto na S84 e está na memória da sessão acompanhada |
 | A163 | O `pnpm build` passou a imprimir o aviso "default secret" do Better Auth. O cabeçalho carrega o módulo de auth no prerender, e o build não tem o segredo. Em execução, com `NODE_ENV=production`, o Better Auth se recusa a assinar sem o segredo (comentário do Dockerfile), então o aviso no build é esperado | relatório da S83 | Aberto. A S84 põe nos Gotchas do `CLAUDE.md` que o aviso é esperado no build, para nenhuma sessão ir atrás dele |
+| A164 | Na S84, a sessão rodou `git pull origin main` na branch para trazer o merge do #164, e o `main` local ficou atrás. O `/code-review xhigh main..HEAD` revisou também os commits do #144 e deu 9 achados no código do app | relatório da S84 | Aberto. Os prompts de sincronia agora mandam parar quando o merge falta: o usuário faz o merge, e a sessão refaz o passo 1 a partir do `main`. Se acontecer num ticket, a `ship-ticket` passa a revisar `origin/main..HEAD` depois de um `git fetch` |
+| A165 | A frase do A159 na `ship-ticket` dizia que as revisões não recebem o plano, mas o passo 6 o passa ao `mattpocock-skills:code-review`. Ela também aceitava um `Desvio aprovado:` de qualquer autor, e o repositório é público | relatório e PR #165 da S84 | Corrigido no template (`f60649b`): só o `code-review` fica sem o plano, e só conta o comentário da conta em que o `gh` roda. Vai ao projeto no #165, antes do merge |
 
 ## Cota por fase
 
@@ -477,6 +479,7 @@ Uma linha por sessão, copiada do relatório.
 | S81 | Sincronia `docs/` dos tickets 1 a 4 da C (PR #160) | Sonnet | não medido → 10% | não medido: o `/usage` colado veio sem a semana |
 | S82 | Ticket 5 da C (#143, PR #163) | Sonnet → Opus (dois bugs de correção na revisão) | não medido → 28% | não medido: o `/usage` colado veio sem a semana |
 | S83 | Ticket 6 da C (#144, PR #164) | Opus (`model:opus`) | 28% (fim da S82) → virou → 0% | não medido (fim da S82) → 28% |
+| S84 | Sincronia `docs/` dos tickets 5 e 6 da C (PR #165) | Sonnet | não medido | não medido |
 
 O `/usage` mede a conta inteira. Os números da S0b incluem a sessão acompanhada, que rodou em paralelo.
 
@@ -4092,5 +4095,64 @@ Passos:
 6. Rode pnpm format:check, pnpm typecheck, pnpm lint e pnpm test, cada um na sua chamada, e faça o commit. Rode o /code-review com xhigh main..HEAD e o /mattpocock-skills:code-review com main, e dê um veredito a cada achado. Abra o PR com a tabela do passo 4 e a lista dos passos 2, 3 e 5. Pronto quando o CI estiver verde. Pare: o usuário leva o PR à sessão acompanhada antes do merge.
 Já decidido e vale aqui: as PROPOSTA entram agora, e não no /retro; o ícone do avatar fica branco no hover, como o ASSUMPTION da #144 diz; a linha N23, que não passa, fica na tabela porque explica essa escolha; o bloco do Next no AGENTS.md fica como o Next o escreve, com a política security. Se um item contradisser o código do main, aponte em vez de escolher.
 Fora de escopo: código do app; o "Unverified" e o cabeçalho do TOKENS.md, que são do /retro da C; a frase da R4 na C2.3; criar tickets; editar o corpo da #135.
+Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
+```
+
+### 26/12/2026 · Sessão 84 · Sincronia `docs/` · R1 (spec C) · regras dos tickets #143 e #144, PR #165
+
+- **Resumo:** as três PROPOSTA da #143 e da #144 estão nas skills e no `TOKENS.md`, nas linhas N22 a N24. A `ship-ticket` foi sincronizada com o template (A159). O `CODING_STANDARDS.md` ganhou as três regras de E2E, já com a ressalva do A162. O `CLAUDE.md` ganhou as duas linhas de Gotchas: a do A158 e a do aviso do segredo (A163). Dois commits, Sonnet, sem escalada.
+- **Portão:** o merge do #165 é do usuário. Recomendado depois de sincronizar a `ship-ticket` mais uma vez (abaixo).
+- **Conferência:**
+  - a `ship-ticket` difere do `main` só nas duas frases do A159 → ok;
+  - o `CODING_STANDARDS.md` ganhou só as três linhas, e o `CLAUDE.md` só o "três hoje" e as duas linhas de Gotchas → ok;
+  - as linhas N22 a N24 têm os valores do ASSUMPTION da #144 → ok;
+  - o CI está verde no `021498d` nos cinco checks, com `mergeStateStatus` CLEAN → ok;
+  - 23 findings com veredito, nenhum bug de correção no diff → ok. Os 9 achados no código do app vieram do alvo errado (abaixo). São do #144, que já foi revisado, e ficaram fora de escopo.
+- **O erro do meu prompt na linha (b):** a causa do aviso vinha do relatório da S83 ("o cabeçalho carrega o módulo de auth no prerender"), e eu a passei adiante sem conferir. A sessão conferiu, como o prompt pedia: o aviso já saía no `fbaa57e`, antes do #144. A causa é o build, que carrega o módulo de cada rota e, com eles, o de auth. A linha do `CLAUDE.md` saiu com a causa certa, e a causa escrita no A163 está errada. É o tipo do A33, e a cláusula "confira antes de escrever" funcionou.
+- **O template, de novo:** a sessão achou dois furos na frase que pus no A159.
+  - O passo 4 dizia que as revisões não recebem o plano, mas o passo 6 o passa ao `mattpocock-skills:code-review`. Só o `code-review` fica sem ele.
+  - Num repositório público, qualquer pessoa pode comentar `Desvio aprovado:` e transformar um achado em reject.
+
+  Corrigido no template (`f60649b`): a frase do passo 4 fala só do `code-review`, e conta só o comentário da conta em que o `gh` roda (`gh api user --jq .login`). O `ticket-state.mjs metrics` também conta os ASSUMPTION de qualquer autor, mas isso só mexe na métrica. Fica como sinal.
+- **Sinais:**
+  - A164 e A165, novos;
+  - o passo 1 da S84 dependia do merge do #164, e o prompt não dizia para parar se ele faltasse. A sessão parou mesmo assim. Os prompts de ticket já têm essa frase, e o de sincronia passa a tê-la também;
+  - o `git worktree remove --force` falhou com "Directory not empty" e deixou uma pasta no scratchpad. Não volta a acontecer se a sessão não abrir worktree num passo que não pede isso;
+  - a cota não foi medida.
+- **Cota:** não medida.
+- **Pendentes do usuário:**
+  - a sincronia da `ship-ticket` no PR #165, com o `f60649b`;
+  - o merge do #165.
+- **Próximo:** S85, ticket 7, #145, sem `model:opus`. Antes dela, a sincronia da `ship-ticket` no #165:
+
+```
+Na branch docs/r1-c-regras-2 (git switch docs/r1-c-regras-2, depois git pull --ff-only): pare e peça ao usuário (no PC): node F:/Projetos/IA/scripts/apply-template.mjs F:/Projetos/dg-formacao --only .claude/skills/ship-ticket/SKILL.md --force. Pronto quando o git diff da skill mostrar só duas mudanças: no passo 4, a frase que diz que o code-review não recebe o plano; no passo 6, que só conta o comentário "Desvio aprovado:" da conta em que o gh roda. Faça o commit (docs: count only the owner's approved-deviation comments), o push e espere o CI verde. Pare: o usuário faz o merge.
+```
+
+Prompt da S85:
+
+```
+Antes de colar (no PC): faça o merge do PR #165; abra o Docker Desktop, escolha o Sonnet e digite /clear, ou abra uma sessão nova.
+
+Sessão 85 · F6 + F7 · Fatia R1 (Vitrine) · ticket #145 (spec C, ticket 7 de 14)
+Objetivo: dar a Quem Somos o hero noturno com a foto, e ao cabeçalho a troca de tom sobre o hero, sem tirar o cabeçalho do shell estático.
+Leia primeiro: a #145 inteira (gh issue view 145 --json body,comments); a skill ui-design-system, com o TOKENS.md (os pares D1, D3, D12, N1 e N3) e as seções do PROTOTYPE.md que o ticket cita; o CODING_STANDARDS.md, seção Tests; src/ui/site/, como o #144 deixou; src/ui/photos/photo.tsx e src/domain/photos/; e2e/site-links.spec.ts e e2e/support/links.ts (a lista de exceções da C3.8).
+Passos:
+1. Rode, cada um na sua chamada e sem pipe: git switch main, git pull --ff-only, pnpm install --frozen-lockfile, pnpm exec playwright install chromium firefox webkit e pnpm db:up. Pronto quando o git log tiver o merge do #165 e o Postgres estiver no ar. Se o merge faltar, pare e avise o usuário.
+2. Mostre o plano e pare. Ele responde:
+   a. como o cabeçalho sabe que está sobre um hero noturno e troca de tom quando o fim do hero passa por baixo dele, sem que uma seção noturna no meio da página o escureça de novo (C3.13), e o que disso é Server Component e o que é Client Component;
+   b. como o tom volta a noite ao seguir um link para uma página de cor fixa e como ele fica certo ao voltar pelo botão do navegador (C3.15);
+   c. como o menu aberto a 320 px recebe o tom do cabeçalho, já que o painel fica num portal (C3.17);
+   d. como a troca fica sem transição com menos movimento (C3.16), e como os dois tons ficam opacos e só com os pares que a C3.18 lista;
+   e. o que Quem Somos tem agora: o hero com a foto do #142, a moldura com a cor do token e o tamanho final (C2.4), o texto alternativo vazio da foto decorativa (C2.5) e o texto na resposta, com o banco fora (NF-C4). O texto inteiro é do ticket 8;
+   f. como o teste vê a variante recebida a 320 e a 1280 px e o tamanho dela (C2.2 e NF-C3);
+   g. a exceção de Quem Somos que sai da lista da C3.8;
+   h. a lista dos testes E2E novos: o critério que cada um prova, por que um teste de componente ou de unidade não basta, os motores e as larguras. Junte num teste os critérios que a mesma página e o mesmo estado provam. Onde a #145 pede seam 5 e um seam mais baixo prova o mesmo (por exemplo, o texto alternativo da C2.5), proponha a troca como desvio para o usuário aprovar;
+   i. as capturas da C3.19 que este ticket acrescenta, com os dois tons e o menu aberto;
+   j. os nomes públicos novos (funções, arquivos e constantes), cada um com o termo do GLOSSARY.md.
+   Pronto quando o plano estiver na tela. O usuário o leva à sessão acompanhada e volta com o sim.
+3. Com o sim, o usuário digita /ship-ticket 145. A skill comenta na #145 cada desvio aprovado, leva o plano ao implementer depois de "Approved plan:" e segue até o PR aberto, com o CI verde.
+Já decidido e vale aqui: o cabeçalho como o #144 o deixou, com a sessão atrás do Suspense e o ensureStatic = "shell"; o tom noturno é o padrão em toda página sem hero noturno; a CSP do #141 não muda, e a img-src bloqueia o data:; as regras de E2E do CODING_STANDARDS.md, inclusive a checagem de layout na largura mais estreita de cada layout; um lembrete de upgrade do Next vira nota no relatório (Gotcha do CLAUDE.md); mudança numa skill, no TOKENS.md ou no CLAUDE.md vira comentário PROPOSTA: na #145.
+Fora de escopo: o resto do texto de Quem Somos, que é do ticket 8; Nossa Fé, do ticket 9; as telas de dois painéis, do ticket 13.
 Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
 ```
