@@ -4178,3 +4178,13 @@ Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /rela
 ```
    d. como a troca fica sem transição com menos movimento (C3.16), incluindo o painel e o véu do menu, que um achado da revisão do PR #165 diz que ainda animam; e como os dois tons ficam opacos e só com os pares que a C3.18 lista;
 ```
+
+### 26/12/2026 · Sessão acompanhada · Ticket de correção #166
+
+- **Com o sim do usuário:** abri a #166, sub-issue da #135, com `type:ticket` e `ready-for-agent`, bloqueada pela #145. Ela traz os três achados reais da triagem anterior:
+  - a C3.3 nos três layouts do cabeçalho, com 1024 px;
+  - a NF-C5 com um teste de componente que prova os links privados sem prefetch;
+  - a medida de deslocamento sem a janela fixa de 100 ms.
+
+  Ela muda só testes, roda no Sonnet e fica fora dos 14 tickets do G4.
+- **Ordem:** S85 com o #145, depois o #166, depois o ticket 8. O véu do menu com menos movimento vai ao plano do #145.
