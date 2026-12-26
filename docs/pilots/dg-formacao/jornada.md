@@ -4156,3 +4156,25 @@ Já decidido e vale aqui: o cabeçalho como o #144 o deixou, com a sessão atrá
 Fora de escopo: o resto do texto de Quem Somos, que é do ticket 8; Nossa Fé, do ticket 9; as telas de dois painéis, do ticket 13.
 Ao terminar: o usuário cola na sessão a saída do /usage e depois digita /relatorio-sessao (a skill só abre pelo comando, e sem o /usage colado o campo Cota volta vazio).
 ```
+
+### 26/12/2026 · Sessão acompanhada · PR #165 completo e os 9 achados no código do #144
+
+- **PR #165:** o commit `2348156` trouxe a correção do A165. A `ship-ticket` da branch é igual à do template, e o CI está verde nos cinco checks, com `mergeStateStatus` CLEAN. O merge é do usuário e está recomendado.
+- **Um conflito de regra, para o `/retro` da C:** a regra de largura por breakpoint do `CODING_STANDARDS.md` (A162) vai além do "one limit" de 320 px da `ui-design-system`. O PR aceitou isso e deixou a skill para depois.
+- **Os 9 achados que o `/code-review` deu no código do #144:** eles vieram do alvo errado (A164), e a sessão não os conferiu. Conferi aqui, no `main`:
+  - **Falso positivo:** o `HeaderSessionRefresh` não entra em laço. O `router.refresh()` não remonta o Client Component, e o efeito depende só do `router`, que é estável.
+  - **Do desenho que o usuário aprovou:**
+    - o erro do "Sair" numa faixa que não empurra nada é o plano do #144;
+    - o `/entrar` sem parâmetros sem atualizar o cabeçalho é o ASSUMPTION da #144, porque o "Entrar" do próprio cabeçalho só aparece no estado de visitante.
+  - **Menores:** o `onClickCapture` que recarrega sem a animação de saída, e um comentário do layout que aponta o arquivo errado.
+  - **Reais, nos testes:**
+    - (1) o teste da C3.3 mede 768 e 1280 px, mas o cabeçalho tem um terceiro layout, de 1024 a 1279 px, sem a largura mais estreita dele (a regra do A162);
+    - (2) o teste da NF-C5 confere a ausência do prefetch privado depois das respostas esperadas, e um prefetch que viesse depois delas passaria. Fui eu que pedi esse sinal de pronto, no ajuste 1 do plano do #144, no lugar do `networkidle`. Falta uma prova determinística num seam mais baixo: os links de "Minha conta" e "Backoffice" saem com `prefetch={false}`;
+    - (3) o `layoutShiftOf` junta os deslocamentos numa janela fixa de 100 ms. Um deslocamento depois dela passaria, contra a regra de não esperar por tempo.
+  - **A conferir:** o painel do menu tem `motion-reduce:animate-none`, mas o véu não foi visto. Isso vai ao plano do #145, que trata a C3.16 e o menu (C3.17).
+- **Recomendação:** os itens (1) a (3) viram um ticket de correção depois do #145, na mesma spec. Abrir a issue é decisão do usuário. O prompt da S85 ganha uma frase no item d.
+- **Prompt da S85, que substitui o da entrada da S84:** igual, com o item d assim:
+
+```
+   d. como a troca fica sem transição com menos movimento (C3.16), incluindo o painel e o véu do menu, que um achado da revisão do PR #165 diz que ainda animam; e como os dois tons ficam opacos e só com os pares que a C3.18 lista;
+```
